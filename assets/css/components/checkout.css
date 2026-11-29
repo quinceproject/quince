@@ -1829,9 +1829,15 @@
        na nazwę ulicy. */
     .q-checkout2__row--address1   { grid-template-columns: minmax(0, 1fr) 13rem; }
 
+    /* Para w kolejności odwrotnej niż wyżej (np. domyślny format PrestaShopa:
+       firma przed NIP-em): szerokości z reguł powyżej trafiłyby w złe pola,
+       więc obie kolumny są równe. */
+    .q-checkout2__row.q-checkout2__row--reversed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
     @media (max-width: 767px) {
         .q-checkout2__row--firstname,
-        .q-checkout2__row--vat_number { grid-template-columns: minmax(0, 1fr); }
+        .q-checkout2__row--vat_number,
+        .q-checkout2__row.q-checkout2__row--vat_number.q-checkout2__row--reversed { grid-template-columns: minmax(0, 1fr); }
     }
 }
 

@@ -35,11 +35,11 @@
             <span class="q-checkout2__label" id="quince-buyer-label">{l s='I am buying as' d='Shop.Theme.Checkout'}</span>
             <div class="q-option q-checkout2__seg" role="radiogroup" aria-labelledby="quince-buyer-label">
               <label class="q-option__item" for="quince-buyer-priv">
-                <input class="q-choice__input" type="radio" name="quince_buyer" id="quince-buyer-priv" value="priv"{if !$qFirma} checked{/if}>
+                <input class="q-choice__input" type="radio" name="quince_buyer" id="quince-buyer-priv" value="priv" data-q-buyer-value="priv"{if !$qFirma} checked{/if}>
                 <span class="q-option__name">{l s='Private person' d='Shop.Theme.Checkout'}</span>
               </label>
               <label class="q-option__item" for="quince-buyer-firm">
-                <input class="q-choice__input" type="radio" name="quince_buyer" id="quince-buyer-firm" value="firm"{if $qFirma} checked{/if}>
+                <input class="q-choice__input" type="radio" name="quince_buyer" id="quince-buyer-firm" value="firm" data-q-buyer-value="firm"{if $qFirma} checked{/if}>
                 <span class="q-option__name">{l s='Company' d='Shop.Theme.Checkout'}</span>
               </label>
             </div>
@@ -55,9 +55,19 @@
              imię z nazwiskiem, NIP z nazwą firmy, kod pocztowy z miastem,
              ulica z numerem lokalu. Reszta bierze całą szerokość.
 
-             Parę otwiera pierwsze pole, zamyka drugie. Jeśli sprzedawca wyłączy
-             jedno z nich w formacie adresu, drugie zostaje samo i wiersz się
-             nie otworzy. Dlatego sprawdzamy OBA przed otwarciem. *}
+             Wiersz pary powstaje TYLKO wtedy, gdy oba pola stoją w formacie
+             adresu bezpośrednio obok siebie, w dowolnej kolejności. Kolejność
+             pól ustawia sprzedawca (format adresu kraju), a domyślny format
+             PrestaShopa ma firmę PRZED NIP-em. Wcześniej wiersz otwierał się na
+             pierwszym polu pary i zamykał dopiero na najbliższym „drugim":
+             przy formacie firma, NIP, ulica, lokal wiersz NIP-u połykał ulicę
+             i lokal, a skrypt kasy chował go osobie prywatnej razem z nimi
+             (klient bez pola ulicy nie mógł złożyć zamówienia).
+
+             Klasa wiersza to nazwa pierwszego pola pary z listy niżej, bo do
+             niej są dopisane szerokości kolumn. Para w odwrotnej kolejności
+             dostaje `--reversed` i równe kolumny: szerokości liczone dla
+             kolejności z listy pasowałyby do niej odwrotnie. *}
           {block name='form_fields'}
             {assign var=qPary value=[
               'firstname' => 'lastname',
@@ -69,24 +79,31 @@
             {foreach from=$formFields item="f"}{append var=qNazwy value=$f.name}{/foreach}
 
             {assign var=qOtwarty value=false}
-            {foreach from=$formFields item="field"}
-              {assign var=qDrugi value=$qPary[$field.name]|default:''}
+            {foreach from=$formFields item="field" name="qPola"}
+              {assign var=qNastepne value=$qNazwy[$smarty.foreach.qPola.iteration]|default:''}
+              {assign var=qWiersz value=''}
+              {assign var=qOdwrotnie value=false}
+              {if isset($qPary[$field.name]) && $qPary[$field.name] == $qNastepne}
+                {assign var=qWiersz value=$field.name}
+              {elseif $qNastepne && isset($qPary[$qNastepne]) && $qPary[$qNastepne] == $field.name}
+                {assign var=qWiersz value=$qNastepne}
+                {assign var=qOdwrotnie value=true}
+              {/if}
 
-              {if $qDrugi && !$qOtwarty && in_array($qDrugi, $qNazwy)}
-                <div class="q-checkout2__row q-checkout2__row--{$field.name}">
-                {assign var=qOtwarty value=true}
+              {if $qWiersz && !$qOtwarty}
+                <div class="q-checkout2__row q-checkout2__row--{$qWiersz}{if $qOdwrotnie} q-checkout2__row--reversed{/if}">
+                {assign var=qOtwarty value=2}
               {/if}
 
               {block name='form_field'}
                 {form_field field=$field}
               {/block}
 
-              {if $qOtwarty && in_array($field.name, $qPary)}
-                </div>
-                {assign var=qOtwarty value=false}
+              {if $qOtwarty}
+                {assign var=qOtwarty value=$qOtwarty-1}
+                {if !$qOtwarty}</div>{/if}
               {/if}
             {/foreach}
-            {if $qOtwarty}</div>{/if}
           {/block}
         </section>
       {/block}

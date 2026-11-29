@@ -4,6 +4,19 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.47] - 2026-11-29
+
+### Fixed
+
+- **Checkout, address form**: two fields share a row only when they stand right next to
+  each other in the country's address format. With the PrestaShop default order (company
+  before VAT number) the VAT row used to swallow the street and the flat number, and the
+  checkout hid that row for a private buyer, so a private person could not place an order.
+  A pair in the reverse order gets equal columns (`q-checkout2__row--reversed`).
+- **Checkout, "I am buying as"**: after a country change PrestaShop rewrote the value of
+  both buyer radios to `firm`, so a private buyer saw the company fields and was sent as a
+  company. The checkout script restores the values and keeps the customer's choice.
+
 ## [0.1.46] - 2026-11-29
 
 ### Fixed

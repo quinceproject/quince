@@ -19,6 +19,11 @@
        pól ustawia format adresu kraju i sprzedawca może ją zmienić. */
     var POLA_FIRMY = ['vat_number', 'company'];
 
+    /* Ostatni wybór „Kupuję jako”. Zmiana kraju przerysowuje formularz
+       z serwera, a ten zaznacza „Firma” tylko wtedy, gdy NIP albo nazwa są
+       już wpisane; bez tej pamięci wybór klienta przepadałby. */
+    var ostatniWybor = null;
+
     /* Szukamy w otoczeniu przełącznika, nie w całym formularzu: kasa
        jednostronicowa trzyma w jednym `<form>` zarówno wbudowany formularz
        adresu, jak i ukryty formularz w oknie modalnym „Dodaj adres".
@@ -99,9 +104,25 @@
            zasięg: całą kartę sekcji (OPC) albo cały krok (kasa krokowa). */
         var zasiegSzeroki = kto.closest('.one-page-checkout__section') || kto.closest('.q-step') || zasieg;
 
+        /* Rdzeń (`core.js`, zmiana kraju) zapamiętuje wartości pól po nazwie
+           i wpisuje je z powrotem przez `.val()` KAŻDEMU polu o tej nazwie.
+           Oba przyciski mają nazwę `quince_buyer`, więc dostawały wartość
+           ostatniego („firm”), także „Osoba prywatna”: klient prywatny
+           widział pola firmy i wysyłał zakup na firmę. Wartość każdego
+           przycisku stoi w `data-q-buyer-value` i tu ją przywracamy. */
+        kto.querySelectorAll('input[name="quince_buyer"][data-q-buyer-value]').forEach(function (przycisk) {
+            przycisk.value = przycisk.dataset.qBuyerValue;
+        });
+
+        if (ostatniWybor) {
+            var poprzedni = kto.querySelector('input[name="quince_buyer"][data-q-buyer-value="' + ostatniWybor + '"]');
+            if (poprzedni) poprzedni.checked = true;
+        }
+
         var odswiez = function () {
             var wybrany = kto.querySelector('input[name="quince_buyer"]:checked');
             var firma = !!wybrany && wybrany.value === 'firm';
+            ostatniWybor = firma ? 'firm' : 'priv';
 
             pokazFirme(zasieg, firma);
             przelaczTeksty(zasiegSzeroki, firma);
