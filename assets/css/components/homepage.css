@@ -1021,8 +1021,8 @@
         gap: var(--q-space-xs);
         flex: 1;
         padding: var(--q-space-md);
-        border-top: 4px solid var(--q-fill-primary);
-        transition: background .2s, color .2s;
+        border-top: 4px solid var(--q-pick-line);
+        transition: background .2s, color .2s, border-color .2s;
     }
 
     .q-ps__pick-top {
@@ -1084,8 +1084,10 @@
         color: var(--q-on-fill-primary);
     }
 
+    /* Obramowanie pod kursorem w barwie marki, jak zajawka produktu
+       (`.q-ps__big:hover`). */
     .q-ps__pick:hover {
-        border-color: var(--q-neutral-12);
+        border-color: var(--q-fill-primary);
     }
 
     .q-ps__pick:hover .q-ps__pick-media img {
@@ -1121,7 +1123,7 @@
 
     .q-ps__pick--side .q-ps__pick-body {
         border-top: 0;
-        border-inline-start: 4px solid var(--q-fill-primary);
+        border-inline-start: 4px solid var(--q-pick-line);
     }
 
     /* ── tło kafla wyboru ───────────────────────────────────────────
@@ -1170,15 +1172,41 @@
 
     /* Na barwnym tle wyciszone napisy biorą barwę tekstu kafla, jak marka
        i opis dużej zajawki: szarości z jasnej karty ginęły na ciemnym. */
-    .q-ps__pick:is(.q-ps--ink, .q-ps--brand, .q-ps--photo, .q-ps--light) :is(.q-ps__pick-count, .q-ps__pick-specs, .q-ps__pick-price, .q-ps__pick-price b) {
+    /* Na gradiencie także: szarość nie ma kontrastu z barwą, którą wybrał
+       sprzedawca, a barwę tekstu (jasną albo ciemną) dobrał już silnik. */
+    .q-ps__pick:is(.q-ps--ink, .q-ps--brand, .q-ps--photo, .q-ps--light, .q-ps--gradient) :is(.q-ps__pick-count, .q-ps__pick-specs, .q-ps__pick-price, .q-ps__pick-price b) {
         color: inherit;
     }
 
-    /* Kafel na barwie marki: kreska i strzałka w barwie marki zlałyby się
-       z tłem, więc biorą atrament, jak przycisk na pasie marki. */
-    .q-ps__pick.q-ps--brand .q-ps__pick-body {
-        border-color: var(--q-neutral-12);
+    /* Kreska między zdjęciem a treścią (`--q-pick-line`):
+       - bez tła przezroczysta,
+       - na gradiencie ciemniejszy koniec gradientu (silnik podaje go
+         w `--q-pick-line-base`),
+       - na barwie marki atrament, bo żółta zlałaby się z tłem,
+       - na pozostałych tłach barwa marki,
+       - pod kursorem zawsze barwa marki. */
+    .q-ps__pick {
+        --q-pick-line: var(--q-fill-primary);
     }
+
+    .q-ps__pick.q-ps--none {
+        --q-pick-line: transparent;
+    }
+
+    .q-ps__pick.q-ps--gradient {
+        --q-pick-line: var(--q-pick-line-base, var(--q-fill-primary));
+    }
+
+    .q-ps__pick.q-ps--brand {
+        --q-pick-line: var(--q-neutral-12);
+    }
+
+    .q-ps__pick.q-ps__pick:hover {
+        --q-pick-line: var(--q-fill-primary);
+    }
+
+    /* Kafel na barwie marki: strzałka w barwie marki zlałaby się z tłem,
+       więc bierze atrament, jak przycisk na pasie marki. */
 
     .q-ps__pick.q-ps--brand:not(:hover) .q-ps__pick-arrow {
         background: var(--q-neutral-12);
@@ -1198,7 +1226,7 @@
 
         .q-ps__pick--side .q-ps__pick-body {
             border-inline-start: 0;
-            border-top: 4px solid var(--q-fill-primary);
+            border-top: 4px solid var(--q-pick-line);
         }
     }
 

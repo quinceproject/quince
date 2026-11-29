@@ -4,6 +4,16 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.41] - 2026-11-29
+
+### Changed
+
+- **Home page, choice tiles**: the line between the photo and the text is transparent
+  without a background, takes the darker end of a gradient (from Quince Engine 0.10.25),
+  stays ink on the brand colour and is the brand colour on the other backgrounds; under
+  the cursor it is always the brand colour. The tile border under the cursor is the
+  brand colour, as on product tiles. Muted texts take the text colour on a gradient.
+
 ## [0.1.40] - 2026-11-29
 
 ### Changed
