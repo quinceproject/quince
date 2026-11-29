@@ -1090,20 +1090,22 @@
 
     /* Obramowanie pod kursorem w barwie marki, jak zajawka produktu
        (`.q-ps__big:hover`). */
-    .q-ps__pick:hover {
+    /* Karta (`--card`) tej reakcji nie ma: w makiecie reagują tylko jej
+       przyciski. Karta bez przycisków jest linkiem i dostaje samą kreskę. */
+    a.q-ps__pick:hover {
         border-color: var(--q-fill-primary);
     }
 
-    .q-ps__pick:hover .q-ps__pick-media img {
+    .q-ps__pick:not(.q-ps__pick--card):hover .q-ps__pick-media img {
         transform: scale(1.06);
     }
 
-    .q-ps__pick:hover .q-ps__pick-body {
+    .q-ps__pick:not(.q-ps__pick--card):hover .q-ps__pick-body {
         background: var(--q-neutral-12);
         color: #fff;
     }
 
-    .q-ps__pick:hover :is(.q-ps__pick-count, .q-ps__pick-specs, .q-ps__pick-price, .q-ps__pick-price b) {
+    .q-ps__pick:not(.q-ps__pick--card):hover :is(.q-ps__pick-count, .q-ps__pick-specs, .q-ps__pick-price, .q-ps__pick-price b) {
         color: #fff;
     }
 
@@ -1178,7 +1180,7 @@
        i opis dużej zajawki: szarości z jasnej karty ginęły na ciemnym. */
     /* Na gradiencie także: szarość nie ma kontrastu z barwą, którą wybrał
        sprzedawca, a barwę tekstu (jasną albo ciemną) dobrał już silnik. */
-    .q-ps__pick:is(.q-ps--ink, .q-ps--brand, .q-ps--photo, .q-ps--light, .q-ps--gradient) :is(.q-ps__pick-count, .q-ps__pick-specs, .q-ps__pick-price, .q-ps__pick-price b) {
+    .q-ps__pick:is(.q-ps--ink, .q-ps--brand, .q-ps--photo, .q-ps--light, .q-ps--gradient) :is(.q-ps__pick-count, .q-ps__pick-specs, .q-ps__pick-price, .q-ps__pick-price b, .q-ps__pick-over, .q-ps__pick-lead) {
         color: inherit;
     }
 
@@ -1219,8 +1221,112 @@
 
     /* Nazwa pod kursorem: barwa policzona w silniku pod kontrast z tłem
        kafla, jak nazwa dużej zajawki. */
-    .q-ps__pick:is(.q-ps--ink, .q-ps--photo, .q-ps--light):hover .q-ps__pick-name {
+    .q-ps__pick:not(.q-ps__pick--card):is(.q-ps--ink, .q-ps--photo, .q-ps--light):hover .q-ps__pick-name {
         color: var(--q-ps-title-hover, inherit);
+    }
+
+    /* ── karta wyboru (układ „Karta”) ─────────────────────────────
+       1:1 z prototypu `widoki/swstahl-sekcja.html`, część 3 (`qb-swp`):
+       zdjęcie na 42% z lewej, z prawej nadtytuł, tytuł, opis, liczba
+       z ceną „od” i przyciski. Bez kreski między zdjęciem a treścią. */
+    .q-ps__pick--card {
+        display: grid;
+        grid-template-columns: 42% minmax(0, 1fr);
+    }
+
+    .q-ps__pick--card .q-ps__pick-media {
+        aspect-ratio: auto;
+        padding: var(--q-space-md);
+    }
+
+    .q-ps__pick--card .q-ps__pick-media img {
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .q-ps__pick--card .q-ps__pick-body {
+        justify-content: center;
+        gap: var(--q-space-sm);
+        padding: var(--q-space-lg);
+        border: 0;
+    }
+
+    .q-ps__pick-over {
+        font-size: var(--q-fs-sm);
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--q-text-muted);
+    }
+
+    .q-ps__pick--card .q-ps__pick-name {
+        font: 700 var(--q-fs-h4)/1.2 var(--q-heading-font);
+    }
+
+    .q-ps__pick-lead {
+        color: var(--q-text-muted);
+    }
+
+    .q-ps__pick--card .q-ps__pick-price b {
+        display: inline;
+        font-size: 20px;
+    }
+
+    .q-ps__pick--card .q-ps__pick-foot {
+        margin-top: 0;
+    }
+
+    .q-ps__pick-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--q-space-sm);
+        margin-top: var(--q-space-xs);
+    }
+
+    .q-ps__pick-btn {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: var(--q-touch-target);
+        padding: 0 var(--q-space-md);
+        background: var(--q-fill-primary);
+        color: var(--q-on-fill-primary);
+        font-weight: 700;
+        text-decoration: none;
+        transition: background .2s, color .2s;
+    }
+
+    .q-ps__pick-btn:hover {
+        background: var(--q-neutral-12);
+        color: #fff;
+    }
+
+    .q-ps__pick-btn--ghost {
+        background: transparent;
+        box-shadow: inset 0 0 0 1px var(--q-border-hover);
+        color: var(--q-text-strong);
+    }
+
+    /* Na barwnym tle przycisk obramowany bierze barwę tekstu karty, a na
+       barwie marki pełny przycisk przechodzi na atrament, jak strzałka. */
+    .q-ps__pick:is(.q-ps--ink, .q-ps--brand, .q-ps--photo, .q-ps--light, .q-ps--gradient) .q-ps__pick-btn--ghost:not(:hover) {
+        box-shadow: inset 0 0 0 1px currentColor;
+        color: inherit;
+    }
+
+    .q-ps__pick.q-ps--brand .q-ps__pick-btn:not(.q-ps__pick-btn--ghost):not(:hover) {
+        background: var(--q-neutral-12);
+        color: var(--q-neutral-1);
+    }
+
+    @media (max-width: 991px) {
+        .q-ps__pick--card {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .q-ps__pick--card .q-ps__pick-body {
+            padding: var(--q-space-md);
+        }
     }
 
     @media (max-width: 991px) {
@@ -1500,6 +1606,11 @@
         /* Kafle wyboru tak samo: dwa w rzędzie, jak zajawki na listingu. */
         .q-ps__picks {
             grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        /* Karty po jednej: w połowie telefonu opis i przyciski się nie mieszczą. */
+        .q-ps__picks:has(> .q-ps__pick--card) {
+            grid-template-columns: minmax(0, 1fr);
         }
 
         /* Kafel ma teraz 165 px szerokości, więc napis nagłówkowy w nim się nie

@@ -4,6 +4,15 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.44] - 2026-11-29
+
+### Added
+
+- **Home page, choice tiles**: styles of the "Card" layout (Quince Engine 0.10.29): the
+  photo on 42% on the left, a line above the title, the title, a description, the number
+  with the price "from" and a filled and an outlined button. On phones the cards stand one
+  per row. The card does not take the tile hover; only its buttons react.
+
 ## [0.1.43] - 2026-11-29
 
 ### Added
