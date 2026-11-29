@@ -4,6 +4,13 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.42] - 2026-11-29
+
+### Changed
+
+- **Home page, choice tiles**: the gap between tiles is the medium spacing step, as
+  between other cards, and tiles take the card radius from the appearance settings.
+
 ## [0.1.41] - 2026-11-29
 
 ### Changed

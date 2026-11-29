@@ -984,7 +984,9 @@
     .q-ps__picks {
         display: grid;
         grid-template-columns: repeat(var(--q-picks, 3), minmax(0, 1fr));
-        gap: var(--q-space-sm);
+        /* Odstęp jak między zajawkami w rzędzie (`.q-ps__mix`), nie wąski
+           z makiety: kafle stoją na stronie obok kolumn z produktami. */
+        gap: var(--q-space-md);
     }
 
     .q-ps__pick {
@@ -992,6 +994,8 @@
         flex-direction: column;
         background: var(--q-card-bg);
         border: 1px solid var(--q-card-border);
+        /* Zaokrąglenie i cień z ustawień wyglądu sklepu, jak karta produktu. */
+        border-radius: var(--q-card-radius);
         box-shadow: var(--q-shadow-sm);
         color: var(--q-text-strong);
         text-decoration: none;
