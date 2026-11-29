@@ -12,10 +12,20 @@
     {assign var=qLogo value=$brand.image.bySize.small_default}
   {/if}
   <a class="q-subcats__item" href="{$brand.url}" title="{$brand.name}">
+    {* Lżejsze formaty, gdy sklep je wygenerował, tak jak okładka listingu
+       (`listing-element.tpl`); jpg zostaje dla przeglądarek bez nich. *}
     {if $qLogo}
-      <img class="q-subcats__image" loading="lazy" decoding="async"
-           src="{$qLogo.url}" alt=""
-           width="{$qLogo.width}" height="{$qLogo.height}">
+      <picture>
+        {if isset($qLogo.sources.avif)}
+          <source srcset="{$qLogo.sources.avif}" type="image/avif">
+        {/if}
+        {if isset($qLogo.sources.webp)}
+          <source srcset="{$qLogo.sources.webp}" type="image/webp">
+        {/if}
+        <img class="q-subcats__image" loading="lazy" decoding="async"
+             src="{$qLogo.url}" alt=""
+             width="{$qLogo.width}" height="{$qLogo.height}">
+      </picture>
     {/if}
     <span class="q-subcats__name">{$brand.name}</span>
     {* Liczba z odmianą. Formę wybieramy tutaj, a nie przez `|` w tłumaczeniu:

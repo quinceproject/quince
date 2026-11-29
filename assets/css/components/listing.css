@@ -677,6 +677,13 @@
         color: var(--q-text-strong);
     }
 
+    /* Logo marki stoi w `<picture>` (wersje webp i avif). Opakowanie nie
+       bierze udziału w układzie: obrazek zostaje elementem kafelka jak
+       wcześniej. */
+    .q-subcats__item > picture {
+        display: contents;
+    }
+
     .q-subcats__image {
         inline-size: 3.25rem;
         block-size: 3.25rem;

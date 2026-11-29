@@ -4,6 +4,14 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.40] - 2026-11-29
+
+### Changed
+
+- **Brand list**: brand logos come as WebP (and AVIF when the shop generates it), with
+  JPG kept for browsers without them, the same way as the listing cover. The tile
+  looks the same as before.
+
 ## [0.1.39] - 2026-11-29
 
 ### Added
