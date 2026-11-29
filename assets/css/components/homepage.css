@@ -1090,22 +1090,22 @@
 
     /* Obramowanie pod kursorem w barwie marki, jak zajawka produktu
        (`.q-ps__big:hover`). */
-    /* Karta (`--card`) tej reakcji nie ma: w makiecie reagują tylko jej
-       przyciski. Karta bez przycisków jest linkiem i dostaje samą kreskę. */
-    a.q-ps__pick:hover {
+    /* Karta (`--card`) reaguje tak samo jak kafel: kreska, przybliżone
+       zdjęcie i treść na atramencie. */
+    .q-ps__pick:hover {
         border-color: var(--q-fill-primary);
     }
 
-    .q-ps__pick:not(.q-ps__pick--card):hover .q-ps__pick-media img {
+    .q-ps__pick:hover .q-ps__pick-media img {
         transform: scale(1.06);
     }
 
-    .q-ps__pick:not(.q-ps__pick--card):hover .q-ps__pick-body {
+    .q-ps__pick:hover .q-ps__pick-body {
         background: var(--q-neutral-12);
         color: #fff;
     }
 
-    .q-ps__pick:not(.q-ps__pick--card):hover :is(.q-ps__pick-count, .q-ps__pick-specs, .q-ps__pick-price, .q-ps__pick-price b) {
+    .q-ps__pick:hover :is(.q-ps__pick-count, .q-ps__pick-specs, .q-ps__pick-price, .q-ps__pick-price b, .q-ps__pick-over, .q-ps__pick-lead) {
         color: #fff;
     }
 
@@ -1221,14 +1221,15 @@
 
     /* Nazwa pod kursorem: barwa policzona w silniku pod kontrast z tłem
        kafla, jak nazwa dużej zajawki. */
-    .q-ps__pick:not(.q-ps__pick--card):is(.q-ps--ink, .q-ps--photo, .q-ps--light):hover .q-ps__pick-name {
+    .q-ps__pick:is(.q-ps--ink, .q-ps--photo, .q-ps--light):hover .q-ps__pick-name {
         color: var(--q-ps-title-hover, inherit);
     }
 
     /* ── karta wyboru (układ „Karta”) ─────────────────────────────
        1:1 z prototypu `widoki/swstahl-sekcja.html`, część 3 (`qb-swp`):
        zdjęcie na 42% z lewej, z prawej nadtytuł, tytuł, opis, liczba
-       z ceną „od” i przyciski. Bez kreski między zdjęciem a treścią. */
+       z ceną „od” i przyciski. Poza tym karta działa jak kafel obok nazwy:
+       ta sama kreska między zdjęciem a treścią, tła, cień i najechanie. */
     .q-ps__pick--card {
         display: grid;
         grid-template-columns: 42% minmax(0, 1fr);
@@ -1249,7 +1250,8 @@
         justify-content: center;
         gap: var(--q-space-sm);
         padding: var(--q-space-lg);
-        border: 0;
+        border-top: 0;
+        border-inline-start: 4px solid var(--q-pick-line);
     }
 
     .q-ps__pick-over {
@@ -1296,9 +1298,12 @@
         transition: background .2s, color .2s;
     }
 
+    /* Przycisk pod kursorem stoi zawsze na atramencie (treść karty pod
+       kursorem go dostaje), więc bierze pełną biel, oba rodzaje. */
     .q-ps__pick-btn:hover {
-        background: var(--q-neutral-12);
-        color: #fff;
+        background: #fff;
+        box-shadow: inset 0 0 0 1px #fff;
+        color: var(--q-neutral-12);
     }
 
     .q-ps__pick-btn--ghost {
@@ -1309,12 +1314,13 @@
 
     /* Na barwnym tle przycisk obramowany bierze barwę tekstu karty, a na
        barwie marki pełny przycisk przechodzi na atrament, jak strzałka. */
-    .q-ps__pick:is(.q-ps--ink, .q-ps--brand, .q-ps--photo, .q-ps--light, .q-ps--gradient) .q-ps__pick-btn--ghost:not(:hover) {
+    .q-ps__pick:is(.q-ps--ink, .q-ps--brand, .q-ps--photo, .q-ps--light, .q-ps--gradient) .q-ps__pick-btn--ghost:not(:hover),
+    .q-ps__pick--card:hover .q-ps__pick-btn--ghost:not(:hover) {
         box-shadow: inset 0 0 0 1px currentColor;
         color: inherit;
     }
 
-    .q-ps__pick.q-ps--brand .q-ps__pick-btn:not(.q-ps__pick-btn--ghost):not(:hover) {
+    .q-ps__pick.q-ps--brand:not(:hover) .q-ps__pick-btn:not(.q-ps__pick-btn--ghost) {
         background: var(--q-neutral-12);
         color: var(--q-neutral-1);
     }
@@ -1326,6 +1332,8 @@
 
         .q-ps__pick--card .q-ps__pick-body {
             padding: var(--q-space-md);
+            border-inline-start: 0;
+            border-top: 4px solid var(--q-pick-line);
         }
     }
 

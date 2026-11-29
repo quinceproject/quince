@@ -4,6 +4,14 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.45] - 2026-11-29
+
+### Changed
+
+- **Home page, choice tiles, "Card" layout**: the card works exactly like a tile beside
+  the name: the line between the photo and the text, the brand border, the zoomed photo
+  and the text on ink under the cursor. Both buttons turn fully white under the cursor.
+
 ## [0.1.44] - 2026-11-29
 
 ### Added
