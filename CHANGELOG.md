@@ -4,6 +4,14 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.39] - 2026-11-29
+
+### Added
+
+- **Home page, choice tiles** (`q-ps__picks`, `q-ps__pick`): the look of the new column
+  type of Quince Engine 0.10.23, taken from the SW Stahl mock-up. Photo above or beside
+  the name, the tile backgrounds of the single product tile, two tiles per row on phones.
+
 ## [0.1.38] - 2026-11-27
 
 ### Fixed

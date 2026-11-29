@@ -973,6 +973,235 @@
         margin-block-start: var(--q-space-sm);
     }
 
+    /* ── kafel wyboru ───────────────────────────────────────────────
+       Wejście do listy działu z zaznaczonym filtrem: zdjęcie, nazwa wyboru,
+       liczba produktów, kilka parametrów i cena „od”. Reguły 1:1 z makiety
+       `quince/widoki/swstahl-sekcja.html` (tam `qb-sws__*`); kroje pisma
+       przez token motywu (`--q-heading-font`), bo makieta ma własny alias.
+
+       Liczbę kafli w rzędzie podaje silnik (`--q-picks`), tak samo jak przy
+       kaflach działów. */
+    .q-ps__picks {
+        display: grid;
+        grid-template-columns: repeat(var(--q-picks, 3), minmax(0, 1fr));
+        gap: var(--q-space-sm);
+    }
+
+    .q-ps__pick {
+        display: flex;
+        flex-direction: column;
+        background: var(--q-card-bg);
+        border: 1px solid var(--q-card-border);
+        box-shadow: var(--q-shadow-sm);
+        color: var(--q-text-strong);
+        text-decoration: none;
+        overflow: hidden;
+        transition: border-color .2s;
+    }
+
+    .q-ps__pick-media {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1 / 1;
+        background: var(--q-neutral-5);
+        overflow: hidden;
+    }
+
+    .q-ps__pick-media img {
+        inline-size: 78%;
+        block-size: 78%;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+        transition: transform .3s ease;
+    }
+
+    .q-ps__pick-body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--q-space-xs);
+        flex: 1;
+        padding: var(--q-space-md);
+        border-top: 4px solid var(--q-fill-primary);
+        transition: background .2s, color .2s;
+    }
+
+    .q-ps__pick-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--q-space-sm);
+    }
+
+    .q-ps__pick-name {
+        font: 700 22px/1.2 var(--q-heading-font);
+    }
+
+    .q-ps__pick-count {
+        font-size: var(--q-fs-sm);
+        color: var(--q-text-muted);
+        white-space: nowrap;
+        transition: color .2s;
+    }
+
+    .q-ps__pick-specs {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: var(--q-fs-sm);
+        line-height: 1.6;
+        color: var(--q-text-muted);
+        transition: color .2s;
+    }
+
+    .q-ps__pick-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+        padding-top: var(--q-space-sm);
+    }
+
+    .q-ps__pick-price {
+        font-size: var(--q-fs-sm);
+        color: var(--q-text-muted);
+        transition: color .2s;
+    }
+
+    .q-ps__pick-price b {
+        display: block;
+        font: 700 18px/1.2 var(--q-heading-font);
+        color: var(--q-text-strong);
+        transition: color .2s;
+    }
+
+    .q-ps__pick-arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 32px;
+        block-size: 32px;
+        background: var(--q-fill-primary);
+        color: var(--q-on-fill-primary);
+    }
+
+    .q-ps__pick:hover {
+        border-color: var(--q-neutral-12);
+    }
+
+    .q-ps__pick:hover .q-ps__pick-media img {
+        transform: scale(1.06);
+    }
+
+    .q-ps__pick:hover .q-ps__pick-body {
+        background: var(--q-neutral-12);
+        color: #fff;
+    }
+
+    .q-ps__pick:hover :is(.q-ps__pick-count, .q-ps__pick-specs, .q-ps__pick-price, .q-ps__pick-price b) {
+        color: #fff;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .q-ps__pick-media img {
+            transition: none;
+        }
+
+        .q-ps__pick:hover .q-ps__pick-media img {
+            transform: none;
+        }
+    }
+
+    /* Zdjęcie obok nazwy: dwie równe kolumny, jak duża zajawka obok nazwy
+       (`.q-ps__big--side`). Kreska marki oddziela zdjęcie od treści, więc
+       przechodzi z górnej krawędzi treści na jej lewą. */
+    .q-ps__pick--side {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .q-ps__pick--side .q-ps__pick-body {
+        border-top: 0;
+        border-inline-start: 4px solid var(--q-fill-primary);
+    }
+
+    /* ── tło kafla wyboru ───────────────────────────────────────────
+       Te same rodzaje, co tło dużej zajawki (`.q-ps__big.q-ps--*`): barwa
+       obejmuje część z treścią, kadr zdjęcia zostaje na swoim tle. */
+    .q-ps__pick.q-ps--mist {
+        background: var(--q-neutral-4);
+    }
+
+    .q-ps__pick.q-ps--stone {
+        background: var(--q-neutral-6);
+    }
+
+    .q-ps__pick.q-ps--ink {
+        background: var(--q-neutral-12);
+        color: var(--q-neutral-1);
+    }
+
+    .q-ps__pick.q-ps--brand {
+        background: var(--q-fill-primary);
+        color: var(--q-on-fill-primary);
+    }
+
+    .q-ps__pick.q-ps--gradient {
+        background: linear-gradient(
+        var(--q-ps-angle, 120deg),
+        var(--q-ps-from, var(--q-neutral-4)),
+        var(--q-ps-to, var(--q-neutral-6))
+        );
+    }
+
+    .q-ps__pick.q-ps--photo {
+        position: relative;
+        background: var(--q-ps-photo) center / cover no-repeat;
+        color: var(--q-neutral-1);
+    }
+
+    .q-ps__pick.q-ps--light {
+        color: var(--q-neutral-1);
+    }
+
+    .q-ps__pick.q-ps--photo > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Na barwnym tle wyciszone napisy biorą barwę tekstu kafla, jak marka
+       i opis dużej zajawki: szarości z jasnej karty ginęły na ciemnym. */
+    .q-ps__pick:is(.q-ps--ink, .q-ps--brand, .q-ps--photo, .q-ps--light) :is(.q-ps__pick-count, .q-ps__pick-specs, .q-ps__pick-price, .q-ps__pick-price b) {
+        color: inherit;
+    }
+
+    /* Kafel na barwie marki: kreska i strzałka w barwie marki zlałyby się
+       z tłem, więc biorą atrament, jak przycisk na pasie marki. */
+    .q-ps__pick.q-ps--brand .q-ps__pick-body {
+        border-color: var(--q-neutral-12);
+    }
+
+    .q-ps__pick.q-ps--brand:not(:hover) .q-ps__pick-arrow {
+        background: var(--q-neutral-12);
+        color: var(--q-neutral-1);
+    }
+
+    /* Nazwa pod kursorem: barwa policzona w silniku pod kontrast z tłem
+       kafla, jak nazwa dużej zajawki. */
+    .q-ps__pick:is(.q-ps--ink, .q-ps--photo, .q-ps--light):hover .q-ps__pick-name {
+        color: var(--q-ps-title-hover, inherit);
+    }
+
+    @media (max-width: 991px) {
+        .q-ps__pick--side {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .q-ps__pick--side .q-ps__pick-body {
+            border-inline-start: 0;
+            border-top: 4px solid var(--q-fill-primary);
+        }
+    }
+
     @media (max-width: 991px) {
         .q-ps__hero {
             grid-template-columns: minmax(0, 1fr);
@@ -1233,6 +1462,11 @@
            szerokość przy proporcji pionowej ma 466 px wysokości, a cztery takie
            kafle to dwa tysiące pikseli przewijania na samą nawigację. */
         .q-ps__cats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        /* Kafle wyboru tak samo: dwa w rzędzie, jak zajawki na listingu. */
+        .q-ps__picks {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
