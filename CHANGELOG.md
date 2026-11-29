@@ -4,6 +4,14 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.46] - 2026-11-29
+
+### Fixed
+
+- **Home page, choice tiles, "Card" layout**: one hover effect, on the whole card. The
+  buttons no longer react on their own: under the cursor the first stays yellow and the
+  second turns white.
+
 ## [0.1.45] - 2026-11-29
 
 ### Changed

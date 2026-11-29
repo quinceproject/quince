@@ -1298,14 +1298,6 @@
         transition: background .2s, color .2s;
     }
 
-    /* Przycisk pod kursorem stoi zawsze na atramencie (treść karty pod
-       kursorem go dostaje), więc bierze pełną biel, oba rodzaje. */
-    .q-ps__pick-btn:hover {
-        background: #fff;
-        box-shadow: inset 0 0 0 1px #fff;
-        color: var(--q-neutral-12);
-    }
-
     .q-ps__pick-btn--ghost {
         background: transparent;
         box-shadow: inset 0 0 0 1px var(--q-border-hover);
@@ -1314,10 +1306,17 @@
 
     /* Na barwnym tle przycisk obramowany bierze barwę tekstu karty, a na
        barwie marki pełny przycisk przechodzi na atrament, jak strzałka. */
-    .q-ps__pick:is(.q-ps--ink, .q-ps--brand, .q-ps--photo, .q-ps--light, .q-ps--gradient) .q-ps__pick-btn--ghost:not(:hover),
-    .q-ps__pick--card:hover .q-ps__pick-btn--ghost:not(:hover) {
+    .q-ps__pick:is(.q-ps--ink, .q-ps--brand, .q-ps--photo, .q-ps--light, .q-ps--gradient) .q-ps__pick-btn--ghost {
         box-shadow: inset 0 0 0 1px currentColor;
         color: inherit;
+    }
+
+    /* Przyciski nie mają własnej reakcji: reaguje cała karta. Pod kursorem
+       karty pierwszy zostaje żółty, a drugi robi się biały na atramencie. */
+    .q-ps__pick--card:hover .q-ps__pick-btn--ghost {
+        background: #fff;
+        box-shadow: inset 0 0 0 1px #fff;
+        color: var(--q-neutral-12);
     }
 
     .q-ps__pick.q-ps--brand:not(:hover) .q-ps__pick-btn:not(.q-ps__pick-btn--ghost) {
