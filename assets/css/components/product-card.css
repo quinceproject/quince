@@ -50,6 +50,24 @@
         border-color: var(--q-fill-primary);
     }
 
+    /* Efekt „Ciemna treść” (Quince Engine → Karta produktu → Kafelek, koło
+       zębate). Część z tekstem bierze atrament, a WSZYSTKIE napisy bieleją,
+       także cena promocyjna: czerwień na atramencie nie ma kontrastu. Tak
+       samo jak kafle wyboru na stronie głównej. Zdjęcie, plakietki, narzędzia
+       i przycisk zakupu bez zmian. Tylko kafel: wiersz zostaje przy kresce. */
+    .q-pcard--tile-hover-ink:not(.q-grid--list .q-pcard) .q-pcard__body {
+        transition: background-color 200ms ease-out, color 200ms ease-out;
+    }
+
+    .q-pcard--tile-hover-ink:not(.q-grid--list .q-pcard):hover .q-pcard__body {
+        background: var(--q-neutral-12);
+        color: #fff;
+    }
+
+    .q-pcard--tile-hover-ink:not(.q-grid--list .q-pcard):hover :is(.q-pcard__brand, .q-pcard__name, .q-pcard__omnibus, .q-pcard__rating, .q-price__current, .q-price__old) {
+        color: #fff;
+    }
+
     /* --- obszar zdjęcia ---
        Proporcja pochodzi z konfiguracji PrestaShopa (Design → Image Settings),
        nie z motywu. Silnik podstawia ją w zmiennej; tu jest tylko wartość
