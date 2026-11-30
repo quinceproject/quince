@@ -4,6 +4,18 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.48] - 2026-11-30
+
+### Changed
+
+- **Forms, drop-down lists**: the country, the second country in the checkout invoice
+  details and the state use the theme list, the same as "Sort by" on the listing, instead
+  of the browser's native list. The real `<select>` stays hidden inside and is what the
+  form sends and what PrestaShop listens to (the address fields still reload after a
+  country change). Typing a letter jumps to the next option starting with it.
+- **Home page, choice tiles on a phone**: one tile per row in both layouts. Two in a row
+  broke the name, the parameters and the price word by word.
+
 ## [0.1.47] - 2026-11-29
 
 ### Fixed

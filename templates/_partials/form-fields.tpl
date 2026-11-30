@@ -31,7 +31,7 @@
      wartość od początku, więc napis stoi u nich uniesiony zawsze. *}
   <div class="mb-3{if $qPlywa} q-float{/if}{if $field.type === 'textarea'} q-float--multiline{/if}{if $field.name === 'vat_number' && !empty($qViesLookup)} q-float--action{/if}{if $field.type === 'password'} q-float--action q-float--eye{/if}{if $field.type === 'select' || $field.type === 'countrySelect' || $field.type === 'date'} q-float--stale{/if}{if !empty($field.errors)} has-error{/if}">
     {if ($field.type !== 'checkbox')}
-      <label class="form-label{if $field.required} required{/if}" for="field-{$field.name}">
+      <label class="form-label{if $field.required} required{/if}" for="field-{$field.name}{if $field.type === 'select' || $field.type === 'countrySelect'}-button{/if}">
         {if $field.type !== 'checkbox'}
           {$field.label}
         {/if}
@@ -40,29 +40,16 @@
 
     {if $field.type === 'select'}
 
+      {* Obie listy (zwykła i kraj) to lista motywu, jak sortowanie na
+         listingu: _partials/form-select.tpl. *}
       {block name='form_field_item_select'}
-        <select class="form-select" name="{$field.name}" id="field-{$field.name}" {if $field.required}required{/if}>
-          <option value disabled selected>{l s='-- please choose --' d='Shop.Forms.Labels'}</option>
-          {foreach from=$field.availableValues item="label" key="value"}
-            <option value="{$value}" {if $value eq $field.value} selected {/if}>{$label}</option>
-          {/foreach}
-        </select>
+        {include file='_partials/form-select.tpl' field=$field qSelectClass=''}
       {/block}
 
     {elseif $field.type === 'countrySelect'}
 
       {block name='form_field_item_country'}
-        <select
-        class="form-select js-country"
-        name="{$field.name}"
-        id="field-{$field.name}"
-        {if $field.required}required{/if}
-        >
-          <option value disabled selected>{l s='-- please choose --' d='Shop.Forms.Labels'}</option>
-          {foreach from=$field.availableValues item="label" key="value"}
-            <option value="{$value}" {if $value eq $field.value} selected {/if}>{$label}</option>
-          {/foreach}
-        </select>
+        {include file='_partials/form-select.tpl' field=$field qSelectClass='js-country'}
       {/block}
 
     {elseif $field.type === 'radio-buttons'}

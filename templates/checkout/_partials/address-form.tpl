@@ -64,13 +64,15 @@
       >{if $qFirma}{l s='Shipping Address' d='Shop.Theme.Checkout'}{else}{l s='Invoice details' d='Shop.Theme.Checkout'}{/if}</h3>
 
       <div class="mb-3 q-float q-float--stale">
-        <label class="form-label" for="field-other_id_country">{l s='Country' d='Shop.Forms.Labels'}</label>
-        <select class="form-select" name="other_id_country" id="field-other_id_country">
-          <option value disabled selected>{l s='-- please choose --' d='Shop.Forms.Labels'}</option>
-          {foreach from=$formFields.id_country.availableValues|default:[] item="etykieta" key="wartosc"}
-            <option value="{$wartosc}"{if $wartosc eq $formFields.id_country.value} selected{/if}>{$etykieta}</option>
-          {/foreach}
-        </select>
+        <label class="form-label" for="field-other_id_country-button">{l s='Country' d='Shop.Forms.Labels'}</label>
+        {* Ta sama lista co kraj dostawy (_partials/form-select.tpl). *}
+        {assign var=qKrajDrugi value=[
+          'name' => 'other_id_country',
+          'availableValues' => $formFields.id_country.availableValues|default:[],
+          'value' => $formFields.id_country.value|default:'',
+          'required' => false
+        ]}
+        {include file='_partials/form-select.tpl' field=$qKrajDrugi qSelectClass=''}
       </div>
 
       <div class="q-checkout2__row q-checkout2__row--2">

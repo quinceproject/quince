@@ -1,6 +1,6 @@
 name: quince
 display_name: Quince
-version: 0.1.47
+version: 0.1.48
 author:
   name: "Quince Project"
   email: "quinceproject@proton.me"
@@ -465,6 +465,13 @@ assets:
         path: assets/js/islands/slider.js
         position: bottom
         priority: 100
+      # Lista rozwijana motywu: sortowanie listingu i pola wyboru w formularzach
+      # (kraj i województwo w kasie, w adresach konta). Wszędzie, bo formularze
+      # adresu stoją na kilku stronach.
+      - id: quince-select
+        path: assets/js/islands/select.js
+        position: bottom
+        priority: 99
       - id: quince-picker
         path: assets/js/islands/picker.js
         position: bottom
@@ -594,10 +601,6 @@ assets:
     # Strony z listą produktów. Skrypt przenosi panel filtrów do szuflady na
     # wąskim ekranie, rozwija pas nad listą i przełącza siatkę na listę.
     category: &quince-listing-js
-      - id: quince-select
-        path: assets/js/islands/select.js
-        position: bottom
-        priority: 99
       - id: quince-listing
         path: assets/js/islands/listing.js
         position: bottom

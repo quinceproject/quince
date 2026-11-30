@@ -1610,13 +1610,10 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        /* Kafle wyboru tak samo: dwa w rzędzie, jak zajawki na listingu. */
+        /* Kafle wyboru po jednym w rzędzie, w obu układach. W połowie telefonu
+           nazwa, liczba produktów, parametry i cena łamały się słowo pod
+           słowem i kafla nie dało się przeczytać. */
         .q-ps__picks {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        /* Karty po jednej: w połowie telefonu opis i przyciski się nie mieszczą. */
-        .q-ps__picks:has(> .q-ps__pick--card) {
             grid-template-columns: minmax(0, 1fr);
         }
 

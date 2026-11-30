@@ -40,6 +40,15 @@
         line-height: 1.25;
     }
 
+    /* Lista rozwijana motywu w polu (`_partials/form-select.tpl`): przycisk
+       ma wymiary pola z pływającą etykietą, a wartość stoi pod uniesionym
+       napisem tak samo jak w polu tekstowym. */
+    .q-float > .q-select > .q-select__button {
+        block-size: var(--q-float-height);
+        padding-block: var(--q-float-pad-top) var(--q-float-pad-bottom);
+        line-height: 1.25;
+    }
+
     .q-float > textarea.form-control,
     .q-float > textarea.q-float__input {
         block-size: auto;
@@ -204,6 +213,7 @@
 
     .q-float.has-error > .form-control,
     .q-float.has-error > .form-select,
+    .q-float.has-error > .q-select > .q-select__button,
     .q-float.has-error > .input-group > .form-control {
         border-width: 2px;
         border-color: var(--q-field-border-invalid);
