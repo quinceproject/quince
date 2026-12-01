@@ -284,6 +284,19 @@
         }
     }
 
+    /* Pojemnik w pojemniku: szablon strony (`.q-container` karty produktu,
+       listingu, konta) stoi w `.columns-container.container` układu. Gutter
+       liczony jest od szerokości rodzica, a rodzic ma już dokładnie
+       `--q-container-width`, więc wewnętrzny dostawał zawsze pełne md
+       i treść była wcięta względem nagłówka. Odstęp od krawędzi daje
+       zewnętrzny, wewnętrzny nie dokłada nic. Na telefonie zostaje po sm
+       na każdym: razem 2×sm, tyle co nagłówek. */
+    @media (min-width: 768px) {
+        :is(.q-container, .container) :is(.q-container, .container) {
+            padding-inline: 0;
+        }
+    }
+
     .q-section + .q-section {
         margin-block-start: var(--q-section-gap);
     }

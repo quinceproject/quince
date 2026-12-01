@@ -4,6 +4,16 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.49] - 2026-12-01
+
+### Fixed
+
+- **Page width on the product page, listings, cart and sign-in**: the content lines up
+  with the header again. The page template's container sits inside the layout's
+  container, and from 768 px up it added its own side gutter on top, so the content was
+  20 px further from the edge than the logo and the menu. A container inside another
+  container no longer adds a gutter there; phones are unchanged.
+
 ## [0.1.48] - 2026-11-30
 
 ### Changed
