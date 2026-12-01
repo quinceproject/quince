@@ -4,6 +4,15 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.51] - 2026-12-01
+
+### Fixed
+
+- **Product card, "Dark content" hover**: the "See details" button label turns white with
+  the rest of the text. It stayed dark on the ink background and could not be read. The
+  button keeps a transparent background under the cursor too; the filled buy button is
+  unchanged.
+
 ## [0.1.50] - 2026-12-01
 
 ### Removed

@@ -68,6 +68,16 @@
         color: #fff;
     }
 
+    /* Przycisk konturowy („Zobacz szczegóły”) ma przezroczyste tło, więc na
+       atramencie jego ciemny napis znikał. Napis bieleje jak reszta tekstu,
+       a tło zostaje przezroczyste także pod kursorem: jasne wypełnienie
+       z `:hover` przycisku zgasiłoby biały napis. Przycisk zakupu
+       (wypełniony) bez zmian. */
+    .q-pcard--tile-hover-ink:not(.q-grid--list .q-pcard):hover .q-btn--secondary {
+        --btn-bg: transparent;
+        --btn-label: #fff;
+    }
+
     /* --- obszar zdjęcia ---
        Proporcja pochodzi z konfiguracji PrestaShopa (Design → Image Settings),
        nie z motywu. Silnik podstawia ją w zmiennej; tu jest tylko wartość
