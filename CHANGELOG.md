@@ -4,6 +4,13 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.50] - 2026-12-01
+
+### Removed
+
+- **Product page, buy panel**: the reviews module no longer adds its "Write your review"
+  button or its rating stars there. Both already stand under the product name.
+
 ## [0.1.49] - 2026-12-01
 
 ### Fixed
