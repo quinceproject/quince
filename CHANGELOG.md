@@ -4,6 +4,14 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.54] - 2026-12-02
+
+### Fixed
+
+- **Account, GDPR page**: the "Get my data" buttons are translated again. The theme had
+  changed the button text from the module's "GET MY DATA TO CSV/PDF", and the module's
+  translations are tied to that exact text, so the buttons stayed in English.
+
 ## [0.1.53] - 2026-12-02
 
 ### Fixed
