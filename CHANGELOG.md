@@ -4,6 +4,14 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.52] - 2026-12-02
+
+### Fixed
+
+- **Checkout, shipping step**: carrier logos are capped at 28 px in height. The size rule
+  targeted an image inside the logo element, but the logo class sits on the image itself,
+  so large logos (such as DPD) showed at their full file size.
+
 ## [0.1.51] - 2026-12-01
 
 ### Fixed

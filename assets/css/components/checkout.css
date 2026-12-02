@@ -1599,7 +1599,8 @@
         justify-self: end;
     }
 
-    .delivery-option__carrier-logo img { max-block-size: 1.75rem; inline-size: auto; }
+    /* Klasę ma sam <img> (steps/shipping.tpl), nie jego rodzic. */
+    .delivery-option__carrier-logo { max-block-size: 1.75rem; inline-size: auto; }
 
     /* Kwota na wąskim ekranie schodzi pod treść, zamiast ściskać się
        w trzeciej kolumnie obok terminu dostawy i nachodzić na tekst.
