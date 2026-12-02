@@ -15,24 +15,26 @@
     'use strict';
 
     function zwijanie(karta) {
+        /* Głowę za każdym razem szukamy od nowa: po zmianie przewoźnika rdzeń
+           podmienia `#js-checkout-summary` razem z przyciskiem, a karta
+           `[data-q-sum]` zostaje. Słuchacz wisi więc na karcie, nie na głowie. */
+        var ustaw = function (otwarte) {
+            karta.classList.toggle('q-ordersum--open', otwarte);
+            var glowa = karta.querySelector('[data-q-sum-toggle]');
+            if (glowa) glowa.setAttribute('aria-expanded', otwarte ? 'true' : 'false');
+        };
+
+        /* Nowa głowa przychodzi z szablonu z `aria-expanded="true"`,
+           więc przy każdym przebiegu wyrównujemy ją do stanu karty. */
+        ustaw(karta.classList.contains('q-ordersum--open'));
+
         if (karta.dataset.qSumGotowe) return;
         karta.dataset.qSumGotowe = '1';
 
-        var glowa = karta.querySelector('[data-q-sum-toggle]');
-        if (!glowa) return;
-
-        var ustaw = function (otwarte) {
-            karta.classList.toggle('q-ordersum--open', otwarte);
-            glowa.setAttribute('aria-expanded', otwarte ? 'true' : 'false');
-        };
-
-        glowa.addEventListener('click', function () {
+        karta.addEventListener('click', function (e) {
+            if (!e.target.closest('[data-q-sum-toggle]')) return;
             ustaw(!karta.classList.contains('q-ordersum--open'));
         });
-
-        /* Kolumna startuje rozwinięta, tak jak w prototypie, także na
-           wąskim ekranie, gdzie stoi nad formularzem. */
-        ustaw(karta.classList.contains('q-ordersum--open'));
     }
 
     /* ── zgoda i przycisk zapłaty do kolumny ──────────────────────
@@ -159,9 +161,36 @@
         });
     }
 
+    /* ── przyklejanie kolumny tylko, gdy mieści się w oknie ─────────
+
+       Wyższa od okna przyklejona nie pokazałaby dołu (zgód i przycisku
+       zapłaty), więc wtedy dostaje `--free` i jedzie ze stroną. Mierzymy
+       przy każdej zmianie wysokości kolumny (zwinięcie, przewoźnik, kod
+       rabatowy) i okna. Odstęp od góry bierzemy z `top` w CSS, żeby
+       nie trzymać tej samej liczby w dwóch miejscach. */
+    function przyklejanie() {
+        var kolumna = document.querySelector('.q-checkout2 > .q-checkout__side');
+        if (!kolumna) return;
+
+        var zmierz = function () {
+            var odstep = parseFloat(getComputedStyle(kolumna).top) || 0;
+            var miesci = kolumna.offsetHeight + 2 * odstep <= window.innerHeight;
+            kolumna.classList.toggle('q-checkout__side--free', !miesci);
+        };
+
+        zmierz();
+
+        if (kolumna.dataset.qSideGotowe) return;
+        kolumna.dataset.qSideGotowe = '1';
+
+        if (window.ResizeObserver) new ResizeObserver(zmierz).observe(kolumna);
+        window.addEventListener('resize', zmierz);
+    }
+
     function start() {
         document.querySelectorAll('[data-q-sum]').forEach(zwijanie);
         doKolumny();
+        przyklejanie();
     }
 
     if (document.readyState === 'loading') {
@@ -178,5 +207,8 @@
     if (window.prestashop && typeof prestashop.on === 'function') {
         prestashop.on('updatedCart', start);
         prestashop.on('changedCheckoutStep', start);
+        /* To zdarzenie podmienia kolumnę po wyborze przewoźnika. Rdzeń robi
+           to w swoim słuchaczu, więc nasz idzie po nim, dla pewności z opóźnieniem. */
+        prestashop.on('updatedDeliveryForm', function () { setTimeout(start, 0); });
     }
 }());

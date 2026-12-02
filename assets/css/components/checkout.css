@@ -913,13 +913,18 @@
         position: sticky;
         inset-block-start: var(--q-space-md);
         min-inline-size: 0;
-        max-block-size: calc(100dvh - 2 * var(--q-space-md));
-        overflow-y: auto;
 
         display: grid;
         gap: var(--q-space-md);
         align-content: start;
         box-shadow: var(--q-shadow-sm);
+    }
+
+    /* Kolumna wyższa od okna nie przykleja się, tylko jedzie ze stroną:
+       przyklejona nie pokazałaby dołu, a własny pasek przewijania w środku
+       strony jest gorszy. Klasę nadaje `checkout-summary.js` po pomiarze. */
+    .q-checkout2 > .q-checkout__side--free {
+        position: static;
     }
 
     /* Odstęp od nagłówka strony niesie kontener, tą samą wartością, co na

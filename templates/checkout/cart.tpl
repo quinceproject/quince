@@ -12,8 +12,9 @@
     {include file='_partials/breadcrumb.tpl'}
 
     <div class="q-cart__head">
+      {* Bez liczby produktów obok tytułu: tę samą informację podaje
+         pierwsza linia podsumowania („2 produkty” z kwotą). *}
       <h1 class="q-section-title q-cart__title">{l s='Shopping Cart' d='Shop.Theme.Checkout'}</h1>
-      <span class="q-cart__count">{l s='%count% products' sprintf=['%count%' => $cart.products_count] d='Shop.Theme.Checkout'}</span>
     </div>
 
     {* Podział szerokości ten sam, co na stronie produktu i w kasie:

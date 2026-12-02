@@ -4,6 +4,21 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.53] - 2026-12-02
+
+### Fixed
+
+- **Checkout, order column**: collapsing the product list works again after a carrier is
+  chosen. The core redraws the column on that change, and the click handler stayed on the
+  old, removed header.
+- **Checkout, order column**: the column sticks to the screen only when it fits in the
+  window. A taller column scrolls with the page instead of getting its own scroll bar.
+
+### Removed
+
+- **Cart page**: the product count next to the "Shopping Cart" title. The first line of the
+  summary already gives it.
+
 ## [0.1.52] - 2026-12-02
 
 ### Fixed

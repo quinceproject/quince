@@ -36,11 +36,6 @@
         margin: 0;
     }
 
-    .q-cart__count {
-        font-size: var(--q-fs-sm);
-        color: var(--q-meta-color);
-    }
-
     /* Zawartość po lewej, decyzja po prawej. Ten sam podział szerokości,
        co na stronie produktu i w kasie: ustawienie panelu zakupu rządzi
        też tą kolumną, nie sztywna wartość. `--q-pdp-glowna`/`--q-pdp-panel`
