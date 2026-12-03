@@ -4,6 +4,22 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.57] - 2026-12-03
+
+### Changed
+
+- **Privacy policy consent without a checkbox**: registration, the customer data form,
+  the contact form and the forms of the newsletter, product reviews and mail alerts show
+  the privacy policy wording as text, as checkout already did. The field is sent ticked
+  and hidden, since none of these forms can be sent without it. The text stands right
+  above the information clause.
+
+### Fixed
+
+- **Checkout, information clause**: the clause from Quince CMP shows under the order
+  button for signed-in customers too. Checkout hides the customer form from them, and
+  the clause went with it.
+
 ## [0.1.56] - 2026-12-03
 
 ### Changed

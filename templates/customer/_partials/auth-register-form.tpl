@@ -84,18 +84,30 @@
       {if !in_array($field.name, $qUlozone) && $field.type !== 'checkbox'}{form_field field=$field}{/if}
     {/foreach}
 
-    {* Zgody razem, pod kreską: to jedna partia decyzji. *}
+    {* Zgody razem, pod kreską: to jedna partia decyzji. Bez `psgdpr`
+       i `customer_privacy`: patrz niżej. *}
+    {assign var=qInformacje value=['psgdpr', 'customer_privacy']}
     {assign var=qZgody value=false}
     {foreach from=$formFields item="field"}
-      {if $field.type === 'checkbox'}{assign var=qZgody value=true}{/if}
+      {if $field.type === 'checkbox' && !in_array($field.name, $qInformacje)}{assign var=qZgody value=true}{/if}
     {/foreach}
     {if $qZgody}
       <div class="q-auth__consents">
         {foreach from=$formFields item="field"}
-          {if $field.type === 'checkbox'}{form_field field=$field}{/if}
+          {if $field.type === 'checkbox' && !in_array($field.name, $qInformacje)}{form_field field=$field}{/if}
         {/foreach}
       </div>
     {/if}
+
+    {* Polityka prywatności tak samo jak w kasie: bez konta nie ma rejestracji,
+       więc to informacja, nie wybór. Pole jedzie zaznaczone i ukryte (rdzeń
+       go wymaga), klient widzi sam tekst, tuż nad klauzulą informacyjną. *}
+    {foreach from=$formFields item="field"}
+      {if in_array($field.name, $qInformacje)}
+        <input type="hidden" name="{$field.name}" value="1">
+        <div class="q-auth__notice">{$field.label nofilter}</div>
+      {/if}
+    {/foreach}
 
     {$hook_create_account_form nofilter}
   {/block}

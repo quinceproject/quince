@@ -93,7 +93,16 @@
             <div class="q-identity-fields q-card__body">
               {foreach from=$formFields item="field"}
                 {if in_array($field.name, $qPodstawowe) || in_array($field.name, $qHaslo)}{continue}{/if}
+                {* Polityka prywatności: zaznaczona i ukryta, sam tekst, jak
+                   w kasie i przy rejestracji. *}
+                {if in_array($field.name, ['psgdpr', 'customer_privacy'])}{continue}{/if}
                 {form_field field=$field}
+              {/foreach}
+              {foreach from=$formFields item="field"}
+                {if in_array($field.name, ['psgdpr', 'customer_privacy'])}
+                  <input type="hidden" name="{$field.name}" value="1">
+                  <div class="q-auth__notice">{$field.label nofilter}</div>
+                {/if}
               {/foreach}
               {$hook_create_account_form nofilter}
             </div>

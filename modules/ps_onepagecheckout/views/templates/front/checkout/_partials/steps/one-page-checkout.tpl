@@ -133,10 +133,17 @@
         {assign var="customerPrivacyLabel" value=$field.label}
       {/if}
     {/foreach}
-    {if $psgdprLabel|default:'' || $customerPrivacyLabel|default:''}
+    {* Klauzula informacyjna z Quince CMP (`hookDisplayCustomerAccountForm`).
+       Zawsze, także dla zalogowanego klienta, któremu kasa nie pokazuje
+       formularza danych, a więc i hooka formularza. `mod` zawęża wywołanie
+       do jednego modułu: inne moduły podpięte pod ten hook dokładają pola
+       formularza konta, które tu nie mają czego szukać. *}
+    {capture name="qKlauzula"}{hook h='displayCustomerAccountForm' mod='quince_cmp'}{/capture}
+    {if $psgdprLabel|default:'' || $customerPrivacyLabel|default:'' || $smarty.capture.qKlauzula|trim}
       <div class="q-ordersum__clause">
         {if $psgdprLabel|default:''}<p>{$psgdprLabel nofilter}</p>{/if}
         {if $customerPrivacyLabel|default:''}<p>{$customerPrivacyLabel nofilter}</p>{/if}
+        {$smarty.capture.qKlauzula nofilter}
       </div>
     {/if}
   </div>

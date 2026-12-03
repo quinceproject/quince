@@ -18,16 +18,20 @@
     data-ps-ref="gdpr-consent"
     data-ps-data="{$smarty.capture.gdprData}"
   >
-    <span class="form-check">
-      <input id="psgdpr_consent_checkbox_{$psgdpr_id_module|escape:'htmlall':'UTF-8'}"
-        name="psgdpr_consent_checkbox"
-        type="checkbox"
-        value="1"
-        class="form-check-input"
-        data-ps-ref="gdpr-checkbox">
-      <label class="form-check-label" for="psgdpr_consent_checkbox_{$psgdpr_id_module|escape:'htmlall':'UTF-8'}">
-        {$psgdpr_consent_message nofilter}{* html data *}
-      </label>
-    </span>
+    {* Bez pola do zaznaczenia, tak samo jak w kasie i przy rejestracji:
+       formularza nie da się wysłać bez tej zgody, więc klient dostaje sam
+       tekst. Pole zostaje, zaznaczone i ukryte, bo skrypt psgdpr blokuje
+       przycisk wysyłki, dopóki go nie znajdzie zaznaczonego. Tekst to blok,
+       nie `<label>`: kliknięcie w etykietę odznaczałoby ukryte pole. *}
+    <input id="psgdpr_consent_checkbox_{$psgdpr_id_module|escape:'htmlall':'UTF-8'}"
+      name="psgdpr_consent_checkbox"
+      type="checkbox"
+      value="1"
+      checked
+      class="visually-hidden"
+      aria-hidden="true"
+      tabindex="-1"
+      data-ps-ref="gdpr-checkbox">
+    <div class="gdpr-consent__notice">{$psgdpr_consent_message nofilter}{* html data *}</div>
   </div>
 {/block}
