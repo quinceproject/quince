@@ -110,9 +110,71 @@
         return out;
     }
 
+    /**
+     * Na wąskim ekranie nagłówek dostaje w środek przycisk, który zwija sekcję.
+     * Nagłówek zostaje nagłówkiem: rola przycisku nadana samemu nagłówkowi
+     * zabierałaby czytnikom ekranu (i agentom) jego znaczenie. Przycisk daje
+     * obsługę klawiatury bez własnego kodu.
+     *
+     * Odnośnik i przyciski modułów zostają poza naszym przyciskiem, bo element
+     * klikalny w przycisku jest niedozwolony. Gdy cały tekst nagłówka siedzi
+     * w odnośniku, przycisk jest samym znakiem rozwinięcia z nazwą dla czytnika.
+     */
+    function wstawPrzycisk(sekcja) {
+        if (sekcja.przycisk) {
+            return;
+        }
+
+        var przycisk = document.createElement('button');
+        przycisk.type = 'button';
+        przycisk.className = 'q-footer__sect-btn';
+        przycisk.setAttribute('aria-expanded', 'false');
+        przycisk.setAttribute('aria-controls', sekcja.fold.id);
+
+        var wezly = Array.prototype.filter.call(sekcja.tytul.childNodes, function (wezel) {
+            return !(wezel.nodeType === 1 && wezel.matches('a, button'));
+        });
+
+        var tekst = wezly.filter(function (wezel) {
+            return wezel.textContent.trim() !== '';
+        });
+
+        // Przycisk staje tam, gdzie był tekst nagłówka, żeby po zdjęciu
+        // przycisku treść wróciła w tej samej kolejności. Bez tekstu (nazwa
+        // w odnośniku) przycisk ze znakiem rozwinięcia idzie na koniec.
+        sekcja.tytul.insertBefore(przycisk, tekst[0] || null);
+        wezly = tekst;
+        wezly.forEach(function (wezel) {
+            przycisk.appendChild(wezel);
+        });
+
+        if (!przycisk.textContent.trim()) {
+            var link = sekcja.tytul.querySelector('a');
+            przycisk.setAttribute('aria-label', (link ? link.textContent : sekcja.tytul.textContent).trim());
+        }
+
+        sekcja.przycisk = przycisk;
+    }
+
+    /** Szeroki ekran: treść wraca z przycisku do nagłówka, przycisk znika. */
+    function zdejmijPrzycisk(sekcja) {
+        var przycisk = sekcja.przycisk;
+
+        if (!przycisk) {
+            return;
+        }
+
+        while (przycisk.firstChild) {
+            sekcja.tytul.insertBefore(przycisk.firstChild, przycisk);
+        }
+
+        przycisk.remove();
+        sekcja.przycisk = null;
+    }
+
     function otworz(sekcja) {
         sekcja.element.classList.add('is-open');
-        sekcja.tytul.setAttribute('aria-expanded', 'true');
+        sekcja.przycisk.setAttribute('aria-expanded', 'true');
         // Wysokość mierzona, a nie z góry przyjęta: lista ośmiu odnośników
         // i lista dwóch nie mieszczą się w tej samej liczbie.
         sekcja.fold.style.maxHeight = sekcja.fold.scrollHeight + 'px';
@@ -120,7 +182,7 @@
 
     function zamknij(sekcja) {
         sekcja.element.classList.remove('is-open');
-        sekcja.tytul.setAttribute('aria-expanded', 'false');
+        sekcja.przycisk.setAttribute('aria-expanded', 'false');
         sekcja.fold.style.maxHeight = '';
     }
 
@@ -133,9 +195,14 @@
 
         var media = window.matchMedia(PROG);
 
-        sekcje.forEach(function (sekcja) {
-            sekcja.tytul.addEventListener('click', function () {
-                if (!media.matches) {
+        sekcje.forEach(function (sekcja, i) {
+            sekcja.fold.id = sekcja.fold.id || 'q-footer-fold-' + (i + 1);
+            sekcja.przycisk = null;
+
+            // Słuchamy na nagłówku: klik w przycisk do niego dochodzi, a przycisk
+            // powstaje i znika przy każdej zmianie szerokości ekranu.
+            sekcja.tytul.addEventListener('click', function (e) {
+                if (!media.matches || !sekcja.przycisk || !sekcja.przycisk.contains(e.target)) {
                     return;
                 }
 
@@ -145,18 +212,6 @@
                     otworz(sekcja);
                 }
             });
-
-            // Nagłówek nie jest przyciskiem w znaczniku, bo na szerokim ekranie
-            // niczego nie przełącza. Rolę i obsługę klawiatury dostaje wtedy,
-            // kiedy zaczyna działać.
-            sekcja.tytul.addEventListener('keydown', function (e) {
-                if (!media.matches || (e.key !== 'Enter' && e.key !== ' ')) {
-                    return;
-                }
-
-                e.preventDefault();
-                sekcja.tytul.click();
-            });
         });
 
         function przelacz() {
@@ -164,9 +219,8 @@
                 stopka.classList.add('q-footer--folded');
 
                 sekcje.forEach(function (sekcja) {
-                    sekcja.tytul.setAttribute('role', 'button');
-                    sekcja.tytul.setAttribute('tabindex', '0');
-                    sekcja.tytul.setAttribute('aria-expanded', 'false');
+                    wstawPrzycisk(sekcja);
+                    sekcja.przycisk.setAttribute('aria-expanded', 'false');
                     sekcja.fold.style.maxHeight = '';
                     sekcja.element.classList.remove('is-open');
                 });
@@ -175,13 +229,11 @@
             }
 
             // Szeroki ekran: stopka wraca do czterech kolumn, więc nagłówek
-            // przestaje być przyciskiem, a treść przestaje mieć limit wysokości.
+            // traci przycisk, a treść przestaje mieć limit wysokości.
             stopka.classList.remove('q-footer--folded');
 
             sekcje.forEach(function (sekcja) {
-                sekcja.tytul.removeAttribute('role');
-                sekcja.tytul.removeAttribute('tabindex');
-                sekcja.tytul.removeAttribute('aria-expanded');
+                zdejmijPrzycisk(sekcja);
                 sekcja.fold.style.maxHeight = '';
                 sekcja.element.classList.remove('is-open');
             });

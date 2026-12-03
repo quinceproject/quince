@@ -4,6 +4,18 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.60] - 2026-12-03
+
+### Fixed
+
+- **Footer on phones, section headings**: a heading stays a heading; a button inside it
+  folds and unfolds the section. The heading itself took `role="button"`, which hid it
+  as a heading from screen readers and AI agents (Lighthouse: "ARIA role should be
+  appropriate for the element").
+- **Footer on phones, section height**: every folded section has the same height.
+  Headings from PrestaShop modules kept a gap below them and a taller line than the
+  link block headings.
+
 ## [0.1.59] - 2026-12-03
 
 ### Fixed

@@ -244,18 +244,60 @@
         border-block-end: 1px solid var(--q-band-footer-border);
     }
 
-    .q-footer--folded .q-footer__sect-trigger {
+    /* Nagłówek zostaje nagłówkiem; zwija przycisk wstawiony w jego środek
+       (wyspa stopki). Przycisk przejmuje krój, wielkość liter i kolor nagłówka. */
+    /* Podwójna klasa stopki: nagłówki modułów (`.footer-block__title`) mają
+       niżej w pliku regułę tej samej wagi z odstępem pod spodem. Wysokość
+       wiersza jedna dla `<p>` z modułów i `<h3>` z bloków linków, żeby
+       wszystkie sekcje złożonej stopki miały tę samą wysokość. */
+    .q-footer.q-footer--folded .q-footer__sect-trigger {
         display: flex;
+        align-items: center;
+        gap: var(--q-space-sm);
+
+        margin: 0;
+        line-height: var(--q-lh-tight);
+    }
+
+    .q-footer--folded .q-footer__sect-btn {
+        display: flex;
+        flex: 1 1 auto;
         align-items: center;
         justify-content: space-between;
         gap: var(--q-space-sm);
 
         margin: 0;
-        padding-block: var(--q-space-md);
+        padding: var(--q-space-md) 0;
+        border: 0;
+        background: none;
+        appearance: none;
+
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        text-align: start;
+        color: inherit;
         cursor: pointer;
     }
 
-    .q-footer--folded .q-footer__sect-trigger::after {
+    /* Nazwa sekcji w odnośniku obok: przycisk to sam znak rozwinięcia,
+       który stoi przy prawej krawędzi jak w pozostałych sekcjach. */
+    /* Nazwa w odnośniku: bez odstępu, który odnośniki stopki mają na liście. */
+    .q-footer.q-footer--folded .q-footer__sect-trigger > a {
+        padding-block: 0;
+    }
+
+    .q-footer--folded .q-footer__sect-btn:empty {
+        align-self: stretch;
+        justify-content: flex-end;
+        padding-block: 0;
+    }
+
+    .q-footer--folded .q-footer__sect-trigger:has(> .q-footer__sect-btn:empty) {
+        padding-block: var(--q-space-md);
+    }
+
+    .q-footer--folded .q-footer__sect-btn::after {
         content: '';
         flex: none;
 
@@ -272,7 +314,7 @@
         transition: transform .2s ease;
     }
 
-    .q-footer--folded .q-footer__sect.is-open > .q-footer__sect-trigger::after {
+    .q-footer--folded .q-footer__sect.is-open > .q-footer__sect-trigger > .q-footer__sect-btn::after {
         transform: rotate(45deg);
     }
 
@@ -325,7 +367,7 @@
 
     /* Przycisk zwijania kolumny, doklejany przez moduły na wąskie ekrany: nasza
        stopka zwija kolumny inaczej, więc zostałby sam obok nazwy. */
-    .q-footer__nav .footer-block__title button {
+    .q-footer__nav .footer-block__title button:not(.q-footer__sect-btn) {
         display: none;
     }
 
