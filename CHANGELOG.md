@@ -4,6 +4,17 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.56] - 2026-12-03
+
+### Changed
+
+- **Product page, gallery**: "Zoom on click" now zooms the photo inside the frame, as in
+  the Flavor theme, instead of opening the enlarged view on top. A click zooms 2.5 times
+  around the clicked point, the mouse moves the zoomed part, and a second click, Esc or
+  another photo zooms back out. The magnifier does the same and turns into "zoom out".
+  The large version of the photo loads on zoom, so the zoomed photo is sharp. On touch
+  screens, with the option off, and on a film, a click still opens the enlarged view.
+
 ## [0.1.55] - 2026-12-03
 
 ### Added

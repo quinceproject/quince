@@ -252,10 +252,106 @@
             });
         }
 
+        /* ── powiększenie w kadrze (włącznik „Zoom on click”) ──
+           Zachowanie przeniesione 1:1 z Flavora: kliknięcie powiększa 2,5 raza
+           wokół punktu kliknięcia, ruch myszy przesuwa powiększony fragment,
+           wyjście kursora z kadru wraca do środka, drugie kliknięcie, Esc albo
+           zmiana zdjęcia pomniejsza. Tylko przy myszy: palcem nie da się
+           „wodzić" po zdjęciu, więc ekran dotykowy dostaje podgląd na wierzchu. */
+        var mysz = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+
+        function wKadrze() {
+            return galeria.hasAttribute('data-q-inner-zoom')
+                && !galeria.classList.contains('is-video')
+                && !!mysz && mysz.matches;
+        }
+
+        function punkt(e) {
+            var r = kadr.getBoundingClientRect();
+
+            return ((e.clientX - r.left) / r.width) * 100 + '% ' + ((e.clientY - r.top) / r.height) * 100 + '%';
+        }
+
+        function pomniejsz() {
+            if (!kadr.classList.contains('is-zoomed')) {
+                return;
+            }
+
+            kadr.classList.remove('is-zoomed');
+            zdjecie.style.transformOrigin = '';
+        }
+
+        function przelaczPowiekszenie(e) {
+            if (kadr.classList.contains('is-zoomed')) {
+                pomniejsz();
+
+                return;
+            }
+
+            if (e) {
+                zdjecie.style.transformOrigin = punkt(e);
+            }
+
+            kadr.classList.add('is-zoomed');
+            dociagnijDuze();
+        }
+
+        /**
+         * Kadr pokazuje `medium`, a 2,5 raza powiększony byłby rozmyty, więc
+         * przy powiększeniu podmieniamy go na `large` bieżącego zdjęcia.
+         * Najpierw pobieramy je w tle i podmieniamy dopiero gotowe: bez tego
+         * kadr na chwilę pustoszał. Po pomniejszeniu duże zostaje (jest już
+         * pobrane), a `medium` wraca dopiero przy zmianie zdjęcia.
+         */
+        function dociagnijDuze() {
+            var mini = miniatury[teraz];
+            var zrodlo = mini && !czyFilm(mini) ? mini : zdjecie;
+            var adresy = {
+                duze: zrodlo.getAttribute('data-q-large'),
+                webp: zrodlo.getAttribute('data-q-large-webp'),
+                avif: zrodlo.getAttribute('data-q-large-avif'),
+            };
+
+            if (!adresy.duze || zdjecie.getAttribute('src') === adresy.duze) {
+                return;
+            }
+
+            // Pobieramy ten format, który wybierze `<picture>`: pierwszy z listy.
+            var wstepne = new Image();
+
+            wstepne.onload = function () {
+                if (miniatury[teraz] === mini) {
+                    ustawZdjecie(zdjecie, adresy);
+                }
+            };
+            wstepne.src = adresy.avif || adresy.webp || adresy.duze;
+        }
+
+        kadr.addEventListener('mousemove', function (e) {
+            if (kadr.classList.contains('is-zoomed')) {
+                zdjecie.style.transformOrigin = punkt(e);
+            }
+        });
+
+        kadr.addEventListener('mouseleave', function () {
+            if (kadr.classList.contains('is-zoomed')) {
+                zdjecie.style.transformOrigin = '50% 50%';
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                pomniejsz();
+            }
+        });
+
         function pokaz(numer) {
             if (!miniatury.length) {
                 return;
             }
+
+            // Inne zdjęcie wchodzi w normalnej skali, jak we Flavorze.
+            pomniejsz();
 
             teraz = (numer + miniatury.length) % miniatury.length;
 
@@ -356,12 +452,6 @@
         }, { passive: true });
 
         /* ── podgląd na wierzchu ── */
-
-        // Sklep wyłączył powiększenie (włącznik „Zoom on click”): kadr zostaje
-        // zwykłym zdjęciem, bez okna na wierzchu.
-        if (galeria.hasAttribute('data-q-no-zoom')) {
-            return;
-        }
 
         var podglad = document.querySelector('[data-q-lightbox]');
 
@@ -540,7 +630,7 @@
             podglad.showModal();
         }
 
-        kadr.addEventListener('click', function () {
+        kadr.addEventListener('click', function (e) {
             if (poPrzesunieciu) {
                 return;
             }
@@ -552,6 +642,12 @@
                 return;
             }
 
+            if (wKadrze()) {
+                przelaczPowiekszenie(e);
+
+                return;
+            }
+
             otworzPodglad();
         });
 
@@ -560,6 +656,13 @@
                 // Lupa działa też na filmie, a jej kliknięcie nie może wracać
                 // do kadru: tam przy filmie nic się nie dzieje.
                 zdarzenie.stopPropagation();
+
+                if (wKadrze()) {
+                    przelaczPowiekszenie(zdarzenie);
+
+                    return;
+                }
+
                 otworzPodglad();
             });
         }

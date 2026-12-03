@@ -92,6 +92,32 @@
         outline-offset: 2px;
     }
 
+    /* Ikona lupy: „pomniejsz" tylko w powiększonym kadrze. */
+    .q-gallery__zoom-out { display: none; }
+    .q-gallery__frame.is-zoomed .q-gallery__zoom-in { display: none; }
+    .q-gallery__frame.is-zoomed .q-gallery__zoom-out { display: block; }
+
+    /* --- powiększenie w kadrze (włącznik „Zoom on click”) ---
+       Wartości z Flavora: 1,05 po najechaniu, 2,5 po kliknięciu, przejście
+       0,3 s. Punkt powiększenia (`transform-origin`) ustawia skrypt i zmienia
+       się bez przejścia, żeby obraz szedł za kursorem. Tylko przy myszy,
+       tak samo jak w skrypcie. */
+    @media (hover: hover) and (pointer: fine) {
+        .q-gallery--inner-zoom .q-gallery__img {
+            transition: transform .3s ease, transform-origin 0s;
+        }
+
+        .q-gallery--inner-zoom:not(.is-video) .q-gallery__frame:hover:not(.is-zoomed):not(:has(.q-gallery__zoom:hover)) .q-gallery__img {
+            transform: scale(1.05);
+        }
+
+        .q-gallery--inner-zoom .q-gallery__frame.is-zoomed { cursor: zoom-out; }
+
+        .q-gallery--inner-zoom .q-gallery__frame.is-zoomed .q-gallery__img {
+            transform: scale(2.5);
+        }
+    }
+
     /* --- pas miniatur --- */
 
     .q-gallery__thumbs {
@@ -501,7 +527,6 @@
        Sama lupa zostaje: film też otwiera się w podglądzie na wierzchu, tylko
        drogą przycisku, a nie kliknięcia w obraz. */
     .q-gallery.is-video .q-gallery__frame { cursor: default; }
-    .q-gallery--no-zoom .q-gallery__frame { cursor: default; }
 
     .q-gallery.is-video .q-gallery__zoom { z-index: 2; }
 
