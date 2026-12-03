@@ -501,6 +501,7 @@
        Sama lupa zostaje: film też otwiera się w podglądzie na wierzchu, tylko
        drogą przycisku, a nie kliknięcia w obraz. */
     .q-gallery.is-video .q-gallery__frame { cursor: default; }
+    .q-gallery--no-zoom .q-gallery__frame { cursor: default; }
 
     .q-gallery.is-video .q-gallery__zoom { z-index: 2; }
 

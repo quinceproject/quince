@@ -56,9 +56,18 @@
                 </td>
                 <td class="q-order-table__cell--payment" data-label="{l s='Payment' d='Shop.Theme.Checkout'}">{$order.details.payment}</td>
                 <td class="q-order-table__cell--actions" data-label="">
-                  <a class="btn btn-outline-primary btn-sm" href="{$order.details.details_url}" data-link-action="view-order-details">
-                    {l s='Details' d='Shop.Theme.Customeraccount'}
-                  </a>
+                  <div class="q-order-table__actions">
+                    {* Ten sam adres co przycisk w szczegółach zamówienia. Pusty,
+                       gdy sklep wyłączył ponowne zamawianie (PS_DISALLOW_HISTORY_REORDERING). *}
+                    {if $order.details.reorder_url}
+                      <a class="btn btn-outline-primary btn-sm" href="{$order.details.reorder_url}">
+                        {l s='Reorder' d='Shop.Theme.Actions'}
+                      </a>
+                    {/if}
+                    <a class="btn btn-outline-primary btn-sm" href="{$order.details.details_url}" data-link-action="view-order-details">
+                      {l s='Details' d='Shop.Theme.Customeraccount'}
+                    </a>
+                  </div>
                 </td>
               </tr>
             {/foreach}
@@ -66,11 +75,6 @@
         </table>
       </div>
     </div>
-
-    <p class="q-order-hint">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></svg>
-      {l s='To reorder the same products, open the order details and click "Reorder".' d='Shop.Theme.Customeraccount'}
-    </p>
   {else}
     <div class="alert alert-info" role="alert">{l s='You have not placed any orders.' d='Shop.Notifications.Warning'}</div>
   {/if}

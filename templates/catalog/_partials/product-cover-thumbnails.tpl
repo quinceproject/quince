@@ -18,7 +18,10 @@
 {if $product.images|@count > 0}
   {assign var=qOkladka value=$product.default_image|default:$product.images[0]}
 
-  <div class="q-gallery" data-q-gallery>
+  {* Wyłączone powiększenie (włącznik „Zoom on click” w panelu): bez lupy,
+     a skrypt galerii nie podpina podglądu pod kliknięcie w kadr. *}
+  {assign var=qZoom value=$qZoom|default:true}
+  <div class="q-gallery{if !$qZoom} q-gallery--no-zoom{/if}" data-q-gallery{if !$qZoom} data-q-no-zoom{/if}>
     <div class="q-gallery__frame" data-q-frame>
       {* Kadr na stronie bierze `medium`: kwadrat w rozmiarze kadru. `large` jest
          tylko do powiększenia (adresy w `data-q-large*`), bo ma proporcje
@@ -91,6 +94,7 @@
         {/foreach}
       {/if}
 
+      {if $qZoom}
       <button class="q-gallery__zoom" type="button" data-q-zoom
               aria-label="{l s='Zoom' d='Shop.Theme.Actions'}"
               title="{l s='Zoom' d='Shop.Theme.Actions'}">
@@ -100,6 +104,7 @@
           <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/>
         </svg>
       </button>
+      {/if}
     </div>
 
     {if $product.images|@count > 1 || $qFilmy}

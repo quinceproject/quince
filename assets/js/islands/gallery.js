@@ -357,6 +357,12 @@
 
         /* ── podgląd na wierzchu ── */
 
+        // Sklep wyłączył powiększenie (włącznik „Zoom on click”): kadr zostaje
+        // zwykłym zdjęciem, bez okna na wierzchu.
+        if (galeria.hasAttribute('data-q-no-zoom')) {
+            return;
+        }
+
         var podglad = document.querySelector('[data-q-lightbox]');
 
         if (!podglad || typeof podglad.showModal !== 'function') {

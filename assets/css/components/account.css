@@ -954,16 +954,13 @@
 
     .q-order-table__ref a:hover { color: var(--q-link-hover); }
 
-    .q-order-hint {
+    /* „Zamów ponownie" i „Szczegóły" obok siebie, do prawej krawędzi. */
+    .q-order-table__actions {
         display: flex;
-        align-items: center;
+        justify-content: flex-end;
         gap: var(--q-space-xs);
-        margin: var(--q-space-sm) 0 0;
-        font-size: var(--q-fs-xs);
-        color: var(--q-text-muted);
+        white-space: nowrap;
     }
-
-    .q-order-hint svg { flex: none; }
 
     /* ── adresy ───────────────────────────────────────── */
 

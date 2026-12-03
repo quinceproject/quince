@@ -28,7 +28,8 @@
 {elseif $qId == 'gallery'}
   {include file='catalog/_partials/product-cover-thumbnails.tpl'
     qWideo=$qEl.options.video|default:true
-    qFilmPierwszy=$qEl.options.video_first|default:false}
+    qFilmPierwszy=$qEl.options.video_first|default:false
+    qZoom=$qEl.options.zoom|default:true}
 
 {elseif $qId == 'badges'}
   {include file='catalog/_partials/product-flags.tpl' qBadgesClass='q-pdp__badges'}

@@ -4,6 +4,21 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.55] - 2026-12-03
+
+### Added
+
+- **Account, order history**: every order has a "Reorder" button next to "Details". The
+  hint under the table that sent the customer to the order details for it is gone. The
+  button hides when the shop turns reordering off.
+
+### Fixed
+
+- **Product page, gallery**: the "Zoom on click" option works. Switched off, the gallery
+  has no magnifier and a click on the photo no longer opens the enlarged view.
+- **Checkout, saved addresses**: the radio button lines up with the first line of the
+  address card. The touch-target padding of the checkbox row pushed it down.
+
 ## [0.1.54] - 2026-12-02
 
 ### Fixed

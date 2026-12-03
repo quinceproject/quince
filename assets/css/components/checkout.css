@@ -2378,3 +2378,16 @@
     .bg-white { background: var(--q-card-bg); }
 }
 
+/* Warstwa komponentów, nie układu: `.form-check` (field.css) siedzi
+   w `quince.components` i z warstwy `quince.layout` nie da się go nadpisać. */
+@layer quince.components {
+    /* Kółko na wysokości pierwszego wiersza (nazwy adresu). `.form-check`
+       ma odstęp dotykowy w `padding-block`, który tutaj spychał kółko
+       w dół; celem kliknięcia jest i tak cała karta. */
+    .opc-address-item > .form-check {
+        min-block-size: 1lh;
+        padding-block: 0;
+        align-items: center;
+    }
+}
+
