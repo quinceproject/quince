@@ -4,6 +4,16 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.59] - 2026-12-03
+
+### Fixed
+
+- **Checkout, terms checkbox**: the same space above (from the line) and below (to the
+  order button). The checkout module's own `padding-top: 2em` pushed it down onto the
+  button.
+- **Checkout, privacy policy for signed-in customers**: the privacy policy wording shows
+  under the order button above the information clause (needs Quince CMP 0.5.1).
+
 ## [0.1.58] - 2026-12-03
 
 ### Changed

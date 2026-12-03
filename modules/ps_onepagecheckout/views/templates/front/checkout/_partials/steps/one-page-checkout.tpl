@@ -138,7 +138,11 @@
        formularza danych, a więc i hooka formularza. `mod` zawęża wywołanie
        do jednego modułu: inne moduły podpięte pod ten hook dokładają pola
        formularza konta, które tu nie mają czego szukać. *}
-    {capture name="qKlauzula"}{hook h='displayCustomerAccountForm' mod='quince_cmp'}{/capture}
+    {* Zalogowany klient nie dostaje formularza danych, więc i pola psgdpr
+       z tekstem o polityce prywatności. `qcmp_privacy` prosi Quince CMP
+       o ten sam tekst nad klauzulą. Gość ma go już wyżej, z pola psgdpr. *}
+    {assign var="qPrywatnosc" value=($customer.is_logged && $psgdprLabel == '')}
+    {capture name="qKlauzula"}{hook h='displayCustomerAccountForm' mod='quince_cmp' qcmp_privacy=$qPrywatnosc}{/capture}
     {if $psgdprLabel|default:'' || $customerPrivacyLabel|default:'' || $smarty.capture.qKlauzula|trim}
       <div class="q-ordersum__clause">
         {if $psgdprLabel|default:''}<p>{$psgdprLabel nofilter}</p>{/if}

@@ -313,6 +313,10 @@
 
     .q-ordersum__clamp p { display: inline; margin: 0; }
 
+    /* Tekst o polityce prywatności (zalogowany klient) we własnym wierszu,
+       nad klauzulą. */
+    .q-ordersum__clamp .qcmp-privacy-notice { display: block; margin-block-end: var(--q-space-xs); }
+
     .q-ordersum__clamp.is-open {
         display: block;
         -webkit-line-clamp: unset;
@@ -2339,6 +2343,17 @@
        odstęp od góry daje `gap` rodzica (`.q-ordersum__foot`), reguła wyżej
        dokładałaby drugi, własny. */
     #conditions-to-approve.one-page-checkout__footer { margin-block-start: 0; }
+
+    /* W kolumnie zamówienia zgody stoją tak samo daleko od kreski nad nimi
+       (padding stopki) jak od przycisku pod nimi. Arkusz modułu kasy daje
+       `.one-page-checkout__footer` własne `padding-top: 2em`, które spychało
+       zgody w dół, prawie na przycisk; `gap` stopki to tylko 5 px, więc
+       resztę do pełnego odstępu dokłada margines. `!important`, bo arkusz
+       modułu stoi poza warstwami motywu i wygrywa z każdą regułą w warstwie. */
+    .q-ordersum__foot #conditions-to-approve {
+        padding-block-start: 0 !important;
+        margin-block-end: calc(var(--q-space-md) - var(--q-space-xs));
+    }
 
     #conditions-to-approve .form-check { margin: 0; }
 
