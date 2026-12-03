@@ -4,6 +4,15 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.61] - 2026-12-03
+
+### Added
+
+- **Newsletter confirmed by email** (with Quince CMP 0.6.0 and a module that sends the
+  confirmation): the newsletter block says "Check your inbox: we have sent you a link to
+  confirm your newsletter subscription." instead of "subscribed", and the account settings
+  show under the empty newsletter box that the sign-up waits for the click in the email.
+
 ## [0.1.60] - 2026-12-03
 
 ### Fixed

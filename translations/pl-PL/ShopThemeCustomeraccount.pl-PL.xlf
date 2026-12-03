@@ -261,6 +261,10 @@
         <source>Create an account to track your orders, save products and buy faster.</source>
         <target>Stwórz konto, aby śledzić zamówienia, zapisywać produkty i kupować szybciej.</target>
       </trans-unit>
+      <trans-unit id="quince.account.newsletter_pending" resname="Waiting for your confirmation: click the link in the email we have sent you.">
+        <source>Waiting for your confirmation: click the link in the email we have sent you.</source>
+        <target>Czekamy na potwierdzenie: kliknij link w wiadomości, którą do Ciebie wysłaliśmy.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

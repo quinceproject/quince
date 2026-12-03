@@ -12,7 +12,13 @@
       <form class="col-lg-6" action="{$urls.current_url}#emailsubscription_anchor_{$hookName}" method="post">
         {if $msg}
           <div class="alert {if $nw_error}alert-danger{else}alert-success{/if} alert-dismissible fade show mb-2" role="alert" tabindex="0">
-            {$msg}
+            {* Zapis czeka na kliknięcie w link z maila (Quince CMP): komunikat
+               modułu „zapisano” byłby nieprawdą. *}
+            {if !$nw_error && !empty($qcmp_confirm_newsletter)}
+              {l s='Check your inbox: we have sent you a link to confirm your newsletter subscription.' d='Shop.Theme.Global'}
+            {else}
+              {$msg}
+            {/if}
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
           </div>
         {/if}

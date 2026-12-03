@@ -178,6 +178,10 @@
         <source>x%quantity%</source>
         <target>x%quantity%</target>
       </trans-unit>
+      <trans-unit id="quince.newsletter.confirm_sent" resname="Check your inbox: we have sent you a link to confirm your newsletter subscription.">
+        <source>Check your inbox: we have sent you a link to confirm your newsletter subscription.</source>
+        <target>Sprawdź skrzynkę e-mail: wysłaliśmy link, którym potwierdzisz zapis na newsletter.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

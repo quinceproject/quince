@@ -93,6 +93,14 @@
             {$field.label nofilter}
           </label>
         </div>
+        {* Zapis na newsletter czeka na kliknięcie w link z maila (Quince CMP
+           z modułem wysyłającym mail). Do tej chwili pole jest puste, więc
+           klient musi wiedzieć dlaczego. *}
+        {if $field.name === 'newsletter' && !empty($qcmp_pending) && in_array('newsletter', $qcmp_pending)}
+          <div class="form-text">
+            {l s='Waiting for your confirmation: click the link in the email we have sent you.' d='Shop.Theme.Customeraccount'}
+          </div>
+        {/if}
       {/block}
 
     {elseif $field.type === 'date'}

@@ -525,6 +525,12 @@
         color: var(--q-meta-color);
     }
 
+    /* Podpowiedź pod polem wyboru zaczyna się tam, gdzie jego napis. */
+    .form-check + .form-text {
+        margin-block-start: 0;
+        padding-inline-start: calc(var(--q-choice-size) + var(--q-choice-gap));
+    }
+
     /* Pole z przyciskiem doklejonym od końca: hasło z okiem, kod rabatowy,
        wyszukiwanie. Przycisk dziedziczy wysokość pola, a stykające się rogi
        są wyprostowane, żeby oba czytały się jako jedna kontrolka. */
