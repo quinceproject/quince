@@ -302,6 +302,43 @@
 
     .q-ordersum__clause p:last-child { margin-block-end: 0; }
 
+    /* Klauzula informacyjna: trzy wiersze, reszta po „Rozwiń”. */
+    .q-ordersum__clamp {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        overflow: hidden;
+    }
+
+    .q-ordersum__clamp p { display: inline; margin: 0; }
+
+    .q-ordersum__clamp.is-open {
+        display: block;
+        -webkit-line-clamp: unset;
+        line-clamp: none;
+    }
+
+    /* „Rozwiń” na końcu trzeciego wiersza, na tle klauzuli, z wygaszeniem
+       ucinanego tekstu. Po rozwinięciu „Zwiń” stoi zwyczajnie pod tekstem. */
+    .q-ordersum__clause { position: relative; }
+
+    .q-ordersum__clause .q-ordersum__more {
+        position: absolute;
+        inset-inline-end: var(--q-space-sm);
+        inset-block-end: var(--q-space-sm);
+        padding-inline-start: 2em;
+        font-size: inherit;
+        line-height: inherit;
+        background: linear-gradient(to right, transparent, var(--q-surface-sunken) 1.5em);
+    }
+
+    .q-ordersum__clause .q-ordersum__clamp.is-open + .q-ordersum__more {
+        position: static;
+        padding-inline-start: 0;
+        background: none;
+    }
+
     /* ── kod rabatowy ──────────────────────────────── */
 
     /* Natywny `<details>`, tak jak w projekcie koszyka: przeglądarka sama

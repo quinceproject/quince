@@ -100,7 +100,7 @@
          wymagana jest zgoda RODO. Pod przyciskiem stoi tylko w checkoucie
          jednostronicowym (OPC), który nie ma osobnego kroku 1. *}
       <aside class="q-checkout__side" aria-label="{l s='Your order' d='Shop.Theme.Checkout'}">
-        <div class="q-ordersum q-ordersum--open" data-q-sum>
+        <div class="q-ordersum q-ordersum--open" data-q-sum data-q-sum-start="closed">
           {block name='cart_summary'}
             {include file='checkout/_partials/cart-summary.tpl' cart=$cart}
           {/block}

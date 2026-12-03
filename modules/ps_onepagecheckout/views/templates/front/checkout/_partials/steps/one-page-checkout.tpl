@@ -143,7 +143,16 @@
       <div class="q-ordersum__clause">
         {if $psgdprLabel|default:''}<p>{$psgdprLabel nofilter}</p>{/if}
         {if $customerPrivacyLabel|default:''}<p>{$customerPrivacyLabel nofilter}</p>{/if}
-        {$smarty.capture.qKlauzula nofilter}
+        {* Klauzula zwinięta do trzech wierszy z „Rozwiń” na końcu: cała
+           zajmowała większość wysokości kolumny, przez co kolumna rzadko
+           mieściła się w oknie i nie mogła się przyklejać. Bez JavaScriptu
+           przycisk zostaje ukryty, a klauzula cała. *}
+        {if $smarty.capture.qKlauzula|trim}
+          <div class="q-ordersum__clamp" data-q-clamp>{$smarty.capture.qKlauzula nofilter}</div>
+          <button type="button" class="q-linkbtn q-ordersum__more" data-q-clamp-toggle hidden
+                  data-more="{l s='Expand' d='Shop.Theme.Actions'}"
+                  data-less="{l s='Collapse' d='Shop.Theme.Actions'}">{l s='Expand' d='Shop.Theme.Actions'}</button>
+        {/if}
       </div>
     {/if}
   </div>

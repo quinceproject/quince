@@ -24,6 +24,14 @@
             if (glowa) glowa.setAttribute('aria-expanded', otwarte ? 'true' : 'false');
         };
 
+        /* Kasa startuje ze zwiniętą listą pozycji: kwota do zapłaty, zgody
+           i przycisk mają być widoczne bez przewijania. Szablon zostawia
+           kartę otwartą, żeby bez JavaScriptu pozycje były widoczne, więc
+           zwijamy tutaj, tylko przy pierwszym przebiegu. */
+        if (!karta.dataset.qSumGotowe && karta.getAttribute('data-q-sum-start') === 'closed') {
+            karta.classList.remove('q-ordersum--open');
+        }
+
         /* Nowa głowa przychodzi z szablonu z `aria-expanded="true"`,
            więc przy każdym przebiegu wyrównujemy ją do stanu karty. */
         ustaw(karta.classList.contains('q-ordersum--open'));
@@ -187,8 +195,37 @@
         window.addEventListener('resize', zmierz);
     }
 
+    /* ── klauzula pod przyciskiem: trzy wiersze i „Rozwiń” ── */
+    function klauzula() {
+        document.querySelectorAll('[data-q-clamp]').forEach(function (blok) {
+            var przycisk = blok.nextElementSibling;
+            if (!przycisk || !przycisk.hasAttribute('data-q-clamp-toggle')) return;
+
+            // Przycisk tylko wtedy, gdy tekst naprawdę jest ucięty. Mierzymy
+            // przy każdej zmianie rozmiaru: klauzula trafia do kolumny dopiero
+            // po przeniesieniu węzła i wcześniej ma zerową wysokość.
+            var odswiez = function () {
+                przycisk.hidden = !blok.classList.contains('is-open') && blok.scrollHeight <= blok.clientHeight + 1;
+            };
+            odswiez();
+
+            if (przycisk.dataset.qGotowe) return;
+            przycisk.dataset.qGotowe = '1';
+
+            if (window.ResizeObserver) new ResizeObserver(odswiez).observe(blok);
+            window.addEventListener('resize', odswiez);
+
+            przycisk.addEventListener('click', function () {
+                var otwarte = blok.classList.toggle('is-open');
+                przycisk.textContent = przycisk.getAttribute(otwarte ? 'data-less' : 'data-more');
+                przycisk.setAttribute('aria-expanded', otwarte ? 'true' : 'false');
+            });
+        });
+    }
+
     function start() {
         document.querySelectorAll('[data-q-sum]').forEach(zwijanie);
+        klauzula();
         doKolumny();
         przyklejanie();
     }

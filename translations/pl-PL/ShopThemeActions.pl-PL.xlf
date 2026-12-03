@@ -32,6 +32,16 @@
         <target>Pokaż mniej</target>
       </trans-unit>
 
+      <trans-unit id="quince.checkout.expand" resname="Expand">
+        <source>Expand</source>
+        <target>Rozwiń</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.collapse" resname="Collapse">
+        <source>Collapse</source>
+        <target>Zwiń</target>
+      </trans-unit>
+
 
       <trans-unit id="quince.card.to_cart" resname="To cart">
         <source>To cart</source>

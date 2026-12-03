@@ -4,6 +4,17 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.58] - 2026-12-03
+
+### Changed
+
+- **Checkout, order column**: the product list starts collapsed, so the total, the
+  consents and the order button are visible without scrolling. A click on the heading
+  shows the products.
+- **Checkout, information clause**: shows three lines with "Expand" at the end of the
+  third; "Collapse" folds it back. The full clause took most of the column height, so
+  the column rarely fitted the window and could not stick.
+
 ## [0.1.57] - 2026-12-03
 
 ### Changed
