@@ -341,6 +341,17 @@
             }).then(function (wynik) {
                 if (wynik && wynik.ok) {
                     pokazPotwierdzenie();
+
+                    // Pomiar konwersji: które okno (przy produkcie czy ogólne)
+                    // i produkt. Wartość konwersji liczy kontener, nie motyw.
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({
+                        event: 'contact_form_success',
+                        contact: {
+                            form: ogolne ? 'general' : 'product',
+                            id_product: (pola.product && pola.product.value) || '0'
+                        }
+                    });
                 } else {
                     pokazPodpowiedz(korzen.getAttribute('data-msg-failure') || '');
                 }

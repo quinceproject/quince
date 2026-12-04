@@ -4,6 +4,17 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.62] - 2026-12-04
+
+### Added
+
+- **Conversion tracking events in the `dataLayer`**: a quote sent from the product page
+  pushes `pdfquote_form_success` with the quote data from Quince Offers 0.6.1, and a
+  message sent to an expert pushes `contact_form_success` with `contact.form`
+  (`product` for the window on the product page, `general` for the general enquiry
+  window) and `contact.id_product`. The value of the conversion is set in the tag
+  manager, not in the theme.
+
 ## [0.1.61] - 2026-12-03
 
 ### Added

@@ -292,6 +292,13 @@
                     if (wynik.ok) {
                         rysujListe([]);
                         pokazPotwierdzenie(adresEmail, wynik.number, wynik.pdf);
+
+                        // Pomiar konwersji: kwoty i pozycje oferty dla GTM.
+                        // Wartość konwersji liczy kontener, nie motyw.
+                        if (wynik.quote) {
+                            window.dataLayer = window.dataLayer || [];
+                            window.dataLayer.push({ event: 'pdfquote_form_success', quote: wynik.quote });
+                        }
                     } else {
                         pokazKomunikat(korzen.getAttribute('data-msg-failure') || '', true);
                     }
