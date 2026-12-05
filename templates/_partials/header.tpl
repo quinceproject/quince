@@ -89,7 +89,7 @@
 
         {* ── znak firmowy ── *}
         {if $page.page_name == 'index'}<h1 class="q-header__logo-h1">{/if}
-          <a class="q-header__logo{if $qh.logo_stuck_src} q-header__logo--alt{/if}" href="{$urls.base_url}">
+          <a class="q-header__logo{if $qh.logo_stuck_src} q-header__logo--alt{/if}" href="{$urls.pages.index}">
             {if $shop.logo_details}
               <img class="q-header__logo-main" src="{$shop.logo_details.src}" alt="{$shop.name}"
                    width="{$shop.logo_details.width}" height="{$shop.logo_details.height}">
@@ -280,7 +280,7 @@
        ustawień jest ubogi, ale sklep nie przestaje być sklepem. *}
     <header class="q-header q-header--split">
       <div class="q-header__inner">
-        <a class="q-header__logo" href="{$urls.base_url}">{$shop.name}</a>
+        <a class="q-header__logo" href="{$urls.pages.index}">{$shop.name}</a>
         <div class="q-header__actions">
           <a class="q-action q-action--cart" href="{$urls.pages.cart}?action=show">
             {l s='Cart' d='Shop.Theme.Actions'}

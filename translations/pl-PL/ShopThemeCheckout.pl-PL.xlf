@@ -28,6 +28,11 @@
         <target>Wiadomość e-mail została wysłana na adres %email%.</target>
       </trans-unit>
 
+      <trans-unit id="quince.checkout.cart_short" resname="Cart">
+        <source>Cart</source>
+        <target>Koszyk</target>
+      </trans-unit>
+
       <trans-unit id="quince.checkout.back_to_cart" resname="Back to cart">
         <source>Back to cart</source>
         <target>Powrót do koszyka</target>

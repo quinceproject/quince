@@ -4,6 +4,22 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.64] - 2026-12-05
+
+### Fixed
+
+- The logo leads to the home page in the language the customer has chosen, in the
+  header, on phones and in both checkouts. Before it always led to the shop address
+  without a language, so a customer on the English pages landed on the home page in
+  the default language.
+
+### Changed
+
+- On phones (below 768 px) the checkout header link reads "Cart" instead of "Back to
+  cart", which broke into two lines on narrow screens.
+- On phones the sections of the one-page checkout have the same side padding as the
+  step checkout, so the fields are wider.
+
 ## [0.1.63] - 2026-12-05
 
 ### Changed

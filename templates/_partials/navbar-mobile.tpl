@@ -27,7 +27,7 @@
     <div class="q-modal__head q-navmob__head">
       {* Logo zamiast napisu: nazwa przycisku, który to menu otworzył, nic tu nie
          wnosi, a logo mówi, w czyim sklepie klient jest. *}
-      <a class="q-navmob__logo{if isset($qh) && $qh.logo_stuck_src} q-navmob__logo--alt{/if}" href="{$urls.base_url}">
+      <a class="q-navmob__logo{if isset($qh) && $qh.logo_stuck_src} q-navmob__logo--alt{/if}" href="{$urls.pages.index}">
         {if isset($qh) && $qh.logo_stuck_src}
           <img src="{$qh.logo_stuck_src}" alt="{$shop.name}">
         {elseif $shop.logo_details}

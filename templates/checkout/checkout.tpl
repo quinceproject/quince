@@ -19,7 +19,7 @@
      więc oprawę podajemy tutaj. *}
   <header class="q-checkout-head">
     <div class="q-container q-checkout-head__in">
-      <a class="q-checkout-head__logo" href="{$urls.base_url}">
+      <a class="q-checkout-head__logo" href="{$urls.pages.index}">
         {if $shop.logo_details}
           <img src="{$shop.logo_details.src}" alt="{$shop.name}"
                width="{$shop.logo_details.width}" height="{$shop.logo_details.height}">
@@ -31,7 +31,9 @@
       <div class="q-checkout-head__right">
         <a class="q-checkout-head__item q-checkout-head__item--contact" href="{$urls.pages.cart}?action=show">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
-          {l s='Back to cart' d='Shop.Theme.Checkout'}
+          {* Pełny napis łamał się na wąskim telefonie; tam zostaje samo „Koszyk”. *}
+          <span class="q-checkout-head__label-full">{l s='Back to cart' d='Shop.Theme.Checkout'}</span>
+          <span class="q-checkout-head__label-short">{l s='Cart' d='Shop.Theme.Checkout'}</span>
         </a>
       </div>
     </div>

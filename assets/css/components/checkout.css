@@ -475,6 +475,15 @@
 
     .q-checkout-head__item svg { flex: none; }
 
+    /* „Powrót do koszyka” łamał się na telefonie w dwa wiersze: poniżej
+       768 px zostaje samo „Koszyk”. */
+    .q-checkout-head__label-short { display: none; }
+
+    @media (max-width: 767.98px) {
+        .q-checkout-head__label-full { display: none; }
+        .q-checkout-head__label-short { display: inline; }
+    }
+
     /* Tylko odstęp od treści nad nią. Tło, obramowanie i układ środka
        niesie `.q-footer__bar` w środku: ten sam pasek,
        co w prawdziwej stopce sklepu, z tymi samymi danymi z panelu. */
@@ -2277,6 +2286,13 @@
         border: 1px solid var(--q-card-border);
         border-radius: var(--q-card-radius);
         box-shadow: var(--q-shadow-sm);
+    }
+
+    /* Na telefonie odstęp boczny jak w kasie krokowej (`.q-checkout2__section`
+       poniżej 768 px), żeby pola miały więcej szerokości. Pionowy odstęp
+       i tak ustawia arkusz modułu (1em), więc zmieniamy tylko boczny. */
+    @media (max-width: 767px) {
+        .one-page-checkout__section { padding-inline: var(--q-space-md); }
     }
 
     /* Bez zerowania odstępu przez `:last-child`: moduł stawia każdą sekcję
