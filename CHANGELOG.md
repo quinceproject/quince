@@ -4,6 +4,13 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.65] - 2026-12-05
+
+### Changed
+
+- In the one-page checkout, the note under an inactive order button stands further
+  from the privacy clause below it, so the two no longer run together.
+
 ## [0.1.64] - 2026-12-05
 
 ### Fixed

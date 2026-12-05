@@ -2203,7 +2203,9 @@
 
     .q-ordersum__hint {
         display: none;
-        margin: var(--q-space-xs) 0 0;
+        /* Dół większy niż góra: dopisek należy do przycisku, a od klauzuli
+           o danych pod nim ma być wyraźnie oddzielony. */
+        margin: var(--q-space-xs) 0 var(--q-space-sm);
         font-size: var(--q-fs-xs);
         color: var(--q-text-muted);
         text-align: center;
