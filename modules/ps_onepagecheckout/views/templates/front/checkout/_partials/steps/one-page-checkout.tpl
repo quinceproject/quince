@@ -106,8 +106,12 @@
     <div id="opc-payment-confirmation" class="js-opc-payment-confirmation">
       <button class="q-btn q-btn--primary q-btn--lg q-ordersum__pay" type="button" id="opc-pay-button" disabled>
         <span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true" data-opc-pay-spinner></span>
-        {l s='Order with an obligation to pay' d='Modules.Onepagecheckout.Shop'} <span id="opc-pay-amount">{$cart.totals.total.value}</span>
+        {* Kwota tylko przy aktywnym przycisku, jak w makiecie kasy. `#opc-pay-amount`
+           zostaje, bo `opc-submit.js` modułu wpisuje do niego sumę po każdej
+           zmianie koszyka; chowa go CSS według klasy `disabled`. *}
+        {l s='Order and pay' d='Shop.Theme.Checkout'}<span class="q-ordersum__pay-amount"> · <span id="opc-pay-amount">{$cart.totals.total.value}</span></span>
       </button>
+      <p class="q-ordersum__hint">{l s='The button unlocks once you complete the order steps.' d='Shop.Theme.Checkout'}</p>
     </div>
 
     {* Zgoda na politykę prywatności (`psgdpr`) i klauzula informacyjna

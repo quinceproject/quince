@@ -275,13 +275,8 @@
         justify-content: center;
     }
 
-    .q-ordersum__pay[disabled],
-    .q-ordersum__pay[aria-disabled="true"] {
-        background: var(--q-card-border);
-        color: var(--q-text-muted);
-        border-color: transparent;
-        cursor: not-allowed;
-    }
+    /* Wygląd nieaktywnego przycisku jest niżej, w `quince.components`:
+       w tej warstwie przegrywa z `.q-btn:disabled` z button.css. */
 
     /* Nieużywane w checkoucie krokowym: tam klauzula o danych stoi w kroku 1.
        Zostaje dla checkoutu jednostronicowego (OPC), gdzie nie ma osobnego
@@ -2152,15 +2147,62 @@
         inline-size: 100%;
         min-block-size: 3.375rem;
         justify-content: center;
+        white-space: normal;
+        text-align: center;
     }
 
-    /* Rdzeń wyłącza przycisk, dokładając mu nazwę `disabled`, a nie atrybut. */
+    /* Rdzeń wyłącza przycisk, dokładając mu nazwę `disabled`, a nie atrybut.
+       Wygląd jak `.q-ordersum__pay[disabled]`: przycisk główny, przygaszony. */
     .q-ordersum__foot #payment-confirmation .q-btn.disabled,
     .q-ordersum__foot #opc-payment-confirmation-wrap .q-btn.disabled {
-        background: var(--q-card-border);
-        color: var(--q-text-muted);
-        border-color: transparent;
+        background: var(--q-btn-primary-bg);
+        color: var(--q-btn-primary-label);
+        border-color: var(--q-btn-primary-bg);
+        opacity: .45;
         pointer-events: none;
+    }
+
+    /* Przycisk zamówienia poza kolumną (OPC na telefonie, stopka kasy).
+       Tutaj, a nie przy `.q-ordersum__pay` w `quince.layout`, bo tam
+       `.q-btn` z tej warstwy wygrywa i z `nowrap`, i z tłem nieaktywnego.
+       Napis z kwotą łamie się: `nowrap` przy „Zamawiam i płacę · 4 505,14 zł"
+       rozpychał kasę na telefonie. */
+    .q-ordersum__pay {
+        white-space: normal;
+        text-align: center;
+    }
+
+    /* Nieaktywny zostaje przyciskiem głównym, tylko przygaszonym. Szary
+       zlewał się z tłem kasy na telefonie i nie wyglądał jak przycisk. */
+    .q-ordersum__pay[disabled],
+    .q-ordersum__pay.disabled,
+    .q-ordersum__pay[aria-disabled="true"] {
+        --btn-bg: var(--q-btn-primary-bg);
+        --btn-label: var(--q-btn-primary-label);
+        --btn-border: var(--q-btn-primary-bg);
+        opacity: .45;
+        cursor: not-allowed;
+    }
+
+    /* Kwota tylko przy aktywnym przycisku; przy nieaktywnym dopisek, czemu
+       nie działa. Przycisk ukryty (`d-none`, płatność własnym przyciskiem
+       bramki) nie potrzebuje dopisku. */
+    .q-ordersum__pay[disabled] .q-ordersum__pay-amount,
+    .q-ordersum__pay.disabled .q-ordersum__pay-amount {
+        display: none;
+    }
+
+    .q-ordersum__hint {
+        display: none;
+        margin: var(--q-space-xs) 0 0;
+        font-size: var(--q-fs-xs);
+        color: var(--q-text-muted);
+        text-align: center;
+    }
+
+    .q-ordersum__pay[disabled]:not(.d-none) + .q-ordersum__hint,
+    .q-ordersum__pay.disabled:not(.d-none) + .q-ordersum__hint {
+        display: block;
     }
 }
 

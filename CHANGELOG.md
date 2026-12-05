@@ -4,6 +4,22 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.63] - 2026-12-05
+
+### Changed
+
+- **Order button in the one-page checkout**: it reads "Order and pay" (in Polish
+  "Zamawiam i płacę"), the same as in the step checkout, instead of "Order with an
+  obligation to pay". The order total is added to it only once the button is active.
+- An inactive order button keeps the main button colour, faded, in both checkouts.
+  Before it was grey and on phones blended into the page background. Under it a short
+  note says the button unlocks once the order steps are complete.
+
+### Fixed
+
+- The one-page checkout no longer gets wider than the screen on phones: the order
+  button text with the amount now wraps.
+
 ## [0.1.62] - 2026-12-04
 
 ### Added

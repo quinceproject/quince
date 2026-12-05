@@ -168,6 +168,11 @@
         <target>Zamawiam z obowiązkiem zapłaty</target>
       </trans-unit>
 
+      <trans-unit id="quince.checkout.pay_button_hint" resname="The button unlocks once you complete the order steps.">
+        <source>The button unlocks once you complete the order steps.</source>
+        <target>Przycisk odblokuje się po wypełnieniu kroków zamówienia.</target>
+      </trans-unit>
+
       <trans-unit id="quince.checkout.order_without_signing_in" resname="Order without signing in">
         <source>Order without signing in</source>
         <target>Zamów bez logowania</target>
