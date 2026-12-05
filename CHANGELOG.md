@@ -4,6 +4,14 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.66] - 2026-12-05
+
+### Added
+
+- A "Frequently asked questions" section in a category description is shown as an
+  accordion, styled like the FAQ under a blog post. Requires Quince Engine 0.10.32:
+  update the engine first.
+
 ## [0.1.65] - 2026-12-05
 
 ### Changed

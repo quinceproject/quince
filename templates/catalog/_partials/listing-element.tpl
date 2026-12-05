@@ -76,7 +76,9 @@
       || $listing.pagination.items_shown_from == 1
       || $modules.quince_engine.listing.pagination|default:'pages' == 'more'}
     {assign var=qOpis value=''}
-    {if isset($category.description)}{assign var=qOpis value=$category.description}
+    {* `qfaq` (silnik): sekcja „Najczęstsze pytania” w opisie kategorii
+       staje się akordeonem; opis bez niej wraca bez zmian. *}
+    {if isset($category.description)}{assign var=qOpis value=$category.description|qfaq}
     {elseif isset($manufacturer.short_description)}{assign var=qOpis value=$manufacturer.short_description}
     {elseif isset($supplier.description)}{assign var=qOpis value=$supplier.description}
     {/if}
@@ -219,7 +221,7 @@
      opis (krótki stoi u góry, w elemencie „Opis”). *}
   {assign var=qOutro value=''}
   {if isset($category.additional_description) && $category.additional_description}
-    {assign var=qOutro value=$category.additional_description}
+    {assign var=qOutro value=$category.additional_description|qfaq}
   {elseif isset($manufacturer.description) && $manufacturer.description}
     {assign var=qOutro value=$manufacturer.description}
   {/if}

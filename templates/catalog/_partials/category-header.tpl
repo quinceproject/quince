@@ -8,7 +8,7 @@
       {include file='components/page-title-section.tpl' title=$category.name}
 
       {if $category.description}
-        <div class="category__description rich-text">{$category.description nofilter}</div>
+        <div class="category__description rich-text">{$category.description|qfaq nofilter}</div>
       {/if}
 
       {if !empty($category.cover.large.url)}

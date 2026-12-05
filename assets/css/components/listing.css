@@ -151,6 +151,37 @@
         margin-block-start: var(--q-space-xl);
     }
 
+    /* Sekcja „Najczęstsze pytania” z opisu kategorii, zamieniona na akordeon
+       przez modyfikator silnika `qfaq`. Wygląd 1:1 z FAQ pod wpisem bloga
+       (`.q-post-single__faq` w blog.css). Reguły stoją w opisie, więc
+       przebijają `.q-prose :is(h2, h3)`, które inaczej nadałoby tytułom
+       pytań wygląd zwykłego nagłówka treści. */
+    .q-desc-faq {
+        margin-block: var(--q-space-lg);
+    }
+
+    .q-desc-faq .q-accordion {
+        background: var(--q-card-bg);
+        border: var(--q-blok-ramka);
+        border-radius: var(--q-accordion-radius);
+        box-shadow: var(--q-shadow-sm);
+    }
+
+    .q-desc-faq__head {
+        margin-block-end: var(--q-space-md);
+    }
+
+    .q-desc-faq .q-desc-faq__title {
+        margin: 0;
+        font-size: var(--q-fs-h4);
+        line-height: var(--q-lh-tight);
+    }
+
+    .q-desc-faq .q-accordion__title {
+        margin: 0;
+        font-size: var(--q-fs-sm);
+    }
+
     /* --- układ strony --- */
 
     /* Bez filtrów w treści lista bierze całą szerokość. */

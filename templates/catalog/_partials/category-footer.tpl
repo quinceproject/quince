@@ -7,7 +7,7 @@
     <div class="category__footer">
       {if !empty($category.additional_description) && $listing.pagination.items_shown_from == 1}
         <div class="category__additional-description rich-text">
-          {$category.additional_description nofilter}
+          {$category.additional_description|qfaq nofilter}
         </div>
       {/if}
     </div>
