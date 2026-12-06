@@ -287,17 +287,17 @@
                     email: adresEmail,
                     customer_name: pola.name ? pola.name.value.trim() : '',
                     phone: pola.phone ? pola.phone.value.trim() : '',
-                    newsletter: pola.newsletter && pola.newsletter.checked ? '1' : '0'
+                    newsletter: pola.newsletter && pola.newsletter.checked ? '1' : '0',
+                    // Strona wysyłki dla danych leada (serwer przyjmuje tylko adres sklepu).
+                    page_url: window.location.href.split('#')[0]
                 }).then(function (wynik) {
                     if (wynik.ok) {
                         rysujListe([]);
                         pokazPotwierdzenie(adresEmail, wynik.number, wynik.pdf);
 
-                        // Pomiar konwersji: kwoty i pozycje oferty dla GTM.
-                        // Wartość konwersji liczy kontener, nie motyw.
-                        if (wynik.quote) {
-                            window.dataLayer = window.dataLayer || [];
-                            window.dataLayer.push({ event: 'pdfquote_form_success', quote: wynik.quote });
+                        // Lead: zdarzenie `generate_lead` z parametrami od serwera.
+                        if (typeof Quince.pushLead === 'function') {
+                            Quince.pushLead(wynik.lead_event);
                         }
                     } else {
                         pokazKomunikat(korzen.getAttribute('data-msg-failure') || '', true);

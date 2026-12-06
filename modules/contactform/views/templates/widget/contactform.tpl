@@ -3,10 +3,19 @@
  * LICENSE.md file that was distributed with this source code.
  *}
 <section class="contact-form q-account-section q-card q-card__body">
-  <form class="form-validation" action="{$urls.pages.contact}" method="post" {if $contact.allow_file_upload}enctype="multipart/form-data"{/if}  data-ps-action="form-validation">
+  <form class="form-validation" action="{$urls.pages.contact}" method="post" {if $contact.allow_file_upload}enctype="multipart/form-data"{/if}  data-ps-action="form-validation" data-q-lead-ids>
 
     {* Zapis o ochronie formularza stoi przy przycisku wysyłki, niżej. *}
     {include file='_partials/form-guard.tpl' form_id='contact' notice=false}
+
+    {* Lead dla CRM-u i GA4: identyfikatory GA4 odwiedzającego wpisuje skrypt
+       motywu (`theme.js`, `leadIds`), zapisuje je quince_contacts. Po
+       wysłaniu quince_contacts podaje parametry `generate_lead`. *}
+    <input type="hidden" name="ga_client_id" value="">
+    <input type="hidden" name="ga_session_id" value="">
+    {if isset($quinceLeadEvent) && $quinceLeadEvent}
+      <span hidden data-q-lead-event="{$quinceLeadEvent|htmlspecialchars nofilter}"></span>
+    {/if}
 
     {if $notifications}
       <div class="alert {if $notifications.nw_error}alert-danger{else}alert-success{/if}" role="alert" tabindex="0">

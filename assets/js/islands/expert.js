@@ -315,6 +315,13 @@
             dane.set('message', (pola.message && pola.message.value || '').trim());
             dane.set('id_product', (pola.product && pola.product.value) || '0');
 
+            // Wariant wybrany na karcie produktu: jego cena netto to wartość leada.
+            var wariant = document.querySelector('#add-to-cart-or-refresh [name="id_product_attribute"], [data-q-wish-wariant]');
+
+            if (!ogolne && wariant) {
+                dane.set('id_product_attribute', wariant.value || wariant.getAttribute('data-q-wish-wariant') || '0');
+            }
+
             // Zapytanie ogólne: osoba z przycisku, jego temat i strona, z której
             // klient pisał. Serwer przyjmuje tylko adres tego sklepu.
             if (ogolne) {
@@ -342,16 +349,10 @@
                 if (wynik && wynik.ok) {
                     pokazPotwierdzenie();
 
-                    // Pomiar konwersji: które okno (przy produkcie czy ogólne)
-                    // i produkt. Wartość konwersji liczy kontener, nie motyw.
-                    window.dataLayer = window.dataLayer || [];
-                    window.dataLayer.push({
-                        event: 'contact_form_success',
-                        contact: {
-                            form: ogolne ? 'general' : 'product',
-                            id_product: (pola.product && pola.product.value) || '0'
-                        }
-                    });
+                    // Lead: zdarzenie `generate_lead` z parametrami od serwera.
+                    if (typeof Quince.pushLead === 'function') {
+                        Quince.pushLead(wynik.lead_event);
+                    }
                 } else {
                     pokazPodpowiedz(korzen.getAttribute('data-msg-failure') || '');
                 }

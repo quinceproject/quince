@@ -4,6 +4,28 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.67] - 2026-12-06
+
+### Added
+
+- **`generate_lead` in the dataLayer** after a quote, an enquiry to a specialist or a
+  message from the contact form is saved. The parameters come from the shop (Quince
+  Offers 0.7.0, Quince Contacts 0.8.0): lead id, source, and for quotes and product
+  enquiries the value, currency and products.
+- Forms send the visitor's GA4 client and session ids with the submission, taken from
+  the Google tag, so the CRM can report the lead's later stages to GA4.
+
+### Removed
+
+- The `pdfquote_form_success` and `contact_form_success` events. Tags set up for them
+  in Google Tag Manager stop firing and can be removed.
+
+### Fixed
+
+- `theme.js` was run twice on every page (once from the theme, once added by
+  PrestaShop as `theme-main`), so islands defined in it worked twice. The second run
+  now stops at the start.
+
 ## [0.1.66] - 2026-12-05
 
 ### Added

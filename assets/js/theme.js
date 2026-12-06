@@ -102,6 +102,16 @@
 (function () {
     'use strict';
 
+    // Ten plik wczytuje się na stronie dwa razy: raz z `theme.yml` (w nagłówku,
+    // żeby szyna zdarzeń była gotowa przed rdzeniem) i drugi raz na dole,
+    // bo PrestaShop sam dokłada `assets/js/theme.js` motywu jako `theme-main`.
+    // Druga kopia nie zakłada drugiego rejestru wysp: inaczej wyspy z tego pliku
+    // działałyby podwójnie (np. dwa zdarzenia `generate_lead` dla jednego
+    // zgłoszenia), a każda podmiana fragmentu strony hydrowałaby go dwa razy.
+    if (window.Quince && typeof window.Quince.register === 'function') {
+        return;
+    }
+
     /**
      * Rejestr wysp. Każda to para: selektor i funkcja uruchamiana dla każdego
      * pasującego elementu. Wyspa dostaje swój element i nic więcej. Nie zna
@@ -199,10 +209,124 @@
         });
     }
 
+    /**
+     * Identyfikatory GA4 odwiedzającego dla leadów (oferta, zapytanie,
+     * formularz kontaktowy).
+     *
+     * Sklep zapisuje je przy zgłoszeniu, a CRM raportuje później los leada
+     * do GA4 pod tym samym użytkownikiem i sesją. Identyfikator strumienia
+     * podaje moduł (`quinceLead.measurementId`, z ustawień Quince Insight);
+     * bez niego nic nie pobieramy.
+     *
+     * `gtag('get')` działa też przy GA4 ładowanym przez GTM: komenda trafia do
+     * `dataLayer` i obsługuje ją tag Google. Odpowiedź nie przychodzi, gdy
+     * tagu nie ma (brak zgody, blokada), więc czekamy najwyżej 800 ms i tylko
+     * raz na stronę. Pusty wynik niczego nie psuje: zgłoszenie idzie dalej,
+     * a serwer weźmie `clientId` z ciasteczka `_ga`, jeśli jest.
+     */
+    var identyfikatoryGa = null;
+
+    function leadIds() {
+        if (identyfikatoryGa) {
+            return identyfikatoryGa;
+        }
+
+        var id = window.quinceLead && window.quinceLead.measurementId;
+
+        identyfikatoryGa = new Promise(function (gotowe) {
+            if (!id) {
+                gotowe({});
+
+                return;
+            }
+
+            window.dataLayer = window.dataLayer || [];
+            var gtag = typeof window.gtag === 'function'
+                ? window.gtag
+                : function () { window.dataLayer.push(arguments); };
+            var wynik = {};
+            var zostalo = 2;
+            var koniec = setTimeout(function () { gotowe(wynik); }, 800);
+
+            function odebrane(klucz) {
+                return function (wartosc) {
+                    if (wartosc !== undefined && wartosc !== null && wartosc !== '') {
+                        wynik[klucz] = String(wartosc);
+                    }
+
+                    zostalo -= 1;
+
+                    if (zostalo === 0) {
+                        clearTimeout(koniec);
+                        gotowe(wynik);
+                    }
+                };
+            }
+
+            try {
+                gtag('get', id, 'client_id', odebrane('ga_client_id'));
+                gtag('get', id, 'session_id', odebrane('ga_session_id'));
+            } catch (e) {
+                clearTimeout(koniec);
+                gotowe({});
+            }
+        });
+
+        return identyfikatoryGa;
+    }
+
+    // Szuflady wysyłane w tle: identyfikatory jadą z każdym zgłoszeniem.
+    addFormProvider(function (dane) {
+        return leadIds().then(function (wynik) {
+            Object.keys(wynik).forEach(function (klucz) {
+                dane.set(klucz, wynik[klucz]);
+            });
+        });
+    });
+
+    /**
+     * Zdarzenie `generate_lead` w dataLayer. Parametry składa serwer po
+     * zapisie zgłoszenia (`lead_event` w odpowiedzi), bez danych osobowych.
+     * Tagi i wartość domyślną dla formularzy bez produktu ustawia się w GTM.
+     */
+    function pushLead(parametry) {
+        if (!parametry || !parametry.lead_id) {
+            return;
+        }
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(Object.assign({ event: 'generate_lead' }, parametry));
+    }
+
+    // Formularz kontaktowy (natywny `contactform`) wysyła się przeładowaniem
+    // strony: ukryte pola dostają identyfikatory od razu, a po wysłaniu
+    // szablon stawia znacznik z parametrami zdarzenia.
+    register('[data-q-lead-ids]', function (formularz) {
+        leadIds().then(function (wynik) {
+            Object.keys(wynik).forEach(function (klucz) {
+                var pole = formularz.querySelector('input[name="' + klucz + '"]');
+
+                if (pole) {
+                    pole.value = wynik[klucz];
+                }
+            });
+        });
+    });
+
+    register('[data-q-lead-event]', function (znacznik) {
+        try {
+            pushLead(JSON.parse(znacznik.getAttribute('data-q-lead-event') || '{}'));
+        } catch (e) {
+            // Uszkodzony znacznik: zgłoszenie i tak jest zapisane.
+        }
+    });
+
     window.Quince = {
         register: register,
         hydrate: hydrate,
         addFormProvider: addFormProvider,
         prepareForm: prepareForm,
+        leadIds: leadIds,
+        pushLead: pushLead,
     };
 })();
