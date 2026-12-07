@@ -210,13 +210,29 @@
     @media (max-width: 767px) {
         .q-cart__lines { padding-inline: var(--q-space-sm); }
 
+        /* Na telefonie nazwa zajmuje całą szerokość obok miniatury, a cena
+           i „Dodaj” stoją w jednym wierszu pod nią: cena po lewej, przycisk
+           po prawej. Dzięki temu widać, do którego produktu należy przycisk.
+           Opakowanie nazwy i ceny (`__suggest-body`) znika z układu, żeby
+           obie części mogły trafić do osobnych pól siatki. */
         .q-cart__suggest-item {
-            grid-template-columns: 3.5rem minmax(0, 1fr);
+            grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+            grid-template-areas:
+                "media name name"
+                "media meta btn";
+            row-gap: var(--q-space-xs);
         }
 
-        .q-cart__suggest-item .q-btn {
-            grid-column: 2;
-            justify-self: start;
+        .q-cart__suggest-body { display: contents; }
+
+        .q-cart__suggest-media { grid-area: media; align-self: start; }
+        .q-cart__suggest-name { grid-area: name; }
+        .q-cart__suggest-meta { grid-area: meta; margin-block-start: 0; }
+        .q-cart__suggest-item .q-btn { grid-area: btn; }
+
+        /* Wyraźny odstęp między pozycjami. */
+        .q-cart__suggest-item + .q-cart__suggest-item {
+            margin-block-start: var(--q-space-lg);
         }
     }
 }

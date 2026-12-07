@@ -4,6 +4,15 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.69] - 2026-12-07
+
+### Fixed
+
+- **Cart page on phones, "You may also need"**: the price and the "Add" button stand in
+  one row under the product name, price on the left and button on the right, and the
+  products are clearly spaced apart. Before, the button sat alone under the price and
+  it was not clear which product it belonged to.
+
 ## [0.1.68] - 2026-12-06
 
 ### Fixed
