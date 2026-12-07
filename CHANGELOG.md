@@ -4,6 +4,18 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.71] - 2026-12-07
+
+### Changed
+
+- **Cart drawer, "You may also need"**: the name takes at most two lines, and the price
+  (bold, in the text colour) and the "Add" button share the row under it. The item
+  background is one step darker, and on hover the item gets the brand-coloured border
+  and slightly enlarged photo of a product tile. Needs Quince Cross-selling 0.3.4.
+- **Cart page, "You may also need"**: the price is in the normal text size, the photo
+  has the same space on the left as above and below, and the "Add" button turns brand
+  coloured on hover, also in the drawer.
+
 ## [0.1.70] - 2026-12-07
 
 ### Changed

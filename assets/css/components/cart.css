@@ -151,7 +151,7 @@
             "media meta btn";
         gap: var(--q-space-xs) var(--q-space-md);
         align-items: center;
-        padding: var(--q-space-sm) var(--q-space-md);
+        padding: var(--q-space-sm);
 
         background: var(--q-card-bg);
         border: 1px solid var(--q-card-border);
@@ -263,6 +263,22 @@
    niezależnie od kolejności w pliku i pozycja zostawałaby przy trzech
    kolumnach szuflady. */
 @layer quince.components {
+
+    /* ── dokupka: przycisk i cena ────────────────────────────────────────
+       W tej warstwie, a nie w układzie wyżej: nadpisują komponenty przycisku
+       i ceny, a reguła z warstwy układu przegrywa z nimi niezależnie od
+       szczegółowości.
+
+       Przycisk pod kursorem w barwie marki, jak w szufladzie (upsell.css).
+       Cena w rozmiarze zwykłego tekstu, jak w makiecie: duża cena ze
+       wspólnego komponentu przytłaczała nazwę w małej karcie. */
+    .q-cart__suggest-item .q-btn--secondary:hover {
+        --btn-bg: var(--q-btn-primary-bg);
+        --btn-label: var(--q-btn-primary-label);
+        --btn-border: var(--q-btn-primary-bg);
+    }
+
+    .q-cart__suggest-meta .q-price__current { font-size: var(--q-fs-base); }
 
     /* ── pozycja na stronie koszyka ──────────────────────────────────────
        Odmiana pozycji z szuflady. W szufladzie mieści się nazwa, cena
