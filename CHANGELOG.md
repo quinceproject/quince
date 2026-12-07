@@ -4,6 +4,22 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.68] - 2026-12-06
+
+### Fixed
+
+- **The home page shows only what Quince Engine places on it.** PrestaShop modules
+  hooked to `displayHome` (best sellers, featured products, specials, image slider)
+  no longer appear on their own above the engine's sections, for example when the
+  first order makes the best sellers block non-empty. The theme also stops hooking
+  them to the home page when it is installed.
+- **Final summary before placing the order** (PrestaShop's "Enable final summary"
+  option, stepped checkout) has the theme's look: delivery address, invoice address
+  and shipping method side by side, then the products and amounts, in the same box
+  as the other checkout panels. The unstyled "Edit" and "Delete" buttons are gone;
+  the "Change" links of the steps above do the same.
+- Checkout pages no longer carry a leftover debug comment in their HTML.
+
 ## [0.1.67] - 2026-12-06
 
 ### Added

@@ -1,6 +1,6 @@
 name: quince
 display_name: Quince
-version: 0.1.67
+version: 0.1.68
 author:
   name: "Quince Project"
   email: "quinceproject@proton.me"
@@ -82,15 +82,10 @@ global_settings:
         - ps_mainmenu
         # Keep existing hooks and append them after
         - ~
+      # Stronę główną układa silnik Quince; szablon index.tpl i tak pokazuje
+      # tylko jego blok, więc moduły PrestaShopa nie mają tu czego szukać.
       displayHome:
-        - ps_imageslider
-        - ps_customtext
-        - ps_featuredproducts
-        - ps_banner
-        - ps_newproducts
-        - ps_bestsellers
-        # Keep existing hooks and append them after
-        - ~
+        - quince_engine
       displayFooterBefore:
         - ps_socialfollow
         - ps_emailsubscription

@@ -26,7 +26,6 @@
   {assign var=qDostawaZnana value=true}
 {/if}
 
-<!-- DEBUG2 {if isset($cart.id_carrier)}CARRIER_SET=[{$cart.id_carrier}]{else}CARRIER_NOTSET{/if} | {if isset($delivery_option)}DELOPT_SET=[{$delivery_option}]{else}DELOPT_NOTSET{/if} -->
 <div class="q-ordersum__tot js-cart-summary-subtotals-container">
   {foreach from=$cart.subtotals item="subtotal"}
     {if $subtotal && $subtotal.value|count_characters > 0 && $subtotal.type !== 'tax'}

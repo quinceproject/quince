@@ -20,7 +20,11 @@
 
             {block name='page_content'}
               {block name='hook_home'}
-                {$HOOK_HOME nofilter}
+                {* Stroną główną układa wyłącznie silnik Quince (Strona główna
+                   w panelu). Moduły podpięte do displayHome przez PrestaShopa
+                   (bestsellery, polecane, promocje, slider) nie pokazują się
+                   tu same, nawet gdy mają co wyświetlić. *}
+                {hook h='displayHome' mod='quince_engine'}
               {/block}
             {/block}
           </div>
