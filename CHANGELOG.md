@@ -4,6 +4,17 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.70] - 2026-12-07
+
+### Changed
+
+- **Cart page, "You may also need"**: the list no longer sits in a grey box of its own.
+  Each product is a card like a product tile, with the same border, the shadow set in
+  Quince Engine and the same hover (brand-coloured border, slightly enlarged photo).
+  Cards stand in two columns on computers and in one on phones; the name takes at most
+  two lines, and the price and the "Add" button share the row under it. The smaller
+  "Add" button comes with Quince Cross-selling 0.3.3.
+
 ## [0.1.69] - 2026-12-07
 
 ### Fixed

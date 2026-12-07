@@ -104,21 +104,23 @@
 
     /* ── dokupka ─────────────────────────────────────────────────────── */
 
+    /* Makieta: makiety/koszyk-dokupka-warianty.html (wariant A). Sekcja nie
+       ma własnej ramki ani tła: nagłówek i karty stoją wprost na stronie,
+       karty w dwóch kolumnach (na telefonie w jednej). */
     .q-cart__suggest {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--q-space-sm);
         margin-block-start: var(--q-space-lg);
-        padding: var(--q-space-md);
-
-        background: var(--q-surface-sunken);
-        border: 1px solid var(--q-card-border);
-        border-radius: var(--q-card-radius);
     }
 
     .q-cart__suggest-title {
+        grid-column: 1 / -1;
         display: flex;
         align-items: center;
         gap: var(--q-space-xs);
 
-        margin: 0 0 var(--q-space-md);
+        margin: 0 0 var(--q-space-xs);
         font-size: var(--q-fs-xs);
         font-weight: var(--q-weight-bold);
         letter-spacing: .06em;
@@ -135,19 +137,38 @@
        odstęp wyglądał tak samo niezależnie od tego, czy dokupka coś pokazała. */
     .q-cart__below-suggest { margin-block-start: var(--q-space-lg); }
 
+    /* Każda podpowiedź jest kartą jak karta produktu (`q-pcard`): ta sama
+       ramka, cień z ustawień silnika (`--q-shadow-sm`) i ta sama reakcja na
+       kursor, czyli kreska w barwie marki i lekko powiększone zdjęcie.
+       Nazwa nad ceną, cena i „Dodaj” w jednym wierszu pod nią. Opakowanie
+       nazwy i ceny (`__suggest-body`) znika z układu, żeby obie części
+       trafiły do osobnych pól siatki. */
     .q-cart__suggest-item {
         display: grid;
         grid-template-columns: 4rem minmax(0, 1fr) auto;
-        gap: var(--q-space-md);
+        grid-template-areas:
+            "media name name"
+            "media meta btn";
+        gap: var(--q-space-xs) var(--q-space-md);
         align-items: center;
+        padding: var(--q-space-sm) var(--q-space-md);
+
+        background: var(--q-card-bg);
+        border: 1px solid var(--q-card-border);
+        border-radius: var(--q-card-radius);
+        box-shadow: var(--q-shadow-sm);
+
+        transition: box-shadow 200ms ease-out, border-color 200ms ease-out;
     }
 
-    /* Ten sam odstęp między pozycjami, co w szufladzie (`q-upsell__item`). */
-    .q-cart__suggest-item + .q-cart__suggest-item {
-        margin-block-start: var(--q-space-xs);
-    }
+    .q-cart__suggest-item:hover { border-color: var(--q-fill-primary); }
+
+    .q-cart__suggest-body { display: contents; }
+
+    .q-cart__suggest-item .q-btn { grid-area: btn; }
 
     .q-cart__suggest-media {
+        grid-area: media;
         aspect-ratio: 1;
         display: grid;
         place-items: center;
@@ -162,10 +183,23 @@
         inline-size: 100%;
         block-size: 100%;
         object-fit: cover;
+        transition: transform 300ms ease;
     }
 
+    .q-cart__suggest-item:hover .q-cart__suggest-media img { transform: scale(1.04); }
+
+    @media (prefers-reduced-motion: reduce) {
+        .q-cart__suggest-media img { transition: none; }
+        .q-cart__suggest-item:hover .q-cart__suggest-media img { transform: none; }
+    }
+
+    /* Nazwa najwyżej w dwóch wierszach, dłuższa kończy się wielokropkiem. */
     .q-cart__suggest-name {
-        display: block;
+        grid-area: name;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
         font-size: var(--q-fs-sm);
         font-weight: var(--q-weight-medium);
         color: var(--q-text-strong);
@@ -174,10 +208,10 @@
     .q-cart__suggest-name:hover { color: var(--q-link-hover); }
 
     .q-cart__suggest-meta {
+        grid-area: meta;
         display: flex;
         align-items: center;
         gap: var(--q-space-md);
-        margin-block-start: var(--q-space-xs);
     }
 
     .q-cart__suggest-rating {
@@ -210,30 +244,17 @@
     @media (max-width: 767px) {
         .q-cart__lines { padding-inline: var(--q-space-sm); }
 
-        /* Na telefonie nazwa zajmuje całą szerokość obok miniatury, a cena
-           i „Dodaj” stoją w jednym wierszu pod nią: cena po lewej, przycisk
-           po prawej. Dzięki temu widać, do którego produktu należy przycisk.
-           Opakowanie nazwy i ceny (`__suggest-body`) znika z układu, żeby
-           obie części mogły trafić do osobnych pól siatki. */
+        /* Na telefonie karty jedna pod drugą, ciaśniej, żeby cena i „Dodaj”
+           zmieściły się obok siebie. */
+        .q-cart__suggest { grid-template-columns: minmax(0, 1fr); }
+
         .q-cart__suggest-item {
-            grid-template-columns: 3.5rem minmax(0, 1fr) auto;
-            grid-template-areas:
-                "media name name"
-                "media meta btn";
-            row-gap: var(--q-space-xs);
+            grid-template-columns: 3rem minmax(0, 1fr) auto;
+            column-gap: var(--q-space-sm);
+            padding: var(--q-space-sm);
         }
 
-        .q-cart__suggest-body { display: contents; }
-
-        .q-cart__suggest-media { grid-area: media; align-self: start; }
-        .q-cart__suggest-name { grid-area: name; }
-        .q-cart__suggest-meta { grid-area: meta; margin-block-start: 0; }
-        .q-cart__suggest-item .q-btn { grid-area: btn; }
-
-        /* Wyraźny odstęp między pozycjami. */
-        .q-cart__suggest-item + .q-cart__suggest-item {
-            margin-block-start: var(--q-space-lg);
-        }
+        .q-cart__suggest-media { align-self: start; }
     }
 }
 
