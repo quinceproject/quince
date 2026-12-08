@@ -4,6 +4,13 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.72] - 2026-12-08
+
+### Added
+
+- **Menu bar, own links**: a link with "Open in a new tab" switched on opens in a new
+  tab, in the bar and in the phone menu. Needs Quince Engine 0.10.35.
+
 ## [0.1.71] - 2026-12-07
 
 ### Changed

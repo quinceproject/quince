@@ -42,7 +42,7 @@
          Odnośnik bez nazwy albo bez adresu nie dojdzie tutaj, odsiewa go silnik. *}
       {foreach from=$qn.links item=link}
         <a class="q-nav__item{if $link.style != 'normal'} q-nav__item--{$link.style}{/if}"
-           href="{$link.url}">
+           href="{$link.url}"{if !empty($link.newTab)} target="_blank" rel="noopener"{/if}>
           {if $link.icon}
             <svg class="q-nav__ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               {$link.icon nofilter}
