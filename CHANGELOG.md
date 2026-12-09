@@ -4,6 +4,24 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.75] - 2026-12-09
+
+### Security
+
+- **Sign in and password reset are guarded against bots.** The sign in form (login page
+  and the checkout drawer) and the "Forgot your password?" form carry the Quince form
+  guard fields, like the register form. With reCAPTCHA on, the forms show the same
+  "protected by reCAPTCHA" line. Release this theme before Quince engine with the
+  matching guard rules, or together with it.
+
+### Fixed
+
+- **Empty cart page looks like the empty cart drawer**: bag icon, "Your cart is empty"
+  and a "Browse products" button leading to the home page, without the order summary
+  at 0.00. Before, the page used the leftover Hummingbird button with an icon from a
+  font the theme does not load, so a broken character stood in front of "Continue
+  shopping". Removing the last product on the cart page reloads it into the same view.
+
 ## [0.1.74] - 2026-12-09
 
 ### Fixed

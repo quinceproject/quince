@@ -99,4 +99,18 @@
 
         zmienIlosc(pole, ile);
     });
+
+    // Usunięcie ostatniej pozycji bez przeładowania: rdzeń podmienia wtedy tylko
+    // fragmenty strony i zostaje napis z `cart-detailed.tpl` obok podsumowania
+    // na 0,00. Pusty koszyk ma jeden wygląd (`checkout/cart-empty.tpl`, ten sam
+    // co pusta szuflada), więc przeładowujemy stronę, żeby rdzeń go wybrał.
+    // Pusty napis w liście to jedyny pewny znak: działa też po usunięciu
+    // produktu w szufladzie otwartej na stronie koszyka.
+    if (typeof sklep.on === 'function') {
+        sklep.on('updatedCart', function () {
+            if (document.querySelector('.q-cart__layout .q-cart__empty')) {
+                window.location.reload();
+            }
+        });
+    }
 }());

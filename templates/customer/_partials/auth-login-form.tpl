@@ -44,6 +44,9 @@
     {/block}
 
     {block name='login_form_footer'}
+      {* Zapora silnika przed zgadywaniem haseł. *}
+      {include file='_partials/form-guard.tpl' form_id='login'}
+
       <input type="hidden" name="submitLogin" value="1" tabindex="-1">
 
       <a class="q-auth__forgot" href="{$urls.pages.password}" rel="nofollow">

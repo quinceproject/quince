@@ -17,6 +17,10 @@
     {/block}
 
     {block name='login_form_footer'}
+      {* Zapora silnika przed zgadywaniem haseł. Ten plik dziedziczy też
+         logowanie w kasie (checkout/_partials/login-form.tpl). *}
+      {include file='_partials/form-guard.tpl' form_id='login'}
+
       <input type="hidden" name="submitLogin" value="1" tabindex="-1">
 
       <div class="buttons-wrapper buttons-wrapper--split buttons-wrapper--invert-mobile">

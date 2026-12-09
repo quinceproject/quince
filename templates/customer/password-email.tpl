@@ -50,6 +50,9 @@
           >
         </div>
 
+        {* Zapora silnika: bez niej bot wysyła linki resetu hasła na cudze adresy. *}
+        {include file='_partials/form-guard.tpl' form_id='password'}
+
         <div class="q-auth__actions q-auth__actions--plain">
           <button id="send-reset-link" class="q-btn q-btn--primary q-btn--lg" name="submit" type="submit" data-ps-action="form-validation-submit">
             {l s='Send reset link' d='Shop.Theme.Actions'}
