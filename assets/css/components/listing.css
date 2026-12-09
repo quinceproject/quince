@@ -273,25 +273,9 @@
         border-block-start: 1px solid var(--q-border-subtle);
     }
 
-    /* Lista bez wyników. Bez wymyślonego układu: makieta tego stanu nie
-       pokazuje, więc zostaje wyśrodkowany tekst i jedna droga wyjścia. */
-    .q-listing__empty {
-        display: grid;
-        justify-items: center;
-        gap: var(--q-space-sm);
-
-        padding-block: var(--q-space-xl);
-        text-align: center;
-        color: var(--q-meta-color);
-    }
-
-    .q-listing__empty-title {
-        margin: 0;
-        font-family: var(--q-font-heading);
-        font-size: var(--q-fs-h5);
-        font-weight: var(--q-weight-semibold);
-        color: var(--q-text-strong);
-    }
+    /* Lista bez wyników: karkas (`.q-listing__empty`, `-title`, `-text`)
+       jest w `not-found.css`, bo z tego samego korzysta strona 404, którą
+       renderuje każdy kontroler. Tu zostaje to, co ma tylko listing. */
 
     /* Znak nad komunikatem. Duży i wyciszony: ma powiedzieć „to jest odpowiedź
        na twoje szukanie", a nie konkurować z nagłówkiem. */
@@ -299,11 +283,6 @@
         inline-size: 72px;
         block-size: 72px;
         color: var(--q-border-hairline);
-    }
-
-    .q-listing__empty-text {
-        margin: 0;
-        max-inline-size: 52ch;
     }
 
     /* Pole wyszukiwania pod wskazówkami: ta sama kontrolka co w nagłówku,

@@ -147,52 +147,8 @@
         color: var(--q-neutral-8);
     }
 
-    /* --- 404 / 410: strona nie znaleziona ---
-       Makieta: prototyp strony 404. `.q-listing__empty` daje już karkas
-       (środek, odstępy, wyciszony kolor), tu dochodzi tylko wielka liczba
-       i rząd dwóch przycisków, których tamten komponent nie przewiduje. */
-    .q-cms-notfound-code {
-        margin: 0;
-        /* Okruszki na tej stronie są celowo wyłączone (rdzeń), więc nic nie
-           niesie odstępu od paska nawigacji. Ten margines go daje. */
-        margin-block-start: var(--q-space-xl);
-        text-align: center;
-        font-family: var(--q-font-heading);
-        font-size: 6rem;
-        /* Makieta: 800. Skala tokenów silnika kończy się na 700 (--q-weight-bold),
-           to najmocniejszy dostępny stopień. */
-        font-weight: var(--q-weight-bold);
-        line-height: 1;
-        color: var(--q-border-card);
-    }
-
-    /* Makieta: 4rem na telefonie (prototyp strony 404, `.page-404__code`). */
-    @media (max-width: 767px) {
-        .q-cms-notfound-code {
-            font-size: 4rem;
-        }
-    }
-
-    .q-cms-notfound-actions {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: var(--q-space-sm);
-    }
-
-    .q-cms-notfound-search {
-        inline-size: 100%;
-        max-inline-size: 26rem;
-    }
-
-    /* Przycisk zakresu (`.q-search__scope`) dostaje od JS sztywne
-       `min-width` dopasowane do najdłuższej opcji. W szerokim pasku
-       nagłówka nie przeszkadza, ale w tym wąskim polu wypycha całość poza
-       ekran na telefonie. Zawężenie tylko tutaj, komponent w nagłówku
-       zostaje nietknięty. */
-    .q-cms-notfound-search .q-search__scope {
-        min-inline-size: 0;
-    }
+    /* 404 / 410 (`.q-cms-notfound-*`): w `not-found.css`, bo stronę błędu
+       renderuje każdy kontroler, nie tylko `pagenotfound`. */
 
     /* --- kontakt ---
        `.row`/`#left-column`/`#center-column` to ambient znaczniki layoutu

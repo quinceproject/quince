@@ -4,6 +4,19 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.74] - 2026-12-09
+
+### Fixed
+
+- **The "not found" page looks the same wherever it appears.** The large "404", the
+  buttons and the search field were styled only on the core 404 page. When a category,
+  a product or a module page answered with "not found" (an inactive category, a
+  shortened product address, a missing blog post), the number showed as plain small
+  text. The styles moved to a stylesheet loaded on every page (`not-found.css`).
+- **No toast on the "not found" page.** The core added its own message, such as "This
+  category is no longer available", next to a page that already says the same. For a
+  shortened product address the message even named a category.
+
 ## [0.1.73] - 2026-12-09
 
 ### Changed

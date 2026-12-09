@@ -55,6 +55,10 @@
 @import url("components/table.css");
 @import url("components/alert.css");
 
+/* Pusty stan i strona 404: globalnie, bo stronę błędu renderuje każdy
+   kontroler (nieaktywna kategoria, usunięty produkt, nieznany wpis bloga). */
+@import url("components/not-found.css");
+
 /* Powiadomienia dzielą znaczenie z alertami, ale nie miejsce: wychodzą
    nad treścią, w rogu okna. */
 @import url("components/toast.css");

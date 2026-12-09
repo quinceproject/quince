@@ -6,6 +6,12 @@
 
 {block name='breadcrumb'}{/block}
 
+{* Bez komunikatów rdzenia. Kontroler, który oddaje 404, dokłada swój
+   („Ta kategoria nie jest już dostępna”, „Ten produkt nie jest już
+   dostępny”), a strona mówi to samo. Do tego rdzeń dopasowuje ucięty adres
+   produktu jako kategorię, więc komunikat bywa wprost mylący. *}
+{block name='notifications'}{/block}
+
 {block name='container_class'}container container--limited-md text-center{/block}
 
 {block name='page_header_container'}
