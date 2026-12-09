@@ -1273,12 +1273,15 @@
 
     .q-checkout2__id-box small { display: block; font-size: var(--q-fs-sm); color: var(--q-text-muted); }
 
+    /* Tło z palety, stopień `neutral-5`. `surface-sunken` z makiety liczy się
+       w sklepie od karty i wychodzi równe tłu strony, przez co panel znikał;
+       `neutral-4` był wciąż za jasny (decyzja Marcina 2026-12-10). */
     .q-checkout2__sub-box {
         display: grid;
         gap: var(--q-space-md);
         padding: var(--q-space-md);
         margin-block-start: var(--q-space-md);
-        background: var(--q-surface-sunken);
+        background: var(--q-neutral-5);
         border-radius: var(--q-radius-md);
     }
 
@@ -1889,6 +1892,16 @@
         .q-checkout2__row--firstname,
         .q-checkout2__row--vat_number,
         .q-checkout2__row.q-checkout2__row--vat_number.q-checkout2__row--reversed { grid-template-columns: minmax(0, 1fr); }
+
+        /* Pola jedno pod drugim: odstęp daje `.mb-3` pola, więc wiersz nie
+           dokłada swojego (było 36 px zamiast 20 między imieniem a nazwiskiem).
+           W panelu kasy krokowej pola nie mają `.mb-3`, tam odstęp zostaje. */
+        .q-checkout2__row { row-gap: 0; }
+        .q-checkout2__sub-box > .q-checkout2__row { row-gap: var(--q-space-md); }
+
+        /* Na wąskim ekranie stałe 9.5rem na kod zabierało miastu miejsce:
+           kod 2 części, miasto 3 (decyzja Marcina 2026-12-10). */
+        .q-checkout2__row--postcode { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
     }
 }
 
@@ -2100,6 +2113,22 @@
 
     .q-checkout2__form .buttons-wrapper.buttons-wrapper--split > .btn-primary,
     .q-checkout2__form .buttons-wrapper.buttons-wrapper--split > [type="submit"] { margin-inline-start: 0; }
+
+    /* „Dalej” sam w rzędzie (gość w kroku 2: bez „Wstecz” i „Anuluj”):
+       `space-between` stawia jedyny element przy LEWEJ krawędzi, a przycisk
+       kończący krok stoi zawsze po prawej. */
+    .q-checkout2__form .buttons-wrapper.buttons-wrapper--split > .btn-primary:first-child,
+    .q-checkout2__form .buttons-wrapper.buttons-wrapper--split > [type="submit"]:first-child { margin-inline-start: auto; }
+
+    /* Panel drugiego adresu („Dane do faktury” / „Adres dostawy”): pionowy
+       rytm daje odstęp siatki panelu (20 px, makieta kasa.html,
+       `q-kasa2__subbox`). `.mb-3` pól dokładał się do niego i wiersze stały
+       ponad dwa razy dalej od siebie niż w makiecie. Tylko pola leżące
+       wprost w panelu kasy krokowej (address-form.tpl): w OPC panel faktury
+       trzyma pola głębiej (`#opc-billing-address-content`), bez siatki,
+       i tam rytm daje właśnie `.mb-3`. */
+    .q-checkout2__sub-box > .mb-3,
+    .q-checkout2__sub-box > .q-checkout2__row > .mb-3 { margin-block-end: 0; }
 }
 
 
@@ -2230,6 +2259,14 @@
     }
 
     .q-checkout2__notice em { font-style: normal; }
+
+    /* Akapity z edytora panelu w środku klauzuli: ten sam rozmiar i kolor co
+       nota, bez własnych marginesów akapitu. */
+    .q-checkout2__notice p {
+        margin: 0;
+        font-size: inherit;
+        color: inherit;
+    }
 }
 
 
@@ -2372,6 +2409,7 @@
         gap: var(--q-space-md);
     }
 
+
     .opc-form-fields-row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .opc-form-fields-row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
@@ -2503,3 +2541,13 @@
     }
 }
 
+
+/* Poza warstwami celowo: arkusz modułu ps_onepagecheckout daje
+   `.opc-form-fields-row { gap: 1rem }` bez warstwy, a reguła spoza warstw
+   wygrywa z każdą regułą motywu w warstwie. Na telefonie pola wiersza stają
+   jedno pod drugim i pionowy odstęp daje już `.mb-3` pola, więc odstęp
+   wiersza dokładał się do niego (36 px zamiast 20 między imieniem
+   a nazwiskiem). */
+@media (max-width: 767px) {
+    .one-page-checkout .opc-form-fields-row { row-gap: 0; }
+}

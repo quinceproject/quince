@@ -4,6 +4,39 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.76] - 2026-12-10
+
+### Fixed
+
+- **Step checkout, addresses, as in the checkout design**: saved addresses are cards
+  with the address name, a line with company, VAT ID and name, a line with street, city
+  and phone, and "Edit" at the right edge. Above them "Shipping address", below them
+  "+ Add new address" as a link and an "Invoice with different details" box that opens
+  the invoice addresses. Before, the addresses were plain italic text with "Edit
+  Delete" under them and the invoice choice was a grey button.
+- **Step checkout, shipping**: each carrier card shows the name with the delivery time
+  under it and the price at the right edge, without the carrier logo. The order comment
+  field opens from "+ Add a comment about this order".
+- **One-page checkout, signed-in customer**: the contact section shows "✓ Signed in" by
+  its title and a box with the customer's name, email, a line about loading the account
+  details and "Sign out", instead of "Connected as… Not you? Sign out".
+- **Step checkout, address form: "Continue" at the right edge** also when it is the only
+  button in the row (a guest has no "Back" there). Before, it stood at the left edge.
+- **Invoice details panel laid out like the address above it**: wide street with a narrow
+  "Address complement", narrow postcode with a wide city, and 20 px between rows. Before,
+  every pair split in half and the rows stood more than twice as far apart.
+- **Address fields on phones**: the same 20 px between all fields (first name and last name
+  had 36 px between them, in the one-page checkout because of the module's own style),
+  and the postcode takes 2 parts of the row and the city 3, so the city has more room.
+- **Grey panels in checkout are visible again**: the invoice details panel, the second
+  address panel in the one-page checkout and the final order summary take the `neutral-5`
+  shade of the shop palette. Their previous shade came out equal to the page background.
+- **Privacy clauses in checkout step 1 are small, like the notes around them**: a clause
+  typed in the panel as its own paragraph broke out of the note and showed in large
+  italic text.
+- **Terms box in the order column of the step checkout** shows the same text as the real
+  terms box, the one Quince CMP sets. Before, it used its own English sentence.
+
 ## [0.1.75] - 2026-12-09
 
 ### Security

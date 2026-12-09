@@ -75,8 +75,24 @@
     {/if}
   </section>
 {else}
+  {* Makieta kasa.html, wariant one page, klient zalogowany: przy nazwie
+     sekcji „✓ Zalogowano”, pod nią pole z imieniem i nazwiskiem, e-mailem,
+     zdaniem o wczytaniu danych z konta i „Wyloguj” przy prawej krawędzi
+     (`q-kasa2__idbox`, w motywie `q-checkout2__id-box`). Zamiast szablonu
+     modułu `connected-account-info.tpl` („Zalogowano jako…, To nie Ty?”). *}
   <section class="one-page-checkout__section">
-    <h2 class="one-page-checkout__title">{l s='Contact information' d='Modules.Onepagecheckout.Shop'}</h2>
-    {include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/connected-account-info.tpl'}
+    <div class="one-page-checkout__head">
+      <h2 class="one-page-checkout__title">{l s='Contact information' d='Modules.Onepagecheckout.Shop'}</h2>
+      <span class="q-checkout2__status">✓ {l s='Signed in' d='Shop.Theme.Checkout'}</span>
+    </div>
+
+    <div class="q-checkout2__id-box">
+      <div>
+        <b>{$customer.firstname} {$customer.lastname}</b>
+        <small>{$customer.email}</small>
+        <small>{l s='We will load your details and addresses from your account in the next steps.' d='Shop.Theme.Checkout'}</small>
+      </div>
+      <a class="q-linkbtn" href="{$urls.actions.logout}">{l s='Sign out' d='Shop.Theme.Checkout'}</a>
+    </div>
   </section>
 {/if}

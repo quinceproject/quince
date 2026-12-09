@@ -134,8 +134,12 @@
               {if isset($qRegulaminUrl)}
                 <label class="q-choice q-choice--preview">
                   <input class="q-choice__input" type="checkbox" disabled>
+                  {* Ten sam napis, co prawdziwa zgoda w kroku płatności (klucz rdzenia
+                     z nawiasem w miejscu odnośnika). Jego treść ustawia Quince CMP
+                     (NativeTexts), więc podgląd mówi to samo, co zgoda z CMP. *}
+                  {capture name='qZgodaRegulamin'}{l s='I agree to the [terms of service] and will adhere to them unconditionally.' d='Shop.Theme.Checkout'}{/capture}
                   <span class="q-choice__label">
-                    {l s='I agree to the [1]terms of service[/1] and will adhere to them unconditionally.' sprintf=['[1]' => "<a href=\"{$qRegulaminUrl}\">", '[/1]' => '</a>'] d='Shop.Theme.Checkout'}
+                    {$smarty.capture.qZgodaRegulamin|replace:'[':"<a href=\"{$qRegulaminUrl}\">"|replace:']':'</a>' nofilter}
                   </span>
                 </label>
               {/if}

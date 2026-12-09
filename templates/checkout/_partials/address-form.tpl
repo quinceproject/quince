@@ -86,7 +86,9 @@
         </div>
       </div>
 
-      <div class="q-checkout2__row q-checkout2__row--2">
+      {* Te same szerokości co w adresie wyżej (`--address1`, `--postcode`):
+         szeroka ulica z wąskim lokalem, wąski kod z szerokim miastem. *}
+      <div class="q-checkout2__row q-checkout2__row--address1">
         <div class="mb-3 q-float">
           <label class="form-label" for="field-other_address1">{l s='Address' d='Shop.Forms.Labels'}</label>
           <input class="form-control" type="text" name="other_address1" id="field-other_address1" placeholder=" " required>
@@ -97,7 +99,7 @@
         </div>
       </div>
 
-      <div class="q-checkout2__row q-checkout2__row--2">
+      <div class="q-checkout2__row q-checkout2__row--postcode">
         <div class="mb-3 q-float">
           <label class="form-label" for="field-other_postcode">{l s='Zip/Postal Code' d='Shop.Forms.Labels'}</label>
           <input class="form-control" type="text" name="other_postcode" id="field-other_postcode" placeholder=" " required>

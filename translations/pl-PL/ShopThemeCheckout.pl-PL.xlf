@@ -48,6 +48,36 @@
         <target>Adres rozliczeniowy różni się od adresu dostawy</target>
       </trans-unit>
 
+      <trans-unit id="quince.checkout.opc_signed_in" resname="Signed in">
+        <source>Signed in</source>
+        <target>Zalogowano</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.opc_sign_out" resname="Sign out">
+        <source>Sign out</source>
+        <target>Wyloguj</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.opc_account_loaded" resname="We will load your details and addresses from your account in the next steps.">
+        <source>We will load your details and addresses from your account in the next steps.</source>
+        <target>Dane i adresy wczytamy z konta w kolejnych krokach.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.add_order_comment" resname="Add a comment about this order">
+        <source>Add a comment about this order</source>
+        <target>Dodaj uwagi do zamówienia</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.address_vat_id" resname="VAT ID %vat%">
+        <source>VAT ID %vat%</source>
+        <target>NIP %vat%</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.address_phone" resname="tel. %phone%">
+        <source>tel. %phone%</source>
+        <target>tel. %phone%</target>
+      </trans-unit>
+
       <trans-unit id="quince.checkout.confirm_conditions" resname="By confirming the order, you certify that you have read and agree with all of the conditions below:">
         <source>By confirming the order, you certify that you have read and agree with all of the conditions below:</source>
         <target>Potwierdzając zamówienie, oświadczasz, że zapoznałeś się i akceptujesz poniższe warunki:</target>

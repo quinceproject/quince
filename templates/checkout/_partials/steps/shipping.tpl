@@ -25,28 +25,18 @@
           <div class="delivery-options__list">
             {foreach from=$delivery_options item=carrier key=carrier_id name=delivery_options}
               <div class="delivery-option__item js-delivery-option">
+                {* Makieta kasa.html, krok 3 (`q-wybor__poz`): krążek, nazwa
+                   przewoźnika, pod nią termin dostawy, kwota przy prawej
+                   krawędzi. Bez logo przewoźnika: makieta go nie ma. *}
                 <label class="delivery-option__label" for="delivery_option_{$carrier.id}">
-                  <div class="delivery-option__left">
-                    <span class="delivery-option__check form-check">
-                      <input type="radio" class="form-check-input" name="delivery_option[{$id_address}]" id="delivery_option_{$carrier.id}" value="{$carrier_id}"{if $delivery_option == $carrier_id} checked{/if}>
-                    </span>
+                  <input type="radio" class="q-choice__input" name="delivery_option[{$id_address}]" id="delivery_option_{$carrier.id}" value="{$carrier_id}"{if $delivery_option == $carrier_id} checked{/if}>
 
-                    <div class="delivery-option__carrier {if $carrier.logo} delivery-option__carrier--hasLogo{/if}">
-                      {if $carrier.logo}
-                        <img class="delivery-option__carrier-logo" src="{$carrier.logo}" class="img-fluid" alt="{$carrier.name}" loading="lazy" aria-hidden="true">
-                      {/if}
+                  <span class="q-option__content">
+                    <b class="q-option__name">{$carrier.name}</b>
+                    {if $carrier.delay}<small class="q-option__description">{$carrier.delay}</small>{/if}
+                  </span>
 
-                      <span class="delivery-option__carrier-name">{$carrier.name}</span>
-                    </div>
-                  </div>
-
-                  <div class="delivery-option__content">
-                    {$carrier.delay}
-                  </div>
-
-                  <div class="delivery-option__price">
-                    {$carrier.price}
-                  </div>
+                  <span class="delivery-option__price">{$carrier.price}</span>
                 </label>
 
                 <div class="delivery-option__extra js-carrier-extra" {if $delivery_option == $carrier_id}data-active{/if}>
@@ -63,9 +53,16 @@
         {/block}
 
         <div class="order-options">
+          {* Makieta: uwagi to czynność drugiego planu, więc najpierw odnośnik
+             „+ Dodaj uwagi do zamówienia”, a pole dopiero po kliknięciu
+             (checkout-option-click.js, `data-q-reveal`). Zapisane uwagi
+             otwierają pole od razu, żeby klient je widział. *}
           <div id="delivery" class="mb-4">
-            <label for="delivery_message" class="form-label">{l s='Write a comment about this order' d='Shop.Theme.Checkout'}</label>
-            <textarea class="form-control" rows="2" cols="120" id="delivery_message" placeholder="{l s='Write your comment...' d='Shop.Theme.Checkout'}" name="delivery_message">{$delivery_message}</textarea>
+            <button type="button" class="q-linkbtn" data-q-reveal="delivery-message-field"{if $delivery_message} hidden{/if}>+ {l s='Add a comment about this order' d='Shop.Theme.Checkout'}</button>
+            <div id="delivery-message-field"{if !$delivery_message} hidden{/if}>
+              <label for="delivery_message" class="form-label">{l s='Write a comment about this order' d='Shop.Theme.Checkout'}</label>
+              <textarea class="form-control" rows="3" cols="120" id="delivery_message" placeholder="{l s='Write your comment...' d='Shop.Theme.Checkout'}" name="delivery_message">{$delivery_message}</textarea>
+            </div>
           </div>
 
           {if $recyclablePackAllowed}

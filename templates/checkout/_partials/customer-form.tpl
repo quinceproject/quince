@@ -53,13 +53,16 @@
        klikanym checkboksem. *}
     <input type="hidden" name="{$field.name}" value="1">
 
+    {* `div`, nie `p`: treść klauzul z panelu bywa własnym akapitem (`<p>`
+       z edytora), a akapit w akapicie przeglądarka rozbija i wyrzuca treść
+       poza ostylowany blok, który wtedy wychodzi dużym, pochyłym tekstem. *}
     {if isset($qPrywatnoscKlauzulaHtml)}
-      <p class="q-checkout2__notice">{$qPrywatnoscKlauzulaHtml nofilter}</p>
+      <div class="q-checkout2__notice">{$qPrywatnoscKlauzulaHtml nofilter}</div>
     {/if}
 
     {* Treść zgody, razem z linkiem do polityki prywatności, sklep wpisuje
        w panelu psgdpr, osobno dla każdego języka. Wyświetlamy ją bez zmian. *}
-    <p class="q-checkout2__notice">{$field.label nofilter}</p>
+    <div class="q-checkout2__notice">{$field.label nofilter}</div>
 
   {elseif $field.name === 'password' and $guest_allowed}
     {* Konto zakłada się jednym hasłem i jest to wybór, nie wymóg: pole hasła
