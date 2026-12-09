@@ -158,8 +158,11 @@
        odnośnik stoi w zdaniu. Pozycje interfejsu w tym samym akordeonie
        (wiersz załącznika, odnośnik pod opinią) zostają bez kreski, bo ich
        klikalność niesie pozycja, a nie barwa. Bez klasy `rich-text`: niesie
-       ją też treść w stopce i na stronach CMS, gdzie ten wygląd nie obowiązuje. */
+       ją też treść w stopce i na stronach CMS, gdzie ten wygląd nie obowiązuje.
+       Treść wpisu na blogu dostaje ten sam wygląd co opis produktu, bez
+       przycisków (`q-btn`), które autor wstawia w treść jako wezwanie. */
     .q-prose a,
+    .q-post-single__content a:not(.q-btn),
     .q-listing__description a,
     .q-listing__description-long a,
     .q-pcard__description a,
@@ -182,6 +185,7 @@
     /* Plama rośnie od kreski w górę i na tym koniec. Żadnego dopełnienia:
        rozepchnęłoby wiersz w chwili najechania. */
     .q-prose a:hover,
+    .q-post-single__content a:not(.q-btn):hover,
     .q-listing__description a:hover,
     .q-listing__description-long a:hover,
     .q-pcard__description a:hover,

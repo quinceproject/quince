@@ -424,6 +424,44 @@
     .q-post-single__content ol { margin-block: 0 var(--q-space-md); padding-inline-start: 1.25em; }
     .q-post-single__content li { margin-block-end: var(--q-space-xs); }
 
+    /* Tabela, cytat i obraz w treści wpisu wyglądają tak samo jak w opisie
+       produktu. Deklaracje przepisane z `prose.css`: ten arkusz ładuje się tylko
+       na stronach produktu, listingów i CMS, a `blog.css` jedzie globalnie.
+       Przy zmianie wyglądu w `prose.css` trzeba poprawić oba miejsca. */
+    .q-post-single__content table {
+        inline-size: 100%;
+        border-collapse: collapse;
+        margin-block: var(--q-space-md);
+        font-size: var(--q-fs-sm);
+    }
+
+    .q-post-single__content :is(th, td) {
+        padding: var(--q-space-sm) var(--q-space-md);
+        border: 1px solid var(--q-table-border);
+        text-align: start;
+        vertical-align: top;
+    }
+
+    .q-post-single__content th {
+        background: none;
+        font-family: var(--q-font-heading);
+        font-weight: var(--q-weight-semibold);
+        color: var(--q-spectable-label);
+    }
+
+    .q-post-single__content blockquote {
+        margin-block: var(--q-space-md);
+        margin-inline: 0;
+        padding-inline-start: var(--q-space-md);
+        border-inline-start: 2px solid var(--q-fill-primary);
+        color: var(--q-text-strong);
+    }
+
+    .q-post-single__content img {
+        margin-block: var(--q-space-md);
+        border-radius: var(--q-radius-md);
+    }
+
     .q-post-single__faq {
         margin-block: var(--q-space-lg);
     }

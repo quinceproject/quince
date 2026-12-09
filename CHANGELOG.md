@@ -4,6 +4,15 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.73] - 2026-12-09
+
+### Changed
+
+- **Blog post content looks like a product description**: links are bold with the
+  brand-coloured underline that fills on hover, tables get cell borders and a heading
+  row, quotes get the brand-coloured bar, and images get rounded corners. Post headings
+  keep their article size. Buttons placed in the content (`q-btn`) are not underlined.
+
 ## [0.1.72] - 2026-12-08
 
 ### Added
