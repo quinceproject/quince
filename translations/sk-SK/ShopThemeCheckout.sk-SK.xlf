@@ -400,7 +400,7 @@
 
       <trans-unit id="quince.78de86a20eb0" resname="%count% products">
         <source>%count% products</source>
-        <target>Produkty: %count%</target>
+        <target>Počet produktov: %count%</target>
       </trans-unit>
       <trans-unit id="quince.5c0842430b00" resname="%product_count% order items">
         <source>%product_count% order items</source>

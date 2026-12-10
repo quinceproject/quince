@@ -4,6 +4,14 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.82] - 2026-12-10
+
+### Fixed
+
+- **Review count and product count keep their label.** A translation that began with a single
+  word and a colon ("Opinie: 7") was cut down to the number by the translator. Polish,
+  Italian, Czech and Slovak now say "Liczba opinii: 7" and the like.
+
 ## [0.1.81] - 2026-12-10
 
 ### Changed

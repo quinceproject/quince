@@ -100,7 +100,7 @@
       </trans-unit>
       <trans-unit id="quince.b7aed4410787" resname="%count% reviews">
         <source>%count% reviews</source>
-        <target>Recenze: %count%</target>
+        <target>Počet recenzí: %count%</target>
       </trans-unit>
       <trans-unit id="quince.3b69b43cb5ec" resname="%from% and more">
         <source>%from% and more</source>
