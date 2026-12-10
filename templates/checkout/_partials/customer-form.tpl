@@ -64,6 +64,18 @@
        w panelu psgdpr, osobno dla każdego języka. Wyświetlamy ją bez zmian. *}
     <div class="q-checkout2__notice">{$field.label nofilter}</div>
 
+    {* Klauzula informacyjna z Quince CMP przychodzi hookiem
+       `displayCustomerAccountForm`, który szablon nadrzędny wypisuje na końcu
+       formularza, za newsletterem. Polityka prywatności i klauzula mają stać
+       obok siebie, więc wynik hooka idzie tutaj, w tym samym stylu noty,
+       a zmienna zostaje wyczyszczona, żeby szablon nadrzędny nie wypisał go
+       drugi raz. Bloki w dziedziczeniu Smarty działają w zakresie szablonu
+       nadrzędnego, tak jak `$qPrywatnoscKlauzulaHtml` wyżej. *}
+    {if $hook_create_account_form}
+      <div class="q-checkout2__notice">{$hook_create_account_form nofilter}</div>
+      {$hook_create_account_form = ''}
+    {/if}
+
   {elseif $field.name === 'password' and $guest_allowed}
     {* Konto zakłada się jednym hasłem i jest to wybór, nie wymóg: pole hasła
        wychodzi dopiero po zaznaczeniu. Puste hasło znaczy zamówienie jako

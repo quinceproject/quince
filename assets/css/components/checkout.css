@@ -293,9 +293,16 @@
     /* OPC: psgdpr i ps_dataprivacy wyświetlone razem (patrz
        `one-page-checkout.tpl`): każdy w swoim akapicie, żeby teksty
        dwóch modułów nie sklejały się w jedno zdanie bez odstępu. */
-    .q-ordersum__clause p { margin: 0 0 var(--q-space-xs); }
+    .q-ordersum__clause p,
+    .q-ordersum__clause-part { margin: 0 0 var(--q-space-xs); }
 
-    .q-ordersum__clause p:last-child { margin-block-end: 0; }
+    .q-ordersum__clause p:last-child,
+    .q-ordersum__clause-part:last-child { margin-block-end: 0; }
+
+    /* Akapit i pochylenie z edytora panelu w środku części klauzuli: ten sam
+       rozmiar i krój co reszta pola (pochylenie wyróżniało jedną klauzulę). */
+    .q-ordersum__clause-part p { margin: 0; font-size: inherit; color: inherit; }
+    .q-ordersum__clause em { font-style: normal; }
 
     /* Klauzula informacyjna: trzy wiersze, reszta po „Rozwiń”. */
     .q-ordersum__clamp {
@@ -1902,6 +1909,10 @@
         /* Na wąskim ekranie stałe 9.5rem na kod zabierało miastu miejsce:
            kod 2 części, miasto 3 (decyzja Marcina 2026-12-10). */
         .q-checkout2__row--postcode { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+
+        /* Ten sam kłopot z ulicą: stałe 13rem na lokal zostawiało ulicy
+           ok. 55 px. Ulica 3 części, lokal 2. */
+        .q-checkout2__row--address1 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
     }
 }
 
@@ -2120,6 +2131,13 @@
     .q-checkout2__form .buttons-wrapper.buttons-wrapper--split > .btn-primary:first-child,
     .q-checkout2__form .buttons-wrapper.buttons-wrapper--split > [type="submit"]:first-child { margin-inline-start: auto; }
 
+    /* „Anuluj” obok przycisku głównego, jak w makiecie (`q-kasa2__nav`:
+       „Zapisz adres” + „Anuluj”), ale „Dalej” zostaje skrajnie po prawej
+       (reguła Marcina 2026-12-10): „Anuluj” tuż na lewo od „Dalej”,
+       „Wstecz” przy lewej krawędzi. Bez tego `space-between` stawiało
+       „Anuluj” na środku rzędu. */
+    .q-checkout2__form .buttons-wrapper.buttons-wrapper--split > .js-cancel-address { margin-inline-start: auto; }
+
     /* Panel drugiego adresu („Dane do faktury” / „Adres dostawy”): pionowy
        rytm daje odstęp siatki panelu (20 px, makieta kasa.html,
        `q-kasa2__subbox`). `.mb-3` pól dokładał się do niego i wiersze stały
@@ -2259,6 +2277,10 @@
     }
 
     .q-checkout2__notice em { font-style: normal; }
+
+    /* „Faktura na inne dane” w OPC: 20 px pod listą adresów, jak w stosie
+       makiety (`q-kasa2__stack`). */
+    .q-checkout2__other { margin-block-start: var(--q-space-md); }
 
     /* Akapity z edytora panelu w środku klauzuli: ten sam rozmiar i kolor co
        nota, bez własnych marginesów akapitu. */
@@ -2474,7 +2496,10 @@
 
     .opc-address-item:hover { border-color: var(--q-fill-primary); }
 
-    .opc-address-item.selected {
+    /* Zaznaczona karta po zaznaczonym polu, nie po klasie `selected`: moduł
+       po odświeżeniu listy przywraca wybór samym polem, a klasa zostawała na
+       poprzedniej karcie i świeciły się dwie naraz. */
+    .opc-address-item:has(.js-opc-address-radio:checked) {
         border-color: var(--q-fill-primary);
         background: var(--q-surface-primary-soft, var(--q-primary-2));
     }

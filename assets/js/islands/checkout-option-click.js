@@ -27,6 +27,69 @@
         window.location.href = pole.getAttribute('data-q-navigate');
     });
 
+    /* Pole o znaczeniu odwrotnym do ukrytego pola modułu (OPC: widoczne
+       „Faktura na inne dane”, ukryte `use_same_address` = ten sam adres).
+       Zmiana widocznego ustawia ukryte na wartość przeciwną i wysyła
+       `change`, którego moduł słucha na `body`. Moduł po przeładowaniu sekcji
+       sam przywraca stan swojego pola, więc po każdej podmianie treści
+       widoczne pole dostaje stan odwrotny do ukrytego. */
+    document.addEventListener('change', function (zdarzenie) {
+        var pole = zdarzenie.target.closest('input[data-q-invert]');
+        if (!pole) return;
+
+        var ukryte = document.getElementById(pole.getAttribute('data-q-invert'));
+        if (!ukryte) return;
+
+        ukryte.checked = !pole.checked;
+        ukryte.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
+    var zsynchronizujOdwrotne = function () {
+        document.querySelectorAll('input[data-q-invert]').forEach(function (pole) {
+            var ukryte = document.getElementById(pole.getAttribute('data-q-invert'));
+            if (ukryte) pole.checked = !ukryte.checked;
+        });
+    };
+
+    var sekcjaAdresow = document.querySelector('.js-opc-addresses-section');
+    if (sekcjaAdresow && typeof MutationObserver === 'function') {
+        new MutationObserver(zsynchronizujOdwrotne).observe(sekcjaAdresow, { childList: true, subtree: true });
+    }
+
+    /* OPC, okno nowego adresu: moduł przy otwarciu czyści wszystkie pola, także
+       kraj (`resetModalFields`), a panel przy pierwszym zamówieniu ma kraj
+       sklepu już wybrany. Zapamiętujemy kraj, który serwer wyrenderował
+       w oknie, i po otwarciu PUSTEGO okna wstawiamy go z powrotem, ze zmianą
+       przez jQuery: moduł odświeża wtedy pola kraju tak jak przy ręcznym
+       wyborze. Okno edycji ma własny kraj z adresu i tu nic nie zmieniamy. */
+    var krajeOkien = {};
+    document.querySelectorAll('#modal-delivery, #modal-invoice').forEach(function (okno) {
+        var kraj = okno.querySelector('select[name$="id_country"]');
+        if (kraj && kraj.value) krajeOkien[okno.id] = kraj.value;
+    });
+
+    if (window.jQuery) {
+        window.jQuery(document).on('shown.bs.modal', '#modal-delivery, #modal-invoice', function () {
+            var kraj = this.querySelector('select[name$="id_country"]');
+            var domyslny = krajeOkien[this.id];
+            if (!kraj || kraj.value || !domyslny) return;
+
+            window.jQuery(kraj).val(domyslny).trigger('change');
+        });
+
+        /* Tytuł okna: moduł podmienia go tylko w `.modal-header h2`, a nasze
+           okno ma nagłówek `q-modal__head`. Ustawiamy go sami z `data-title-*`
+           okna, według `data-type` przycisku, który je otworzył. */
+        window.jQuery(document).on('show.bs.modal', '#modal-delivery, #modal-invoice', function (zdarzenie) {
+            var tytul = this.querySelector('.q-modal__title');
+            var przycisk = zdarzenie.relatedTarget;
+            if (!tytul || !przycisk) return;
+
+            var tekst = this.getAttribute(przycisk.getAttribute('data-type') === 'edit' ? 'data-title-edit' : 'data-title-new');
+            if (tekst) tytul.textContent = tekst;
+        });
+    }
+
     /* Odnośnik odsłaniający pole (np. „+ Dodaj uwagi do zamówienia”): pokazuje
        wskazany blok, sam znika i przenosi kursor do pierwszego pola w bloku. */
     document.addEventListener('click', function (zdarzenie) {

@@ -65,7 +65,8 @@
           <span class="q-checkout-steps__step{if $krok.is_current} q-checkout-steps__step--current{elseif $krok.is_complete} q-checkout-steps__step--done{/if}"
                 {if $krok.is_current}aria-current="step"{/if}>
             <span class="q-checkout-steps__number">{$i + 1}</span>
-            <span>{$krok.title}</span>
+            {* Krok 1 ma nazwę z makiety, jak nagłówek w `personal-information.tpl`. *}
+            <span>{if $krok.identifier == 'checkout-personal-information-step'}{l s='Contact information' d='Shop.Theme.Checkout'}{else}{$krok.title}{/if}</span>
           </span>
         {/foreach}
       </div>

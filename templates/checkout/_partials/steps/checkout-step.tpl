@@ -64,9 +64,11 @@
          mechanizm co „Wstecz" (`js-back` + `data-step`), bo robi dokładnie to
          samo, wraca do tego kroku. Dla kroku bieżącego zostaje czynność
          właściwa temu krokowi, np. „Masz już konto? Zaloguj się". *}
-      <button type="button" class="q-linkbtn js-back" data-step="{$identifier}" data-q-step-change{if !($step_is_complete && !$step_is_current)} hidden{/if}>
-        {l s='Change' d='Shop.Theme.Actions'}
-      </button>
+      {block name='step_change'}
+        <button type="button" class="q-linkbtn js-back" data-step="{$identifier}" data-q-step-change{if !($step_is_complete && !$step_is_current)} hidden{/if}>
+          {l s='Change' d='Shop.Theme.Actions'}
+        </button>
+      {/block}
 
       <span data-q-step-aside{if $step_is_complete && !$step_is_current} hidden{/if}>
         {block name='step_title_aside'}{/block}

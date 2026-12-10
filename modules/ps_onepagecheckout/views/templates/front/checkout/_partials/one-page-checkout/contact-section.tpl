@@ -29,9 +29,11 @@
 
       <span class="q-checkout2__aside">
         {l s='Already have an account?' d='Shop.Theme.Checkout'}
-        <a class="q-linkbtn" href="{$opc_urls.authentication}">
+        {* Otwiera szufladę logowania (steps/one-page-checkout.tpl, za
+           `#opc-form`), jak w kasie krokowej. *}
+        <button type="button" class="q-linkbtn" data-q-login-open>
           {l s='Sign in' d='Shop.Theme.Actions'}
-        </a>
+        </button>
       </span>
     </div>
 

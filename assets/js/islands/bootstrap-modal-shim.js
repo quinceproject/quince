@@ -23,12 +23,46 @@
 
     var wyzwalacze = new WeakMap();
 
+    /* Zdarzenia Bootstrapa: `show.bs.modal` (z `relatedTarget`, czyli przyciskiem,
+       który otworzył okno), `shown.bs.modal`, `hide.bs.modal`, `hidden.bs.modal`.
+       Moduły słuchają ich przez jQuery, np. ps_onepagecheckout dopiero po nich
+       włącza pola okna adresu, rozpoznaje „nowy”/„edycja” i wypełnia formularz.
+       Bez nich okno adresu w kasie jednostronicowej otwierało się z wyłączonymi
+       polami. Wysyłamy je przez jQuery, gdy jest, a do tego zwykłym zdarzeniem
+       DOM dla kodu bez jQuery.
+
+       Pułapka: `jQuery(el).trigger('show.bs.modal')` po obsłudze wywołuje jako
+       „domyślną akcję” metodę elementu o nazwie zdarzenia, czyli `dialog.show()`,
+       które otwiera okno ZWYCZAJNIE (bez tła), a wtedy `showModal()` rzuca
+       wyjątek. Na czas wysyłki zasłaniamy więc tę metodę na samym oknie. */
+    function zdarzenie(okno, nazwa, wyzwalacz) {
+        if (window.jQuery) {
+            var ev = window.jQuery.Event(nazwa, { relatedTarget: wyzwalacz || null });
+            var metoda = nazwa.split('.')[0];
+            var zaslonieta = metoda in okno && !Object.prototype.hasOwnProperty.call(okno, metoda);
+
+            if (zaslonieta) okno[metoda] = function () {};
+            try {
+                window.jQuery(okno).trigger(ev);
+            } finally {
+                if (zaslonieta) delete okno[metoda];
+            }
+        } else if (typeof CustomEvent === 'function') {
+            okno.dispatchEvent(new CustomEvent(nazwa, { bubbles: true, detail: { relatedTarget: wyzwalacz || null } }));
+        }
+    }
+
     function otworz(okno, wyzwalacz) {
         if (!okno || typeof okno.showModal !== 'function') return;
         if (okno.open) return;
 
         if (wyzwalacz) wyzwalacze.set(okno, wyzwalacz);
-        okno.showModal();
+        zdarzenie(okno, 'show.bs.modal', wyzwalacz);
+        if (!okno.open) okno.showModal();
+        /* Klasa `show`, jak u Bootstrapa: po niej moduły poznają, że okno jest
+           otwarte (ps_onepagecheckout dopiero wtedy włącza przycisk „Zapisz”). */
+        okno.classList.add('show');
+        zdarzenie(okno, 'shown.bs.modal', wyzwalacz);
 
         var pole = okno.querySelector('input:not([type="hidden"]):not([disabled]), select, textarea');
         if (pole) pole.focus();
@@ -37,6 +71,7 @@
     function zamknij(okno) {
         if (!okno || typeof okno.close !== 'function') return;
         if (!okno.open) return;
+        zdarzenie(okno, 'hide.bs.modal');
         okno.close();
     }
 
@@ -52,6 +87,10 @@
         });
 
         okno.addEventListener('close', function () {
+            /* Także przy zamknięciu klawiszem Escape, które omija `zamknij()`. */
+            okno.classList.remove('show');
+            zdarzenie(okno, 'hidden.bs.modal');
+
             var wyzwalacz = wyzwalacze.get(okno);
             if (wyzwalacz) {
                 wyzwalacz.focus();

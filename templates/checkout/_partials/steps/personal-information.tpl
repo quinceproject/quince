@@ -24,7 +24,28 @@
    co klient wpisał. `$customer` ma te dane bez względu na to, czy zalogował
    się, czy zamawia jako gość: krok 1 zapisuje je od razu po wysłaniu. *}
 {block name='step_summary'}
-  {$customer.firstname} {$customer.lastname} · {$customer.email}
+  {$customer.firstname} {$customer.lastname} · {$customer.email}{if $customer.is_logged && !$customer.is_guest} · {l s='signed in' d='Shop.Theme.Checkout'}{/if}
+{/block}
+
+{* Nazwa kroku z makiety („Dane kontaktowe”), a nie z rdzenia („Personal
+   Information”). Ta sama nazwa stoi w pasku kroków w `checkout.tpl`. *}
+{block name='step'}
+  {$title = {l s='Contact information' d='Shop.Theme.Checkout'}}
+  {$smarty.block.parent}
+{/block}
+
+{* Zalogowany klient po kroku 1: w miejscu „Zmień” stoi „Wyloguj”, jak
+   w makiecie. Jego danych nie zmienia się w kasie, tylko przez zmianę konta.
+   `data-q-step-change` zostaje, bo po nim `checkout-nav.js` chowa i pokazuje
+   tę czynność przy przechodzeniu między krokami. *}
+{block name='step_change'}
+  {if $customer.is_logged && !$customer.is_guest}
+    <a class="q-linkbtn" href="{$urls.actions.logout}" data-q-step-change{if !($step_is_complete && !$step_is_current)} hidden{/if}>
+      {l s='Sign out' d='Shop.Theme.Checkout'}
+    </a>
+  {else}
+    {$smarty.block.parent}
+  {/if}
 {/block}
 
 {block name='step_content'}

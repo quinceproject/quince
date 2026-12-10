@@ -69,20 +69,10 @@ prefix='invoice_'
 </template>
 
 <section class="one-page-checkout__section">
-  <h2
-    class="one-page-checkout__title"
-    data-q-role-heading
-    data-text-priv="{if $is_virtual_cart}{l s='Billing address' d='Modules.Onepagecheckout.Shop'}{else}{l s='Delivery address' d='Modules.Onepagecheckout.Shop'}{/if}"
-    data-text-firm="{l s='Company details (for invoice)' d='Shop.Theme.Checkout'}"
-  >
-    {if $qFirma}
-      {l s='Company details (for invoice)' d='Shop.Theme.Checkout'}
-    {elseif $is_virtual_cart}
-      {l s='Billing address' d='Modules.Onepagecheckout.Shop'}
-    {else}
-      {l s='Delivery address' d='Modules.Onepagecheckout.Shop'}
-    {/if}
-  </h2>
+  {* Makieta kasa.html, one page: tytuł zawsze „2. Adres”. Rolę adresu mówi
+     nagłówek pod nim: nad kartami zapisanych adresów (address-list.tpl)
+     albo za „Kupuję jako” w formularzu gościa (address-fields.tpl). *}
+  <h2 class="one-page-checkout__title">{l s='Address' d='Shop.Theme.Checkout'}</h2>
 
   <section id="opc-delivery-address" class="form-fields">
     <div id="opc-delivery-address-content">
@@ -104,26 +94,44 @@ prefix='invoice_'
       </div>
     </div>
 
+    {* Makieta: „Faktura na inne dane” (dla firmy „Dostawa pod inny adres”),
+       zaznaczone = drugi adres, tak samo jak w kasie krokowej. Pole modułu
+       (`use_same_address`, zaznaczone = ten sam adres) zostaje, bo czyta je
+       skrypt modułu, ale niewidoczne; widoczne pole ustawia je na wartość
+       odwrotną (checkout-option-click.js, `data-q-invert`). *}
     {if !$is_virtual_cart}
-      <label class="q-choice" for="opc-use-same-address">
-        <input class="q-choice__input" type="checkbox" id="opc-use-same-address" name="use_same_address" value="1" {if $useSameAddressField.value}checked{/if}>
-        <span
-          class="q-choice__label"
-          data-q-other-label
-          data-text-priv="{l s='Use this address for invoice too' d='Modules.Onepagecheckout.Shop'}"
-          data-text-firm="{l s='Use this address for delivery too' d='Shop.Theme.Checkout'}"
-        >{if $qFirma}{l s='Use this address for delivery too' d='Shop.Theme.Checkout'}{else}{l s='Use this address for invoice too' d='Modules.Onepagecheckout.Shop'}{/if}</span>
+      <input class="d-none" type="checkbox" id="opc-use-same-address" name="use_same_address" value="1" {if $useSameAddressField.value}checked{/if}>
+      <label class="q-choice q-checkout2__other" for="opc-other-address">
+        <input class="q-choice__input" type="checkbox" id="opc-other-address" data-q-invert="opc-use-same-address" {if !$useSameAddressField.value}checked{/if}>
+        {* Klient z zapisanymi adresami: pierwsza lista to zawsze adresy
+           dostawy, więc napis zawsze „Faktura na inne dane” (makieta), bez
+           zaczepu `data-q-other-label`, którym checkout-buyer.js przełącza
+           go na wersję dla firmy w formularzu gościa. *}
+        {if $customer.is_logged && $_addresses_count > 0}
+          <span class="q-choice__label">{l s='Invoice with different details' d='Shop.Theme.Checkout'}</span>
+        {else}
+          <span
+            class="q-choice__label"
+            data-q-other-label
+            data-text-priv="{l s='Invoice with different details' d='Shop.Theme.Checkout'}"
+            data-text-firm="{l s='Deliver to a different address' d='Shop.Theme.Checkout'}"
+          >{if $qFirma}{l s='Deliver to a different address' d='Shop.Theme.Checkout'}{else}{l s='Invoice with different details' d='Shop.Theme.Checkout'}{/if}</span>
+        {/if}
       </label>
     {/if}
 
     {if !$is_virtual_cart}
       <section class="q-checkout2__sub-box" id="opc-billing-section" style="display: none;">
-        <h3
-          class="q-checkout2__h3"
-          data-q-other-heading
-          data-text-priv="{l s='Billing address' d='Modules.Onepagecheckout.Shop'}"
-          data-text-firm="{l s='Shipping Address' d='Shop.Theme.Checkout'}"
-        >{if $qFirma}{l s='Shipping Address' d='Shop.Theme.Checkout'}{else}{l s='Billing address' d='Modules.Onepagecheckout.Shop'}{/if}</h3>
+        {if $customer.is_logged && $_addresses_count > 0}
+          <h3 class="q-checkout2__h3">{l s='Invoice details' d='Shop.Theme.Checkout'}</h3>
+        {else}
+          <h3
+            class="q-checkout2__h3"
+            data-q-other-heading
+            data-text-priv="{l s='Invoice details' d='Shop.Theme.Checkout'}"
+            data-text-firm="{l s='Shipping Address' d='Shop.Theme.Checkout'}"
+          >{if $qFirma}{l s='Shipping Address' d='Shop.Theme.Checkout'}{else}{l s='Invoice details' d='Shop.Theme.Checkout'}{/if}</h3>
+        {/if}
 
         <div id="opc-billing-address-content">
             <div id="opc-billing-address-content-list" class="{if $_addresses_count <= 1}d-none{/if}">

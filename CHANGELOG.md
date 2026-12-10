@@ -4,6 +4,37 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.77] - 2026-12-10
+
+### Fixed
+
+- **One-page checkout: the add and edit address windows work.** Since 0.1.0 every field
+  in them was disabled and "Save" stayed grey, because the window opened without the
+  events the module waits for. The window now sends them, the country is filled in again
+  after the module clears the form, and the title says "Edit address" when editing.
+- **One-page checkout, sign in from a drawer**: "Sign in" next to the contact section
+  opens the same sign-in drawer as the step checkout, and the customer comes back to the
+  order after signing in.
+- **One-page checkout, addresses as in the checkout design**: "Address" as the section
+  title, saved addresses as cards with the address name, company and name, street, city
+  and phone, "Edit" at the right edge, "+ Add new address" as a link and an "Invoice with
+  different details" box. The selected card is highlighted by its radio, so two cards no
+  longer light up at once after the list refreshes.
+- **One-page checkout, new invoice address for a signed-in customer**: the same fields as
+  the invoice details at the first order, in the address window.
+- **One-page checkout, guest**: a heading for the buyer type after "I am buying as", and
+  the street and "Address complement" in one row (3 to 2 on phones).
+- **One-page checkout, shipping**: carrier cards like in the step checkout (name, delivery
+  time under it, price at the right edge) and "+ Add a comment about this order".
+- **One-page checkout, clauses under "Order and pay"**: the same size as the rest of the
+  box, none of them in italics.
+- **Step checkout, step 1 is "Contact information"** in the step bar and the heading.
+  A signed-in customer sees "name · email · signed in" and "Sign out" in place of
+  "Change" once the step is done.
+- **Step checkout, information clause next to the privacy policy** in step 1.
+- **Address form buttons**: "Cancel" stands right next to "Continue", "Continue" at the
+  right edge and "Back" at the left edge.
+
 ## [0.1.76] - 2026-12-10
 
 ### Fixed

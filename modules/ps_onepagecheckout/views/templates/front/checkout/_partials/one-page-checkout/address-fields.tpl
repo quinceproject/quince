@@ -35,6 +35,16 @@
       </label>
     </div>
   </div>
+
+  {* Makieta kasa.html (one page, gość): tytuł sekcji „2. Adres”, pod nim
+     „Kupuję jako”, a dopiero potem nagłówek roli adresu. Tekst przełącza
+     checkout-buyer.js (`data-text-priv` / `data-text-firm`). *}
+  <h3
+    class="q-checkout2__h3"
+    data-q-role-heading
+    data-text-priv="{if $is_virtual_cart|default:false}{l s='Invoice details' d='Shop.Theme.Checkout'}{else}{l s='Shipping Address' d='Shop.Theme.Checkout'}{/if}"
+    data-text-firm="{l s='Company details (for invoice)' d='Shop.Theme.Checkout'}"
+  >{if $qFirma}{l s='Company details (for invoice)' d='Shop.Theme.Checkout'}{elseif $is_virtual_cart|default:false}{l s='Invoice details' d='Shop.Theme.Checkout'}{else}{l s='Shipping Address' d='Shop.Theme.Checkout'}{/if}</h3>
 {/if}
 
 {* Nazwa adresu nie ma sensu, dopóki formularz stoi wbudowany w krok, nie
@@ -51,7 +61,11 @@
    ręcznie budowanym formularzem bez tych pól. Bez tego osoba prywatna,
    która odznaczy „ten sam adres", widzi VAT number przy własnym adresie
    do faktury. *}
-{assign var="_hide_company_fields" value=($_prefix === 'invoice_' && $_id_prefix === '')}
+{* Także w oknie „Nowy adres do faktury” zalogowanego klienta: ma wyglądać jak
+   panel przy pierwszym zamówieniu (decyzja Marcina 2026-12-10), więc bez NIP-u,
+   nazwy firmy i aliasu (alias moduł nadaje sam: „Invoice address”). *}
+{assign var="_hide_company_fields" value=($_prefix === 'invoice_')}
+{assign var="_hide_alias" value=($_id_prefix === '' || $_prefix === 'invoice_')}
 
 {* NIP z nazwą firmy w jednym wierszu, tak jak w krokowym
    (`customer/_partials/address-form.tpl`, para `vat_number => company`).
@@ -70,9 +84,30 @@
   {/foreach}
 {/if}
 
+{* Ulica z „Lokalem” w jednym wierszu (makieta kasa.html, `q-kasa2__row--street`;
+   w motywie `.q-checkout2__row--address1`: szeroka ulica, wąski lokal), tak
+   jak w krokowym. Format adresu stawia je w osobnych wierszach, więc ten sam
+   zabieg co z NIP-em: najpierw szukamy pola lokalu, potem przy ulicy
+   renderujemy oba, a lokal pomijamy w jego własnym miejscu. *}
+{assign var="_address1_key" value="{$_prefix}address1"}
+{assign var="_address2_key" value="{$_prefix}address2"}
+{assign var="_address2_field" value=null}
+{foreach from=$fieldRows|default:[] item="_scanrow"}
+  {if ($_scanrow|count) == 1 && $_scanrow[0].name === $_address2_key}
+    {assign var="_address2_field" value=$_scanrow[0]}
+  {/if}
+{/foreach}
+
 {foreach from=$fieldRows|default:[] item="_row"}
-  {if ($_row|count) == 1 && $_row[0].name === $_alias_key && $_id_prefix === ''}
+  {if ($_row|count) == 1 && $_row[0].name === $_alias_key && $_hide_alias}
     {* pomijamy *}
+  {elseif ($_row|count) == 1 && $_address2_field && $_row[0].name === $_address2_key}
+    {* pomijamy, dołączone wyżej do wiersza z ulicą *}
+  {elseif ($_row|count) == 1 && $_address2_field && $_row[0].name === $_address1_key}
+    <div class="q-checkout2__row q-checkout2__row--address1">
+      {form_field field=$_row[0]}
+      {form_field field=$_address2_field}
+    </div>
   {elseif ($_row|count) == 1 && $_hide_company_fields && ($_row[0].name === $_vat_key || $_row[0].name === $_company_key)}
     {* pomijamy, patrz $_hide_company_fields wyżej *}
   {elseif ($_row|count) == 1 && $_company_field && $_row[0].name === $_company_key}

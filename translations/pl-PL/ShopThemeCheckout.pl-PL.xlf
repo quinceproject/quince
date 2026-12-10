@@ -48,9 +48,24 @@
         <target>Adres rozliczeniowy różni się od adresu dostawy</target>
       </trans-unit>
 
+      <trans-unit id="quince.checkout.opc_address_title" resname="Address">
+        <source>Address</source>
+        <target>Adres</target>
+      </trans-unit>
+
       <trans-unit id="quince.checkout.opc_signed_in" resname="Signed in">
         <source>Signed in</source>
         <target>Zalogowano</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.step_contact_title" resname="Contact information">
+        <source>Contact information</source>
+        <target>Dane kontaktowe</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.step_signed_in_note" resname="signed in">
+        <source>signed in</source>
+        <target>zalogowano</target>
       </trans-unit>
 
       <trans-unit id="quince.checkout.opc_sign_out" resname="Sign out">
