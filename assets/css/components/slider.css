@@ -576,8 +576,19 @@
             padding-inline: var(--q-space-md);
         }
 
+        /* Kadr z proporcją i ograniczoną wysokością jest węższy od kolumny:
+           element siatki z `aspect-ratio` nie rozciąga się w poprzek, tylko
+           staje przy lewej krawędzi. Stąd jawne środkowanie. */
         .q-slider__media {
             max-block-size: var(--q-slider-photo-h-sm);
+            justify-self: center;
+        }
+
+        /* Rząd strzałek i kropek stoi absolutnie przy dolnej krawędzi. Treść
+           na telefonie sięga do dołu slajdu, więc dolny margines robi miejsce
+           na cały rząd: jego odsunięcie, wysokość i taki sam odstęp nad nim. */
+        .q-slider__inner {
+            padding-block-end: calc(var(--q-slider-arrow-size) + 2 * var(--q-space-xs) + 2 * var(--q-space-md));
         }
 
         /* Na wąskim ekranie treść zawsze stoi na środku: przy szerokości

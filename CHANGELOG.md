@@ -4,6 +4,13 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.79] - 2026-12-10
+
+### Fixed
+
+- **Slider on phones**: the picture stands in the middle of the slide instead of at its left
+  edge, and the last button no longer touches the row of arrows and dots below it.
+
 ## [0.1.78] - 2026-12-10
 
 ### Fixed
