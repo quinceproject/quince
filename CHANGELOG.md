@@ -4,6 +4,14 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.81] - 2026-12-10
+
+### Changed
+
+- **Buy bar on phones: the button fills its part of the bar**, from the handle to the right
+  edge, with the label in the middle. With a one-word label the button sized to its text
+  was small and easy to miss.
+
 ## [0.1.80] - 2026-12-10
 
 ### Added

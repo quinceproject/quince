@@ -99,14 +99,17 @@
         white-space: nowrap;
     }
 
-    /* Przycisk nie wychodzi poza swoją kolumnę. Wyrównany do prawej, a szerszy
-       od kolumny, wystawał w lewo i wchodził na uchwyt. Ograniczenie szerokości
-       zmusza napis do skrócenia wielokropkiem, zamiast pchać przycisk na koło. */
+    /* Przycisk wypełnia całą swoją kolumnę, od uchwytu do prawej krawędzi.
+       Napis ma jedno krótkie słowo („Dodaj"), więc przycisk na miarę napisu
+       był mały i ginął na pasku. Nie wychodzi poza kolumnę: szerszy od niej
+       wchodził na uchwyt, a ograniczenie szerokości skraca za długi napis
+       wielokropkiem. */
     .q-mobilebar .q-btn {
         gap: var(--q-space-xs);
         min-inline-size: 0;
         max-inline-size: 100%;
-        justify-self: end;
+        justify-self: stretch;
+        justify-content: center;
     }
 
     .q-mobilebar .q-btn svg {
