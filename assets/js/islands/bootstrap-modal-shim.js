@@ -34,12 +34,17 @@
        Pułapka: `jQuery(el).trigger('show.bs.modal')` po obsłudze wywołuje jako
        „domyślną akcję” metodę elementu o nazwie zdarzenia, czyli `dialog.show()`,
        które otwiera okno ZWYCZAJNIE (bez tła), a wtedy `showModal()` rzuca
-       wyjątek. Na czas wysyłki zasłaniamy więc tę metodę na samym oknie. */
+       wyjątek. Na czas wysyłki zasłaniamy więc tę metodę na samym oknie.
+
+       Zasłaniamy TYLKO metody. `hidden` (z `hidden.bs.modal`) to właściwość
+       z setterem: przypisanie funkcji ustawiało oknu atrybut `hidden`, którego
+       `delete` już nie zdejmował. Następne `showModal()` otwierało wtedy okno
+       niewidoczne, a jako modalne blokowało kliknięcia na całej stronie. */
     function zdarzenie(okno, nazwa, wyzwalacz) {
         if (window.jQuery) {
             var ev = window.jQuery.Event(nazwa, { relatedTarget: wyzwalacz || null });
             var metoda = nazwa.split('.')[0];
-            var zaslonieta = metoda in okno && !Object.prototype.hasOwnProperty.call(okno, metoda);
+            var zaslonieta = typeof okno[metoda] === 'function' && !Object.prototype.hasOwnProperty.call(okno, metoda);
 
             if (zaslonieta) okno[metoda] = function () {};
             try {

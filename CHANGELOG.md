@@ -4,6 +4,16 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.78] - 2026-12-10
+
+### Fixed
+
+- **Windows open again after being closed once.** Closing a window set the `hidden`
+  attribute on it, so every next open was invisible and, being modal, blocked clicks on
+  the whole page. On the product page on a phone this showed as a buy panel that would not
+  expand a second time and a page that stopped responding. Affected every window that goes
+  through the Bootstrap compatibility layer.
+
 ## [0.1.77] - 2026-12-10
 
 ### Fixed
