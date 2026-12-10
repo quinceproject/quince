@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="es-ES" datatype="plaintext" original="not.available">
+    <body>
+
+      <!-- Domena wspólna dla obu wariantów kasy (krokowej i OPC) — moduł
+           ps_onepagecheckout ma własne tłumaczenia (Modules.Onepagecheckout.Shop),
+           ale napisy dopisane przez motyw Quince (kupujący jako firma/osoba
+           prywatna, kolumna zamówienia, stopka kasy, potwierdzenie) idą tędy. -->
+
+      <trans-unit id="quince.checkout.optional" resname="(optional)">
+        <source>(optional)</source>
+        <target>(opcional)</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.addresses" resname="Addresses">
+        <source>Addresses</source>
+        <target>Direcciones</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.already_have_account" resname="Already have an account?">
+        <source>Already have an account?</source>
+        <target>¿Ya tiene una cuenta?</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.email_sent_to" resname="An email has been sent to your mail address %email%.">
+        <source>An email has been sent to your mail address %email%.</source>
+        <target>Se ha enviado un correo electrónico a su dirección %email%.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.cart_short" resname="Cart">
+        <source>Cart</source>
+        <target>Carrito</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.back_to_cart" resname="Back to cart">
+        <source>Back to cart</source>
+        <target>Volver al carrito</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.back_to_shop" resname="Back to shop">
+        <source>Back to shop</source>
+        <target>Volver a la tienda</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.billing_differs" resname="Billing address differs from shipping address">
+        <source>Billing address differs from shipping address</source>
+        <target>La dirección de facturación es diferente de la dirección de entrega</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.opc_address_title" resname="Address">
+        <source>Address</source>
+        <target>Dirección</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.opc_signed_in" resname="Signed in">
+        <source>Signed in</source>
+        <target>Sesión iniciada</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.step_contact_title" resname="Contact information">
+        <source>Contact information</source>
+        <target>Información de contacto</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.step_signed_in_note" resname="signed in">
+        <source>signed in</source>
+        <target>sesión iniciada</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.opc_sign_out" resname="Sign out">
+        <source>Sign out</source>
+        <target>Cerrar sesión</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.opc_account_loaded" resname="We will load your details and addresses from your account in the next steps.">
+        <source>We will load your details and addresses from your account in the next steps.</source>
+        <target>Cargaremos sus datos y direcciones desde su cuenta en los siguientes pasos.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.add_order_comment" resname="Add a comment about this order">
+        <source>Add a comment about this order</source>
+        <target>Añadir un comentario sobre este pedido</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.address_vat_id" resname="VAT ID %vat%">
+        <source>VAT ID %vat%</source>
+        <target>NIF %vat%</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.address_phone" resname="tel. %phone%">
+        <source>tel. %phone%</source>
+        <target>tel. %phone%</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.confirm_conditions" resname="By confirming the order, you certify that you have read and agree with all of the conditions below:">
+        <source>By confirming the order, you certify that you have read and agree with all of the conditions below:</source>
+        <target>Al confirmar el pedido, declara que ha leído y acepta todas las condiciones siguientes:</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.company_details_invoice" resname="Company details (for invoice)">
+        <source>Company details (for invoice)</source>
+        <target>Datos de la empresa (para la factura)</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.company" resname="Company">
+        <source>Company</source>
+        <target>Empresa</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.create_account" resname="Create an account">
+        <source>Create an account</source>
+        <target>Crear una cuenta</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.deliver_different_address" resname="Deliver to a different address">
+        <source>Deliver to a different address</source>
+        <target>Enviar a otra dirección</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.delivery_information" resname="Delivery Information">
+        <source>Delivery Information</source>
+        <target>Información de envío</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.delivery_option" resname="Delivery Option">
+        <source>Delivery Option</source>
+        <target>Opción de envío</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.edit_in_cart" resname="Edit in cart">
+        <source>Edit in cart</source>
+        <target>Editar en el carrito</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.enter_your_code" resname="Enter your code">
+        <source>Enter your code</source>
+        <target>Introduzca su código</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.gifts" resname="Gift(s)">
+        <source>Gift(s)</source>
+        <target>Regalo(s)</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.promo_code_question" resname="Have a promo code?">
+        <source>Have a promo code?</source>
+        <target>¿Tiene un código promocional?</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.buying_as" resname="I am buying as">
+        <source>I am buying as</source>
+        <target>Compro como</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.recycled_packaging" resname="I would like to receive my order in recycled packaging.">
+        <source>I would like to receive my order in recycled packaging.</source>
+        <target>Quiero recibir mi pedido en un embalaje reciclado.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.signout_empties_cart" resname="If you sign out now, your cart will be emptied.">
+        <source>If you sign out now, your cart will be emptied.</source>
+        <target>Si cierra sesión ahora, se vaciará su carrito.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.invoice_address" resname="Invoice address">
+        <source>Invoice address</source>
+        <target>Dirección de facturación</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.invoice_details" resname="Invoice details">
+        <source>Invoice details</source>
+        <target>Datos de facturación</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.invoice_different_details" resname="Invoice with different details">
+        <source>Invoice with different details</source>
+        <target>Factura con otros datos</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.just_a_password" resname="Just a password. You get your order history and invoices in one place.">
+        <source>Just a password. You get your order history and invoices in one place.</source>
+        <target>Solo una contraseña. Tendrá su historial de pedidos y sus facturas en un mismo lugar.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.next_step" resname="Next: %step_name%">
+        <source>Next: %step_name%</source>
+        <target>Siguiente: %step_name%</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.no_payment_needed" resname="No payment needed for this order">
+        <source>No payment needed for this order</source>
+        <target>Este pedido no requiere pago</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.order_and_pay" resname="Order and pay">
+        <source>Order and pay</source>
+        <target>Pedir y pagar</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.order_details" resname="Order details">
+        <source>Order details</source>
+        <target>Detalles del pedido</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.order_reference" resname="Order reference: %reference%">
+        <source>Order reference: %reference%</source>
+        <target>Referencia del pedido: %reference%</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.order_summary" resname="Order summary">
+        <source>Order summary</source>
+        <target>Resumen del pedido</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.order_obligation_to_pay" resname="Order with an obligation to pay">
+        <source>Order with an obligation to pay</source>
+        <target>Pedido con obligación de pago</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.pay_button_hint" resname="The button unlocks once you complete the order steps.">
+        <source>The button unlocks once you complete the order steps.</source>
+        <target>El botón se activará cuando complete los pasos del pedido.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.order_without_signing_in" resname="Order without signing in">
+        <source>Order without signing in</source>
+        <target>Pedir sin iniciar sesión</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.order" resname="Order">
+        <source>Order</source>
+        <target>Pedido</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.payment_method" resname="Payment method">
+        <source>Payment method</source>
+        <target>Método de pago</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.check_order_before_payment" resname="Please check your order before payment">
+        <source>Please check your order before payment</source>
+        <target>Compruebe su pedido antes del pago</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.price" resname="Price">
+        <source>Price</source>
+        <target>Precio</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.private_person" resname="Private person">
+        <source>Private person</source>
+        <target>Particular</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.products_in_cart" resname="Products in cart">
+        <source>Products in cart</source>
+        <target>Productos en el carrito</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.products_count" resname="Products (%count%)">
+        <source>Products (%count%)</source>
+        <target>Productos (%count%)</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.view_customization" resname="View my customization">
+        <source>View my customization</source>
+        <target>Ver mi personalización</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.will_send_confirmation" resname="We will send the order confirmation and the invoice here.">
+        <source>We will send the order confirmation and the invoice here.</source>
+        <target>Le enviaremos aquí la confirmación del pedido y la factura.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.promo_code" resname="Promo code">
+        <source>Promo code</source>
+        <target>Código promocional</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.selected" resname="Selected">
+        <source>Selected</source>
+        <target>Seleccionado</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.shipping_address_cap" resname="Shipping Address">
+        <source>Shipping Address</source>
+        <target>Dirección de entrega</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.shipping_method_cap" resname="Shipping Method">
+        <source>Shipping Method</source>
+        <target>Método de envío</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.shipping_method" resname="Shipping method">
+        <source>Shipping method</source>
+        <target>Método de envío</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.shopping_cart" resname="Shopping Cart">
+        <source>Shopping Cart</source>
+        <target>Carrito</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.signed_in_as" resname="Signed in as">
+        <source>Signed in as</source>
+        <target>Sesión iniciada como</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.terms_and_conditions" resname="Terms and conditions">
+        <source>Terms and conditions</source>
+        <target>Términos y condiciones</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.address_used_as_personal" resname="The selected address will be used as your personal address (for invoice).">
+        <source>The selected address will be used as your personal address (for invoice).</source>
+        <target>La dirección seleccionada se utilizará como su dirección personal (para la factura).</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.address_used_as_both" resname="The selected address will be used both as your personal address (for invoice) and as your delivery address.">
+        <source>The selected address will be used both as your personal address (for invoice) and as your delivery address.</source>
+        <target>La dirección seleccionada se utilizará como su dirección personal (para la factura) y como dirección de entrega.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.cart_empty" resname="There are no more items in your cart">
+        <source>There are no more items in your cart</source>
+        <target>No hay más artículos en su carrito</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.transaction_amount_updated" resname="Transaction amount has been correctly updated">
+        <source>Transaction amount has been correctly updated</source>
+        <target>El importe de la transacción se ha actualizado correctamente</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.no_carriers" resname="Unfortunately, there are no carriers available for your delivery address.">
+        <source>Unfortunately, there are no carriers available for your delivery address.</source>
+        <target>Lamentablemente, no hay transportistas disponibles para su dirección de entrega.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.no_payment_methods" resname="Unfortunately, there are no payment method available.">
+        <source>Unfortunately, there are no payment method available.</source>
+        <target>Lamentablemente, no hay ningún método de pago disponible.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.use_address_for_delivery_too" resname="Use this address for delivery too">
+        <source>Use this address for delivery too</source>
+        <target>Usar esta dirección también para la entrega</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.will_load_details" resname="We will load your details and addresses. Your order stays where you left it.">
+        <source>We will load your details and addresses. Your order stays where you left it.</source>
+        <target>Cargaremos sus datos y direcciones. Su pedido seguirá donde lo dejó.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.write_comment" resname="Write a comment about this order">
+        <source>Write a comment about this order</source>
+        <target>Escriba un comentario sobre este pedido</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.write_comment_placeholder" resname="Write your comment...">
+        <source>Write your comment...</source>
+        <target>Escriba su comentario...</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.free_delivery" resname="You get free delivery">
+        <source>You get free delivery</source>
+        <target>Tiene envío gratuito</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.your_delivery_address" resname="Your Delivery Address">
+        <source>Your Delivery Address</source>
+        <target>Su dirección de entrega</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.your_invoice_address" resname="Your Invoice Address">
+        <source>Your Invoice Address</source>
+        <target>Su dirección de facturación</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.order_confirmed" resname="Your order is confirmed">
+        <source>Your order is confirmed</source>
+        <target>Su pedido ha sido confirmado</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.your_order" resname="Your order">
+        <source>Your order</source>
+        <target>Su pedido</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.without_shipping_cost" resname="without the shipping cost">
+        <source>without the shipping cost</source>
+        <target>sin gastos de envío</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.choose_in_step_3" resname="you will choose it in step 3">
+        <source>you will choose it in step 3</source>
+        <target>lo elegirá en el paso 3</target>
+      </trans-unit>
+
+      <trans-unit id="quince.78de86a20eb0" resname="%count% products">
+        <source>%count% products</source>
+        <target>%count% productos</target>
+      </trans-unit>
+      <trans-unit id="quince.5c0842430b00" resname="%product_count% order items">
+        <source>%product_count% order items</source>
+        <target>%product_count% artículos del pedido</target>
+      </trans-unit>
+      <trans-unit id="quince.a91e54249f6a" resname="%quantity% pcs.">
+        <source>%quantity% pcs.</source>
+        <target>%quantity% uds.</target>
+      </trans-unit>
+      <trans-unit id="quince.1cdbfb61fe9d" resname="Calculated at checkout">
+        <source>Calculated at checkout</source>
+        <target>Se calcula al tramitar el pedido</target>
+      </trans-unit>
+      <trans-unit id="quince.0ed87ff7fd03" resname="Please make sure you've chosen a [1]payment method[/1] and accepted the required condition(s).">
+        <source>Please make sure you've chosen a [1]payment method[/1] and accepted the required condition(s).</source>
+        <target>Asegúrese de haber elegido un [1]método de pago[/1] y de haber aceptado las condiciones obligatorias.</target>
+      </trans-unit>
+      <trans-unit id="quince.6cca837b5d9d" resname="Please make sure you've chosen a [1]payment method[/1].">
+        <source>Please make sure you've chosen a [1]payment method[/1].</source>
+        <target>Asegúrese de haber elegido un [1]método de pago[/1].</target>
+      </trans-unit>
+      <trans-unit id="quince.6354c00dadee" resname="Product added to cart">
+        <source>Product added to cart</source>
+        <target>Producto añadido al carrito</target>
+      </trans-unit>
+      <trans-unit id="quince.d4da09d07e09" resname="Remove %productName% from cart">
+        <source>Remove %productName% from cart</source>
+        <target>Eliminar %productName% del carrito</target>
+      </trans-unit>
+      <trans-unit id="quince.fc1ff8b6c1b5" resname="Remove voucher: %voucherName%">
+        <source>Remove voucher: %voucherName%</source>
+        <target>Eliminar el cupón: %voucherName%</target>
+      </trans-unit>
+      <trans-unit id="quince.9aaa7ddbe743" resname="You are %amount% away from free delivery">
+        <source>You are %amount% away from free delivery</source>
+        <target>Le faltan %amount% para el envío gratuito</target>
+      </trans-unit>
+      <trans-unit id="quince.a2a24f4120a5" resname="Your cart is empty">
+        <source>Your cart is empty</source>
+        <target>Su carrito está vacío</target>
+      </trans-unit>
+      <trans-unit id="quince.5d6103b662f4" resname="Recipient">
+        <source>Recipient</source>
+        <target>Destinatario</target>
+      </trans-unit>
+      <trans-unit id="quince.8bc212f48680" resname="Account details">
+        <source>Account details</source>
+        <target>Datos de la cuenta</target>
+      </trans-unit>
+      <trans-unit id="quince.96f9a607798e" resname="Transfer title">
+        <source>Transfer title</source>
+        <target>Concepto de la transferencia</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

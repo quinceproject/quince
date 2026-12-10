@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="it-IT" datatype="plaintext" original="not.available">
+    <body>
+      <trans-unit id="quince.b5d3d3ec1fb0" resname="Rated">
+        <source>Rated</source>
+        <target>Valutazione</target>
+      </trans-unit>
+      <trans-unit id="quince.e2a248c84791" resname="not useful review(s). Mark this review as not useful.">
+        <source>not useful review(s). Mark this review as not useful.</source>
+        <target>persone non l'hanno trovata utile. Segna questa recensione come non utile.</target>
+      </trans-unit>
+      <trans-unit id="quince.9056f4871b03" resname="out of 5 stars">
+        <source>out of 5 stars</source>
+        <target>su 5 stelle</target>
+      </trans-unit>
+      <trans-unit id="quince.154d0890d7b9" resname="useful review(s). Mark this review as useful.">
+        <source>useful review(s). Mark this review as useful.</source>
+        <target>persone l'hanno trovata utile. Segna questa recensione come utile.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

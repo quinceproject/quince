@@ -22,6 +22,17 @@
         <target>produktów</target>
       </trans-unit>
 
+      <!-- Przycisk w pasku zakupu na telefonie (product-mobile-bar.tpl). Na napis
+           jest 60-75 px, więc jedno krótkie słowo przy torbie. -->
+      <trans-unit id="quince.mobilebar.add" resname="Add">
+        <source>Add</source>
+        <target>Dodaj</target>
+      </trans-unit>
+      <trans-unit id="quince.mobilebar.alert" resname="Alert">
+        <source>Alert</source>
+        <target>Alert</target>
+      </trans-unit>
+
       <trans-unit id="quince.listing.subcategories" resname="Subcategories">
         <source>Subcategories</source>
         <target>Podkategorie</target>

@@ -58,15 +58,18 @@
               data-button-action="add-to-cart"
               title="{l s='Add to cart %product_name%' sprintf=['%product_name%' => $product.name] d='Shop.Theme.Actions'}">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg>
-        {* Krótszy napis niż w panelu: pasek dzieli szerokość na kwotę, uchwyt
-           i przycisk, a „Dodaj do koszyka" nie mieści się w swojej trzeciej
-           części na telefonie. *}
-        <span class="q-btn__label">{l s='To cart' d='Shop.Theme.Actions'}</span>
+        {* Jedno krótkie słowo przy torbie: pasek dzieli szerokość na kwotę, uchwyt
+           i przycisk, a przycisk ma na napis 60-75 px. „Do koszyka" nie mieściło
+           się już po polsku. Domena Catalog, nie Actions: „Add" w Actions nosi
+           dokupka, a tu tłumaczenie bywa inne (po niemiecku „Kaufen"). *}
+        <span class="q-btn__label">{l s='Add' d='Shop.Theme.Catalog'}</span>
       </button>
     {elseif $modules.quince_engine.product.options.buy_now.notify|default:true}
       <button class="q-btn q-btn--primary" type="button" data-q-variant="mobilebar-action" data-q-notify-open>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2M8 1.918l-.797.161A4 4 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4 4 0 0 0-3.203-3.92zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5 5 0 0 1 13 6c0 .88.32 4.2 1.22 6"/></svg>
-        <span class="q-btn__label">{l s='Notify me' d='Shop.Theme.Actions'}</span>
+        {* Jak przy „Dodaj": jedno krótkie słowo przy dzwonku, bo „Powiadom mnie"
+           nie mieściło się po polsku. *}
+        <span class="q-btn__label">{l s='Alert' d='Shop.Theme.Catalog'}</span>
       </button>
     {/if}
   </div>

@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="de-DE" datatype="plaintext" original="not.available">
+    <body>
+      <trans-unit id="quince.navmob.allin" resname="All in">
+        <source>All in</source>
+        <target>Alles in</target>
+      </trans-unit>
+
+      <!-- Rdzeń tłumaczy „Data sheet" na „Opis", przez co karta produktu ma dwie
+           sekcje akordeonu o tej samej nazwie: opis produktu i tabelę cech. -->
+      <trans-unit id="quince.product.datasheet" resname="Data sheet">
+        <source>Data sheet</source>
+        <target>Technische Daten</target>
+      </trans-unit>
+
+      <!-- Licznik w belce listingu: sama liczba wytłuszczona, a po niej
+           rzeczownik. Zdanie rdzenia („Jest 2 produktów.") czyta się jak
+           komunikat systemu i przy każdej liczbie ma inną odmianę. -->
+      <trans-unit id="quince.listing.products" resname="products">
+        <source>products</source>
+        <target>Produkte</target>
+      </trans-unit>
+
+      <!-- Przycisk w pasku zakupu na telefonie (product-mobile-bar.tpl). Na napis
+           jest 60-75 px, więc jedno krótkie słowo przy torbie. -->
+      <trans-unit id="quince.mobilebar.add" resname="Add">
+        <source>Add</source>
+        <target>Kaufen</target>
+      </trans-unit>
+      <trans-unit id="quince.mobilebar.alert" resname="Alert">
+        <source>Alert</source>
+        <target>Erinnern</target>
+      </trans-unit>
+
+      <trans-unit id="quince.listing.subcategories" resname="Subcategories">
+        <source>Subcategories</source>
+        <target>Unterkategorien</target>
+      </trans-unit>
+
+      <!-- Pusta lista. Rdzeń ma te zdania tylko po angielsku. -->
+      <trans-unit id="quince.listing.empty" resname="No products available at the moment">
+        <source>No products available at the moment</source>
+        <target>Derzeit sind keine Produkte verfügbar</target>
+      </trans-unit>
+
+      <trans-unit id="quince.listing.back_home" resname="Back to Home page">
+        <source>Back to Home page</source>
+        <target>Zurück zur Startseite</target>
+      </trans-unit>
+
+      <!-- Zajawka w widoku listy: słupek zakupu. -->
+      <trans-unit id="quince.card.availability" resname="Availability">
+        <source>Availability</source>
+        <target>Verfügbarkeit</target>
+      </trans-unit>
+      <trans-unit id="quince.card.shipping" resname="Shipping">
+        <source>Shipping</source>
+        <target>Versand</target>
+      </trans-unit>
+      <trans-unit id="quince.card.ean" resname="EAN">
+        <source>EAN</source>
+        <target>EAN</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.shop1">
+        <source>%shown% of %total% products</source>
+        <target>%shown% von %total% Produkten</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.shop2">
+        <source>All %total% products shown</source>
+        <target>Alle %total% Produkte angezeigt</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.shop3">
+        <source>No results found</source>
+        <target>Keine Ergebnisse gefunden</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.shop4">
+        <source>We could not find any products matching</source>
+        <target>Keine passenden Produkte gefunden für</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.shop5">
+        <source>Nothing matches that phrase</source>
+        <target>Nichts passt zu diesem Suchbegriff</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.filtr1">
+        <source>No product matches the chosen filters</source>
+        <target>Kein Produkt entspricht den gewählten Filtern</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.filtr2">
+        <source>Go back to the full list and narrow it down differently.</source>
+        <target>Kehren Sie zur vollständigen Liste zurück und grenzen Sie sie anders ein.</target>
+      </trans-unit>
+      <trans-unit id="quince.d87e4047adab" resname="%count% pcs.">
+        <source>%count% pcs.</source>
+        <target>%count% Stk.</target>
+      </trans-unit>
+      <trans-unit id="quince.b0015c762a20" resname="%count% products in this pack">
+        <source>%count% products in this pack</source>
+        <target>%count% Produkte in diesem Paket</target>
+      </trans-unit>
+      <trans-unit id="quince.b7aed4410787" resname="%count% reviews">
+        <source>%count% reviews</source>
+        <target>%count% Bewertungen</target>
+      </trans-unit>
+      <trans-unit id="quince.3b69b43cb5ec" resname="%from% and more">
+        <source>%from% and more</source>
+        <target>%from% und mehr</target>
+      </trans-unit>
+      <trans-unit id="quince.02365d4a3e0f" resname="%from%-%to% pcs.">
+        <source>%from%-%to% pcs.</source>
+        <target>%from%-%to% Stk.</target>
+      </trans-unit>
+      <trans-unit id="quince.6a6757c10f57" resname="%grade% out of 5">
+        <source>%grade% out of 5</source>
+        <target>%grade% von 5</target>
+      </trans-unit>
+      <trans-unit id="quince.8f7b1d2a4550" resname="%price% per item, see the other thresholds">
+        <source>%price% per item, see the other thresholds</source>
+        <target>%price% pro Stück, weitere Staffelpreise ansehen</target>
+      </trans-unit>
+      <trans-unit id="quince.569b4e36fc2c" resname="%qty% pcs.">
+        <source>%qty% pcs.</source>
+        <target>%qty% Stk.</target>
+      </trans-unit>
+      <trans-unit id="quince.b926b13c1cf1" resname="1 product in this pack">
+        <source>1 product in this pack</source>
+        <target>1 Produkt in diesem Paket</target>
+      </trans-unit>
+      <trans-unit id="quince.b4fa07834a11" resname="Accessories and related products">
+        <source>Accessories and related products</source>
+        <target>Zubehör und ähnliche Produkte</target>
+      </trans-unit>
+      <trans-unit id="quince.e794ab6636c5" resname="All featured products">
+        <source>All featured products</source>
+        <target>Alle empfohlenen Produkte</target>
+      </trans-unit>
+      <trans-unit id="quince.e23a6f60c3a0" resname="Answer from the shop">
+        <source>Answer from the shop</source>
+        <target>Antwort des Shops</target>
+      </trans-unit>
+      <trans-unit id="quince.40ff3a457d7c" resname="Available packs with this product">
+        <source>Available packs with this product</source>
+        <target>Pakete mit diesem Produkt</target>
+      </trans-unit>
+      <trans-unit id="quince.9ae7041cc2d9" resname="Available quantity to return:">
+        <source>Available quantity to return:</source>
+        <target>Für die Rücksendung verfügbare Menge:</target>
+      </trans-unit>
+      <trans-unit id="quince.121fabbd65c0" resname="Bought separately">
+        <source>Bought separately</source>
+        <target>Einzeln gekauft</target>
+      </trans-unit>
+      <trans-unit id="quince.c190a408434e" resname="Brand: %brand_name%">
+        <source>Brand: %brand_name%</source>
+        <target>Marke: %brand_name%</target>
+      </trans-unit>
+      <trans-unit id="quince.3118df0a39de" resname="Buy more, pay less">
+        <source>Buy more, pay less</source>
+        <target>Mehr kaufen, weniger zahlen</target>
+      </trans-unit>
+      <trans-unit id="quince.89738fc42cc7" resname="Carrier: %carrier_name%">
+        <source>Carrier: %carrier_name%</source>
+        <target>Versanddienstleister: %carrier_name%</target>
+      </trans-unit>
+      <trans-unit id="quince.9983381c2106" resname="Clear search">
+        <source>Clear search</source>
+        <target>Suche löschen</target>
+      </trans-unit>
+      <trans-unit id="quince.7e6d74813b68" resname="Clients also bought">
+        <source>Clients also bought</source>
+        <target>Kunden kauften auch</target>
+      </trans-unit>
+      <trans-unit id="quince.c969d68f9b15" resname="Currently unavailable">
+        <source>Currently unavailable</source>
+        <target>Derzeit nicht verfügbar</target>
+      </trans-unit>
+      <trans-unit id="quince.9644a2d72b5e" resname="Fill in the rating, the title and the review.">
+        <source>Fill in the rating, the title and the review.</source>
+        <target>Vergeben Sie Sterne und geben Sie Titel und Text der Bewertung ein.</target>
+      </trans-unit>
+      <trans-unit id="quince.0b03509f76f8" resname="Film %number%">
+        <source>Film %number%</source>
+        <target>Video %number%</target>
+      </trans-unit>
+      <trans-unit id="quince.aac06fcbfe81" resname="Fitment and codes">
+        <source>Fitment and codes</source>
+        <target>Kompatibilität und Codes</target>
+      </trans-unit>
+      <trans-unit id="quince.10417d949edd" resname="Full specification">
+        <source>Full specification</source>
+        <target>Vollständige Spezifikation</target>
+      </trans-unit>
+      <trans-unit id="quince.f0fbb95083ef" resname="Helpful to %count% people">
+        <source>Helpful to %count% people</source>
+        <target>Hilfreich für %count% Personen</target>
+      </trans-unit>
+      <trans-unit id="quince.489ef62b62d7" resname="If this is a recurring problem, please [1]contact us[/1].">
+        <source>If this is a recurring problem, please [1]contact us[/1].</source>
+        <target>Wenn das Problem weiterhin besteht, [1]kontaktieren Sie uns[/1].</target>
+      </trans-unit>
+      <trans-unit id="quince.c4ab2e8066c7" resname="In pack">
+        <source>In pack</source>
+        <target>Im Paket</target>
+      </trans-unit>
+      <trans-unit id="quince.bf98238e55d9" resname="No questions about this product yet.">
+        <source>No questions about this product yet.</source>
+        <target>Zu diesem Produkt gibt es noch keine Fragen.</target>
+      </trans-unit>
+      <trans-unit id="quince.7a17d452e5a4" resname="Pack contents">
+        <source>Pack contents</source>
+        <target>Paketinhalt</target>
+      </trans-unit>
+      <trans-unit id="quince.fe3dc0058b9a" resname="Pack price">
+        <source>Pack price</source>
+        <target>Paketpreis</target>
+      </trans-unit>
+      <trans-unit id="quince.3a9820ba96f3" resname="Picture %number%">
+        <source>Picture %number%</source>
+        <target>Bild %number%</target>
+      </trans-unit>
+      <trans-unit id="quince.9a38d31522ba" resname="Price depends on quantity">
+        <source>Price depends on quantity</source>
+        <target>Preis abhängig von der Menge</target>
+      </trans-unit>
+      <trans-unit id="quince.f2c12ae14393" resname="Price:">
+        <source>Price:</source>
+        <target>Preis:</target>
+      </trans-unit>
+      <trans-unit id="quince.682084614bc1" resname="Price: %price%.">
+        <source>Price: %price%.</source>
+        <target>Preis: %price%.</target>
+      </trans-unit>
+      <trans-unit id="quince.04c06765e76f" resname="Product brand: %brand_name%">
+        <source>Product brand: %brand_name%</source>
+        <target>Produktmarke: %brand_name%</target>
+      </trans-unit>
+      <trans-unit id="quince.54a768812beb" resname="Product film">
+        <source>Product film</source>
+        <target>Produktvideo</target>
+      </trans-unit>
+      <trans-unit id="quince.2c595b4f6d0c" resname="Product images">
+        <source>Product images</source>
+        <target>Produktbilder</target>
+      </trans-unit>
+      <trans-unit id="quince.b70a3868321e" resname="Product safety">
+        <source>Product safety</source>
+        <target>Produktsicherheit</target>
+      </trans-unit>
+      <trans-unit id="quince.e91e64282a4f" resname="Products details">
+        <source>Products details</source>
+        <target>Produktdetails</target>
+      </trans-unit>
+      <trans-unit id="quince.cd39d0953fe5" resname="Promotion ends in">
+        <source>Promotion ends in</source>
+        <target>Aktion endet in</target>
+      </trans-unit>
+      <trans-unit id="quince.c874fc2a4f2e" resname="Quantity inside the pack: %quantity%.">
+        <source>Quantity inside the pack: %quantity%.</source>
+        <target>Menge im Paket: %quantity%.</target>
+      </trans-unit>
+      <trans-unit id="quince.9ea54b1d9546" resname="Questions and answers">
+        <source>Questions and answers</source>
+        <target>Fragen und Antworten</target>
+      </trans-unit>
+      <trans-unit id="quince.309d8cb610fe" resname="Rated %grade% out of 5">
+        <source>Rated %grade% out of 5</source>
+        <target>Bewertet mit %grade% von 5</target>
+      </trans-unit>
+      <trans-unit id="quince.3bf4ed96b193" resname="Recently viewed">
+        <source>Recently viewed</source>
+        <target>Zuletzt angesehen</target>
+      </trans-unit>
+      <trans-unit id="quince.15876a65ebf3" resname="Reference: %reference%">
+        <source>Reference: %reference%</source>
+        <target>Artikel-Nr.: %reference%</target>
+      </trans-unit>
+      <trans-unit id="quince.e545bb74dcb3" resname="Regular price:">
+        <source>Regular price:</source>
+        <target>Regulärer Preis:</target>
+      </trans-unit>
+      <trans-unit id="quince.662cf2be1420" resname="Remove %1$s filter: %2$s">
+        <source>Remove %1$s filter: %2$s</source>
+        <target>Filter %1$s entfernen: %2$s</target>
+      </trans-unit>
+      <trans-unit id="quince.f8a0aa69f5ce" resname="Review title">
+        <source>Review title</source>
+        <target>Titel der Bewertung</target>
+      </trans-unit>
+      <trans-unit id="quince.34e80a799d14" resname="Reviews">
+        <source>Reviews</source>
+        <target>Bewertungen</target>
+      </trans-unit>
+      <trans-unit id="quince.6665e3761028" resname="SKU">
+        <source>SKU</source>
+        <target>Artikel-Nr.</target>
+      </trans-unit>
+      <trans-unit id="quince.5efad24ea067" resname="Search products...">
+        <source>Search products...</source>
+        <target>Produkte suchen...</target>
+      </trans-unit>
+      <trans-unit id="quince.ee58b5d2d400" resname="See pack details">
+        <source>See pack details</source>
+        <target>Paketdetails ansehen</target>
+      </trans-unit>
+      <trans-unit id="quince.d96b4c25c8c6" resname="Select all products">
+        <source>Select all products</source>
+        <target>Alle Produkte auswählen</target>
+      </trans-unit>
+      <trans-unit id="quince.1b43324e279c" resname="Select product to return">
+        <source>Select product to return</source>
+        <target>Produkt für die Rücksendung auswählen</target>
+      </trans-unit>
+      <trans-unit id="quince.a1ab8a671900" resname="Select quantity to return">
+        <source>Select quantity to return</source>
+        <target>Rücksendemenge auswählen</target>
+      </trans-unit>
+      <trans-unit id="quince.0422a40acea0" resname="Selected quantity: %qty% pcs., price %price% per item">
+        <source>Selected quantity: %qty% pcs., price %price% per item</source>
+        <target>Gewählte Menge: %qty% Stk., Preis %price% pro Stück</target>
+      </trans-unit>
+      <trans-unit id="quince.070f3d33a6a9" resname="Selected: %count%">
+        <source>Selected: %count%</source>
+        <target>Ausgewählt: %count%</target>
+      </trans-unit>
+      <trans-unit id="quince.fc8614aeabce" resname="Sign in to ask a question">
+        <source>Sign in to ask a question</source>
+        <target>Melden Sie sich an, um eine Frage zu stellen</target>
+      </trans-unit>
+      <trans-unit id="quince.1207aec090b7" resname="Sign in to write a review">
+        <source>Sign in to write a review</source>
+        <target>Melden Sie sich an, um eine Bewertung zu schreiben</target>
+      </trans-unit>
+      <trans-unit id="quince.2f036820805b" resname="Some products could not be added to the cart.">
+        <source>Some products could not be added to the cart.</source>
+        <target>Einige Produkte konnten nicht in den Warenkorb gelegt werden.</target>
+      </trans-unit>
+      <trans-unit id="quince.79d8da3f44da" resname="Subcategories for %s">
+        <source>Subcategories for %s</source>
+        <target>Unterkategorien von %s</target>
+      </trans-unit>
+      <trans-unit id="quince.57ed35599aaf" resname="Thank you for your review">
+        <source>Thank you for your review</source>
+        <target>Vielen Dank für Ihre Bewertung</target>
+      </trans-unit>
+      <trans-unit id="quince.3123a985de4c" resname="The more items in one order, the lower the price per item. Click a threshold to set that quantity.">
+        <source>The more items in one order, the lower the price per item. Click a threshold to set that quantity.</source>
+        <target>Je mehr Stück pro Bestellung, desto niedriger der Stückpreis. Klicken Sie auf eine Staffel, um diese Menge festzulegen.</target>
+      </trans-unit>
+      <trans-unit id="quince.a9a7cff304a9" resname="The question could not be sent. Please try again in a moment.">
+        <source>The question could not be sent. Please try again in a moment.</source>
+        <target>Die Frage konnte nicht gesendet werden. Bitte versuchen Sie es gleich noch einmal.</target>
+      </trans-unit>
+      <trans-unit id="quince.aada8d08cc21" resname="The question is on its way">
+        <source>The question is on its way</source>
+        <target>Ihre Frage wurde gesendet</target>
+      </trans-unit>
+      <trans-unit id="quince.8dafc783066b" resname="The review could not be sent. Please try again in a moment.">
+        <source>The review could not be sent. Please try again in a moment.</source>
+        <target>Die Bewertung konnte nicht gesendet werden. Bitte versuchen Sie es gleich noch einmal.</target>
+      </trans-unit>
+      <trans-unit id="quince.9c064a2957d3" resname="This is not a valid email address.">
+        <source>This is not a valid email address.</source>
+        <target>Dies ist keine gültige E-Mail-Adresse.</target>
+      </trans-unit>
+      <trans-unit id="quince.27a482d100a9" resname="This product">
+        <source>This product</source>
+        <target>Dieses Produkt</target>
+      </trans-unit>
+      <trans-unit id="quince.f7f700c29e20" resname="This product comes in several versions, so price and availability depend on the one you choose.">
+        <source>This product comes in several versions, so price and availability depend on the one you choose.</source>
+        <target>Dieses Produkt ist in mehreren Ausführungen erhältlich, daher hängen Preis und Verfügbarkeit von Ihrer Auswahl ab.</target>
+      </trans-unit>
+      <trans-unit id="quince.e36bf5b801b4" resname="This product has no reviews yet.">
+        <source>This product has no reviews yet.</source>
+        <target>Für dieses Produkt gibt es noch keine Bewertungen.</target>
+      </trans-unit>
+      <trans-unit id="quince.d9d697694800" resname="View product %product_name%">
+        <source>View product %product_name%</source>
+        <target>Produkt %product_name% ansehen</target>
+      </trans-unit>
+      <trans-unit id="quince.27c58e5a84e0" resname="View product %product_name%, part of the pack.">
+        <source>View product %product_name%, part of the pack.</source>
+        <target>Produkt %product_name% ansehen, Teil des Pakets.</target>
+      </trans-unit>
+      <trans-unit id="quince.5c8b9b385b8d" resname="Watch the film">
+        <source>Watch the film</source>
+        <target>Video ansehen</target>
+      </trans-unit>
+      <trans-unit id="quince.28af2ed3c897" resname="We will answer it and publish the answer here.">
+        <source>We will answer it and publish the answer here.</source>
+        <target>Wir beantworten sie und veröffentlichen die Antwort hier.</target>
+      </trans-unit>
+      <trans-unit id="quince.5667aa3d8206" resname="We will answer it as soon as we can.">
+        <source>We will answer it as soon as we can.</source>
+        <target>Wir antworten so schnell wie möglich.</target>
+      </trans-unit>
+      <trans-unit id="quince.39f0fed039b4" resname="Write the first review">
+        <source>Write the first review</source>
+        <target>Erste Bewertung schreiben</target>
+      </trans-unit>
+      <trans-unit id="quince.4d933f289737" resname="Write your question first.">
+        <source>Write your question first.</source>
+        <target>Bitte geben Sie zuerst Ihre Frage ein.</target>
+      </trans-unit>
+      <trans-unit id="quince.13be507b7f5e" resname="You have the price from %qty% pcs.">
+        <source>You have the price from %qty% pcs.</source>
+        <target>Sie erhalten den Preis ab %qty% Stk.</target>
+      </trans-unit>
+      <trans-unit id="quince.6b07434f499f" resname="You save %amount%">
+        <source>You save %amount%</source>
+        <target>Sie sparen %amount%</target>
+      </trans-unit>
+      <trans-unit id="quince.198584454b0c" resname="Your email address">
+        <source>Your email address</source>
+        <target>Ihre E-Mail-Adresse</target>
+      </trans-unit>
+      <trans-unit id="quince.221e705c06e2" resname="Your name">
+        <source>Your name</source>
+        <target>Ihr Name</target>
+      </trans-unit>
+      <trans-unit id="quince.352519cba02e" resname="Your question">
+        <source>Your question</source>
+        <target>Ihre Frage</target>
+      </trans-unit>
+      <trans-unit id="quince.3421ad009755" resname="Your review">
+        <source>Your review</source>
+        <target>Ihre Bewertung</target>
+      </trans-unit>
+      <trans-unit id="quince.2abbbf5c2a71" resname="Your review is now visible on this page.">
+        <source>Your review is now visible on this page.</source>
+        <target>Ihre Bewertung ist jetzt auf dieser Seite sichtbar.</target>
+      </trans-unit>
+      <trans-unit id="quince.68b839492b58" resname="Your review will appear once it has been approved.">
+        <source>Your review will appear once it has been approved.</source>
+        <target>Ihre Bewertung erscheint nach der Freigabe.</target>
+      </trans-unit>
+      <trans-unit id="quince.0b86a7cf0062" resname="from %qty% pcs.">
+        <source>from %qty% pcs.</source>
+        <target>ab %qty% Stk.</target>
+      </trans-unit>
+      <trans-unit id="quince.40fa73c9d008" resname="net">
+        <source>net</source>
+        <target>netto</target>
+      </trans-unit>
+
+      <!-- Lista marek: liczba produktów z odmianą. Formę wybiera szablon
+           (miniatures/brand.tpl): 1, końcówka 2-4 (tylko po polsku), reszta. -->
+      <trans-unit id="quince.brands.count_one" resname="%count% product">
+        <source>%count% product</source>
+        <target>%count% Produkt</target>
+      </trans-unit>
+      <trans-unit id="quince.brands.count_few" resname="%count% products (a few)">
+        <source>%count% products (a few)</source>
+        <target>%count% Produkte</target>
+      </trans-unit>
+      <trans-unit id="quince.brands.count_many" resname="%count% products">
+        <source>%count% products</source>
+        <target>%count% Produkte</target>
+      </trans-unit>
+      <!-- Szczegóły produktu: podtytuły dwóch tabel w jednej zakładce. -->
+      <trans-unit id="quince.details.specification" resname="Specification">
+        <source>Specification</source>
+        <target>Spezifikation</target>
+      </trans-unit>
+      <trans-unit id="quince.details.information" resname="Product information">
+        <source>Product information</source>
+        <target>Produktinformationen</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

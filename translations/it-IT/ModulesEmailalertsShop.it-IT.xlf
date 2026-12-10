@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="it-IT" datatype="plaintext" original="not.available">
+    <body>
+
+      <!-- Strona „Moje powiadomienia” (mailalerts-account.tpl) — rdzeń nie
+           tłumaczy tego konkretnego napisu w tej domenie. -->
+
+      <trans-unit id="quince.emailalerts.no_alerts" resname="You do not have any mail alerts.">
+        <source>You do not have any mail alerts.</source>
+        <target>Non hai alcun avviso e-mail.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.emailalerts.intro" resname="Manage your mail alerts to stay informed about product availability and updates.">
+        <source>Manage your mail alerts to stay informed about product availability and updates.</source>
+        <target>Gestisci i tuoi avvisi e-mail per restare aggiornato sulla disponibilità dei prodotti.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.5d4aaa83eb6e" resname="Attributes: %attributes%">
+        <source>Attributes: %attributes%</source>
+        <target>Attributi: %attributes%</target>
+      </trans-unit>
+      <trans-unit id="quince.2e5639fea0a4" resname="Delete %productName% mail alert">
+        <source>Delete %productName% mail alert</source>
+        <target>Elimina l'avviso e-mail per %productName%</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

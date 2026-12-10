@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="cs-CZ" datatype="plaintext" original="not.available">
+    <body>
+
+      <!-- Napisy listingu, których rdzeń nie ma: przycisk filtrów w belce
+           i rozwijanie rzędu podkategorii. -->
+      <trans-unit id="quince.listing.filters" resname="Filters">
+        <source>Filters</source>
+        <target>Filtry</target>
+      </trans-unit>
+
+      <trans-unit id="quince.listing.show_all" resname="Show all">
+        <source>Show all</source>
+        <target>Zobrazit vše</target>
+      </trans-unit>
+
+      <!-- Przycisk zamykający pas filtrów nad listą. Niesie wynik zawężenia,
+           bo zamknięcie pasa jest skutkiem wyboru. -->
+      <trans-unit id="quince.listing.show_products" resname="Show %product_count% products">
+        <source>Show %product_count% products</source>
+        <target>Zobrazit produkty (%product_count%)</target>
+      </trans-unit>
+
+      <trans-unit id="quince.listing.show_more" resname="Show more">
+        <source>Show more</source>
+        <target>Zobrazit více</target>
+      </trans-unit>
+
+      <trans-unit id="quince.listing.show_less" resname="Show less">
+        <source>Show less</source>
+        <target>Zobrazit méně</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.expand" resname="Expand">
+        <source>Expand</source>
+        <target>Rozbalit</target>
+      </trans-unit>
+
+      <trans-unit id="quince.checkout.collapse" resname="Collapse">
+        <source>Collapse</source>
+        <target>Sbalit</target>
+      </trans-unit>
+
+
+      <trans-unit id="quince.card.to_cart" resname="To cart">
+        <source>To cart</source>
+        <target>Do košíku</target>
+      </trans-unit>
+
+      <!-- „Następna", nie „Następny": chodzi o stronę. Rdzeń tłumaczy samo
+           „Next" w rodzaju męskim, więc używamy własnego napisu, żeby nie
+           nadpisywać tamtego w całym sklepie. -->
+      <trans-unit id="quince.pagination.next" resname="Next page">
+        <source>Next page</source>
+        <target>Další strana</target>
+      </trans-unit>
+
+      <!-- Opisy dla czytnika ekranu przy stronicowaniu, zajawce i podglądzie.
+           Rdzeń ich nie ma, a są czytane na głos przy każdej pozycji listy. -->
+      <trans-unit id="quince.a11y.next_page" resname="Go to next page">
+        <source>Go to next page</source>
+        <target>Přejít na další stranu</target>
+      </trans-unit>
+      <trans-unit id="quince.a11y.go_to_page" resname="Go to page %page%">
+        <source>Go to page %page%</source>
+        <target>Přejít na stranu %page%</target>
+      </trans-unit>
+      <trans-unit id="quince.a11y.add_to_cart" resname="Add to cart %product_name%">
+        <source>Add to cart %product_name%</source>
+        <target>Přidat do košíku: %product_name%</target>
+      </trans-unit>
+      <trans-unit id="quince.a11y.quick_view" resname="Quick view %product_name%">
+        <source>Quick view %product_name%</source>
+        <target>Rychlý náhled: %product_name%</target>
+      </trans-unit>
+
+      <trans-unit id="quince.a11y.wishlist_add" resname="Add %product_name% to your saved products">
+        <source>Add %product_name% to your saved products</source>
+        <target>Přidat do oblíbených: %product_name%</target>
+      </trans-unit>
+      <trans-unit id="quince.a11y.wishlist" resname="Saved products">
+        <source>Saved products</source>
+        <target>Oblíbené</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.act1">
+        <source>Show more products</source>
+        <target>Zobrazit další produkty</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.act2">
+        <source>Show all results</source>
+        <target>Zobrazit všechny výsledky</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.act3">
+        <source>See all</source>
+        <target>Zobrazit vše</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.filtract1">
+        <source>Show all products</source>
+        <target>Zobrazit všechny produkty</target>
+      </trans-unit>
+
+      <!-- Link „Zmień" przy już potwierdzonym kroku kasy
+           (checkout-step.tpl) — rdzeń ma „Change” tylko w słowniku panelu
+           administratora, nie w sklepie. -->
+      <trans-unit id="quince.checkout.change_step" resname="Change">
+        <source>Change</source>
+        <target>Změnit</target>
+      </trans-unit>
+      <trans-unit id="quince.8ee84ed07eda" resname="Add selected to cart">
+        <source>Add selected to cart</source>
+        <target>Přidat vybrané do košíku</target>
+      </trans-unit>
+      <trans-unit id="quince.2d96bb66d854" resname="Add to wishlist">
+        <source>Add to wishlist</source>
+        <target>Přidat do oblíbených</target>
+      </trans-unit>
+      <trans-unit id="quince.1412f7dcbcbe" resname="Address details:">
+        <source>Address details:</source>
+        <target>Údaje adresy:</target>
+      </trans-unit>
+      <trans-unit id="quince.69d9a05e751a" resname="Ask a question">
+        <source>Ask a question</source>
+        <target>Položit dotaz</target>
+      </trans-unit>
+      <trans-unit id="quince.0557fa923dce" resname="Back">
+        <source>Back</source>
+        <target>Zpět</target>
+      </trans-unit>
+      <trans-unit id="quince.c60deb348adf" resname="Back to purchase">
+        <source>Back to purchase</source>
+        <target>Zpět k nákupu</target>
+      </trans-unit>
+      <trans-unit id="quince.31ea758954d8" resname="Browse products">
+        <source>Browse products</source>
+        <target>Procházet produkty</target>
+      </trans-unit>
+      <trans-unit id="quince.eeceac1af4e7" resname="Buy now">
+        <source>Buy now</source>
+        <target>Koupit nyní</target>
+      </trans-unit>
+      <trans-unit id="quince.0dcd1e1ba3c9" resname="Buy the pack now">
+        <source>Buy the pack now</source>
+        <target>Koupit balíček nyní</target>
+      </trans-unit>
+      <trans-unit id="quince.b6e218dc266e" resname="Change quantity of %product_name%">
+        <source>Change quantity of %product_name%</source>
+        <target>Změnit množství: %product_name%</target>
+      </trans-unit>
+      <trans-unit id="quince.92fbf0e5d97b" resname="Choose a file">
+        <source>Choose a file</source>
+        <target>Vybrat soubor</target>
+      </trans-unit>
+      <trans-unit id="quince.8a7329d7322b" resname="Choose options">
+        <source>Choose options</source>
+        <target>Vybrat možnosti</target>
+      </trans-unit>
+      <trans-unit id="quince.08a57e276ae2" resname="Decrease quantity of %product_name%">
+        <source>Decrease quantity of %product_name%</source>
+        <target>Snížit množství: %product_name%</target>
+      </trans-unit>
+      <trans-unit id="quince.f5ec9a231953" resname="Delete address: %addressAlias%">
+        <source>Delete address: %addressAlias%</source>
+        <target>Smazat adresu: %addressAlias%</target>
+      </trans-unit>
+      <trans-unit id="quince.f7f6580f2cda" resname="Delete your delivery address">
+        <source>Delete your delivery address</source>
+        <target>Smazat doručovací adresu</target>
+      </trans-unit>
+      <trans-unit id="quince.f449bf4f6e9d" resname="Delete your invoice address">
+        <source>Delete your invoice address</source>
+        <target>Smazat fakturační adresu</target>
+      </trans-unit>
+      <trans-unit id="quince.24158999b6ae" resname="Download %attachment_name%">
+        <source>Download %attachment_name%</source>
+        <target>Stáhnout %attachment_name%</target>
+      </trans-unit>
+      <trans-unit id="quince.014b596eea14" resname="Edit address: %addressAlias%">
+        <source>Edit address: %addressAlias%</source>
+        <target>Upravit adresu: %addressAlias%</target>
+      </trans-unit>
+      <trans-unit id="quince.62f0d8b25f9f" resname="Edit addresses">
+        <source>Edit addresses</source>
+        <target>Upravit adresy</target>
+      </trans-unit>
+      <trans-unit id="quince.1d180af757ea" resname="Edit your cart">
+        <source>Edit your cart</source>
+        <target>Upravit košík</target>
+      </trans-unit>
+      <trans-unit id="quince.586b0491dd12" resname="Edit your delivery address">
+        <source>Edit your delivery address</source>
+        <target>Upravit doručovací adresu</target>
+      </trans-unit>
+      <trans-unit id="quince.7eeb08f11956" resname="Edit your invoice address">
+        <source>Edit your invoice address</source>
+        <target>Upravit fakturační adresu</target>
+      </trans-unit>
+      <trans-unit id="quince.425c2334d644" resname="Edit your shipping method">
+        <source>Edit your shipping method</source>
+        <target>Změnit způsob doručení</target>
+      </trans-unit>
+      <trans-unit id="quince.b97c83881b37" resname="Fetch details">
+        <source>Fetch details</source>
+        <target>Načíst údaje</target>
+      </trans-unit>
+      <trans-unit id="quince.e720ac5ebae3" resname="Fewer">
+        <source>Fewer</source>
+        <target>Méně</target>
+      </trans-unit>
+      <trans-unit id="quince.3f5b7abc4738" resname="Hide password">
+        <source>Hide password</source>
+        <target>Skrýt heslo</target>
+      </trans-unit>
+      <trans-unit id="quince.49164786f329" resname="Hide the price and product options">
+        <source>Hide the price and product options</source>
+        <target>Skrýt cenu a možnosti produktu</target>
+      </trans-unit>
+      <trans-unit id="quince.22ed8430f636" resname="Increase quantity of %product_name%">
+        <source>Increase quantity of %product_name%</source>
+        <target>Zvýšit množství: %product_name%</target>
+      </trans-unit>
+      <trans-unit id="quince.d3da97e2d9ae" resname="More">
+        <source>More</source>
+        <target>Více</target>
+      </trans-unit>
+      <trans-unit id="quince.5c8e6fb71f98" resname="Notify me">
+        <source>Notify me</source>
+        <target>Upozornit mě</target>
+      </trans-unit>
+      <trans-unit id="quince.54cb39da611d" resname="Notify when available">
+        <source>Notify when available</source>
+        <target>Upozornit na dostupnost</target>
+      </trans-unit>
+      <trans-unit id="quince.d81f55222120" resname="Remove %product_name% from cart">
+        <source>Remove %product_name% from cart</source>
+        <target>Odebrat %product_name% z košíku</target>
+      </trans-unit>
+      <trans-unit id="quince.f4701af4852c" resname="Remove image">
+        <source>Remove image</source>
+        <target>Odstranit obrázek</target>
+      </trans-unit>
+      <trans-unit id="quince.0af5ebd5f6aa" resname="Save customization">
+        <source>Save customization</source>
+        <target>Uložit přizpůsobení</target>
+      </trans-unit>
+      <trans-unit id="quince.690c5c4a1c52" resname="See the full product page">
+        <source>See the full product page</source>
+        <target>Zobrazit celou stránku produktu</target>
+      </trans-unit>
+      <trans-unit id="quince.e0626222614b" resname="Select">
+        <source>Select</source>
+        <target>Vybrat</target>
+      </trans-unit>
+      <trans-unit id="quince.083dcf47d525" resname="Select %name%">
+        <source>Select %name%</source>
+        <target>Vybrat: %name%</target>
+      </trans-unit>
+      <trans-unit id="quince.a5e6d898ad3f" resname="Select address: %addressAlias%">
+        <source>Select address: %addressAlias%</source>
+        <target>Vybrat adresu: %addressAlias%</target>
+      </trans-unit>
+      <trans-unit id="quince.4c41e0bd9576" resname="Select all">
+        <source>Select all</source>
+        <target>Vybrat vše</target>
+      </trans-unit>
+      <trans-unit id="quince.c566d99a689f" resname="Send review">
+        <source>Send review</source>
+        <target>Odeslat recenzi</target>
+      </trans-unit>
+      <trans-unit id="quince.c52077da3abe" resname="Send the question">
+        <source>Send the question</source>
+        <target>Odeslat dotaz</target>
+      </trans-unit>
+      <trans-unit id="quince.af8672125788" resname="Share on %social_share_link_label%">
+        <source>Share on %social_share_link_label%</source>
+        <target>Sdílet: %social_share_link_label%</target>
+      </trans-unit>
+      <trans-unit id="quince.41530b8f0ffa" resname="Show all questions">
+        <source>Show all questions</source>
+        <target>Zobrazit všechny dotazy</target>
+      </trans-unit>
+      <trans-unit id="quince.5767e0674cc9" resname="Show all reviews">
+        <source>Show all reviews</source>
+        <target>Zobrazit všechny recenze</target>
+      </trans-unit>
+      <trans-unit id="quince.a1cc7ba89ca3" resname="Show password">
+        <source>Show password</source>
+        <target>Zobrazit heslo</target>
+      </trans-unit>
+      <trans-unit id="quince.fd88c62f7458" resname="Show the price and product options">
+        <source>Show the price and product options</source>
+        <target>Zobrazit cenu a možnosti produktu</target>
+      </trans-unit>
+      <trans-unit id="quince.780625cc5efa" resname="This helped me">
+        <source>This helped me</source>
+        <target>Pomohlo mi to</target>
+      </trans-unit>
+      <trans-unit id="quince.57c1fee9db05" resname="View cart">
+        <source>View cart</source>
+        <target>Zobrazit košík</target>
+      </trans-unit>
+      <trans-unit id="quince.c31732fda0c6" resname="Write a review">
+        <source>Write a review</source>
+        <target>Napsat recenzi</target>
+      </trans-unit>
+      <trans-unit id="quince.4252b72e6ebc" resname="Zoom">
+        <source>Zoom</source>
+        <target>Zvětšit</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

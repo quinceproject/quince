@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="cs-CZ" datatype="plaintext" original="not.available">
+    <body>
+
+      <!-- Etykieta przy polu sortowania w belce listingu. Rdzeń ma „Sort by:",
+           czyli „Sortuj wg:", ale w pasku narzędzi liczy się każde słowo
+           i makieta ma tu samo „Sortuj:". -->
+      <trans-unit id="quince.listing.sort" resname="Sort:">
+        <source>Sort:</source>
+        <target>Řadit:</target>
+      </trans-unit>
+
+      <!-- Przełącznik widoku listy. -->
+      <trans-unit id="quince.listing.view_grid" resname="Grid">
+        <source>Grid</source>
+        <target>Mřížka</target>
+      </trans-unit>
+
+      <trans-unit id="quince.listing.view_list" resname="List">
+        <source>List</source>
+        <target>Seznam</target>
+      </trans-unit>
+
+      <trans-unit id="quince.listing.display" resname="Display">
+        <source>Display</source>
+        <target>Zobrazení</target>
+      </trans-unit>
+
+
+      <!-- Licznik do końca promocji na zajawce. Skróty, bo pasek ma trzy
+           człony i pełne słowa się w nim nie mieszczą. -->
+      <trans-unit id="quince.card.days" resname="days">
+        <source>days</source>
+        <target>dní</target>
+      </trans-unit>
+      <trans-unit id="quince.card.hrs" resname="hrs">
+        <source>hrs</source>
+        <target>hod</target>
+      </trans-unit>
+      <trans-unit id="quince.card.min" resname="min">
+        <source>min</source>
+        <target>min</target>
+      </trans-unit>
+
+      <!-- Liczba wyników przy pozycji filtra, czytana przez czytnik ekranu. -->
+      <trans-unit id="quince.listing.result" resname="result">
+        <source>result</source>
+        <target>výsledek</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.results" resname="results">
+        <source>results</source>
+        <target>výsledků</target>
+      </trans-unit>
+
+      <trans-unit id="quince.listing.product_filters" resname="Product filters">
+        <source>Product filters</source>
+        <target>Filtry produktů</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.change_sort" resname="Change sort order">
+        <source>Change sort order</source>
+        <target>Změnit řazení</target>
+      </trans-unit>
+
+      <trans-unit id="quince.a11y.breadcrumb" resname="Breadcrumb">
+        <source>Breadcrumb</source>
+        <target>Drobečková navigace</target>
+      </trans-unit>
+
+      <!-- Zakres w filtrach: dwa pola liczbowe zamiast suwaka. Podpowiedź
+           w polu jest z małej litery, bo czyta się ją jako ciąg dalszy nazwy
+           grupy stojącej nad nią. -->
+      <trans-unit id="quince.listing.range_from" resname="from">
+        <source>from</source>
+        <target>od</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.range_to" resname="to">
+        <source>to</source>
+        <target>do</target>
+      </trans-unit>
+      <trans-unit id="quince.a11y.range_from" resname="%label% from">
+        <source>%label% from</source>
+        <target>%label% od</target>
+      </trans-unit>
+      <trans-unit id="quince.a11y.range_to" resname="%label% to">
+        <source>%label% to</source>
+        <target>%label% do</target>
+      </trans-unit>
+      <trans-unit id="quince.2859504d8a2d" resname="Call us at: %phone%">
+        <source>Call us at: %phone%</source>
+        <target>Zavolejte nám: %phone%</target>
+      </trans-unit>
+      <trans-unit id="quince.268c1f3299f2" resname="Call us: %phone%">
+        <source>Call us: %phone%</source>
+        <target>Zavolejte nám: %phone%</target>
+      </trans-unit>
+      <trans-unit id="quince.91d656fbb78e" resname="Change language">
+        <source>Change language</source>
+        <target>Změnit jazyk</target>
+      </trans-unit>
+      <trans-unit id="quince.b0eb68072473" resname="Close message">
+        <source>Close message</source>
+        <target>Zavřít zprávu</target>
+      </trans-unit>
+      <trans-unit id="quince.a462ef1c0490" resname="Close search">
+        <source>Close search</source>
+        <target>Zavřít hledání</target>
+      </trans-unit>
+      <trans-unit id="quince.d54d0d430d4b" resname="Delivery option: %carrier_name%">
+        <source>Delivery option: %carrier_name%</source>
+        <target>Způsob doručení: %carrier_name%</target>
+      </trans-unit>
+      <trans-unit id="quince.c6c5ff1c42ce" resname="Go to slide %slide_index%">
+        <source>Go to slide %slide_index%</source>
+        <target>Přejít na snímek %slide_index%</target>
+      </trans-unit>
+      <trans-unit id="quince.b61541208db7" resname="Menu">
+        <source>Menu</source>
+        <target>Menu</target>
+      </trans-unit>
+      <trans-unit id="quince.558ed0bec0be" resname="Next image">
+        <source>Next image</source>
+        <target>Další obrázek</target>
+      </trans-unit>
+      <trans-unit id="quince.0ec8d0a0ae46" resname="No delivery service">
+        <source>No delivery service</source>
+        <target>Bez doručení</target>
+      </trans-unit>
+      <trans-unit id="quince.c49a07c926bf" resname="Photo %number%">
+        <source>Photo %number%</source>
+        <target>Fotografie %number%</target>
+      </trans-unit>
+      <trans-unit id="quince.ee34f6ba47ba" resname="Previous image">
+        <source>Previous image</source>
+        <target>Předchozí obrázek</target>
+      </trans-unit>
+      <trans-unit id="quince.8518bbdb18f9" resname="Saved products">
+        <source>Saved products</source>
+        <target>Uložené produkty</target>
+      </trans-unit>
+      <trans-unit id="quince.46daba3c618d" resname="Send us a fax to: %fax%">
+        <source>Send us a fax to: %fax%</source>
+        <target>Fax: %fax%</target>
+      </trans-unit>
+      <trans-unit id="quince.cc95d7b6b3d4" resname="Send us an email to: %email%">
+        <source>Send us an email to: %email%</source>
+        <target>Napište nám: %email%</target>
+      </trans-unit>
+      <trans-unit id="quince.cc367b544fab" resname="Skip to main content">
+        <source>Skip to main content</source>
+        <target>Přejít na obsah</target>
+      </trans-unit>
+      <trans-unit id="quince.3224ef79c527" resname="Toggle %s links">
+        <source>Toggle %s links</source>
+        <target>Zobrazit nebo skrýt odkazy: %s</target>
+      </trans-unit>
+      <trans-unit id="quince.a6ca32215702" resname="Toggle store information">
+        <source>Toggle store information</source>
+        <target>Zobrazit nebo skrýt informace o obchodě</target>
+      </trans-unit>
+      <trans-unit id="quince.712451d94654" resname="View schedules for %store_name%">
+        <source>View schedules for %store_name%</source>
+        <target>Otevírací doba: %store_name%</target>
+      </trans-unit>
+      <trans-unit id="quince.c9b70fb5570b" resname="Virtual product(s)">
+        <source>Virtual product(s)</source>
+        <target>Virtuální produkty</target>
+      </trans-unit>
+      <trans-unit id="quince.a55071978a20" resname="Virtual product(s): No delivery service">
+        <source>Virtual product(s): No delivery service</source>
+        <target>Virtuální produkty: bez doručení</target>
+      </trans-unit>
+      <trans-unit id="quince.83218ac34c18" resname="Welcome">
+        <source>Welcome</source>
+        <target>Vítejte</target>
+      </trans-unit>
+      <trans-unit id="quince.72027ab6282c" resname="x%quantity%">
+        <source>x%quantity%</source>
+        <target>x%quantity%</target>
+      </trans-unit>
+      <trans-unit id="quince.newsletter.confirm_sent" resname="Check your inbox: we have sent you a link to confirm your newsletter subscription.">
+        <source>Check your inbox: we have sent you a link to confirm your newsletter subscription.</source>
+        <target>Zkontrolujte svou e-mailovou schránku: poslali jsme vám odkaz k potvrzení odběru newsletteru.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -4,6 +4,21 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.80] - 2026-12-10
+
+### Added
+
+- **Theme translations in nine languages**: French, Spanish, Italian, German, Czech,
+  Portuguese (Portugal), Ukrainian, Lithuanian and Slovak. Every storefront text of the
+  theme, in `translations/<locale>/`.
+
+### Changed
+
+- **Buy bar on phones: one short word next to the icon.** "Add" next to the bag and
+  "Alert" next to the bell. "To cart" and "Notify me" were cut off already in Polish:
+  the button has 60 to 75 px for its label. The product card, quick view and buy panel
+  keep their full labels.
+
 ## [0.1.79] - 2026-12-10
 
 ### Fixed

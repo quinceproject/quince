@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="pt-PT" datatype="plaintext" original="not.available">
+    <body>
+
+      <!-- Etykieta przy polu sortowania w belce listingu. Rdzeń ma „Sort by:",
+           czyli „Sortuj wg:", ale w pasku narzędzi liczy się każde słowo
+           i makieta ma tu samo „Sortuj:". -->
+      <trans-unit id="quince.listing.sort" resname="Sort:">
+        <source>Sort:</source>
+        <target>Ordenar:</target>
+      </trans-unit>
+
+      <!-- Przełącznik widoku listy. -->
+      <trans-unit id="quince.listing.view_grid" resname="Grid">
+        <source>Grid</source>
+        <target>Grelha</target>
+      </trans-unit>
+
+      <trans-unit id="quince.listing.view_list" resname="List">
+        <source>List</source>
+        <target>Lista</target>
+      </trans-unit>
+
+      <trans-unit id="quince.listing.display" resname="Display">
+        <source>Display</source>
+        <target>Vista</target>
+      </trans-unit>
+
+
+      <!-- Licznik do końca promocji na zajawce. Skróty, bo pasek ma trzy
+           człony i pełne słowa się w nim nie mieszczą. -->
+      <trans-unit id="quince.card.days" resname="days">
+        <source>days</source>
+        <target>dias</target>
+      </trans-unit>
+      <trans-unit id="quince.card.hrs" resname="hrs">
+        <source>hrs</source>
+        <target>h</target>
+      </trans-unit>
+      <trans-unit id="quince.card.min" resname="min">
+        <source>min</source>
+        <target>min</target>
+      </trans-unit>
+
+      <!-- Liczba wyników przy pozycji filtra, czytana przez czytnik ekranu. -->
+      <trans-unit id="quince.listing.result" resname="result">
+        <source>result</source>
+        <target>resultado</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.results" resname="results">
+        <source>results</source>
+        <target>resultados</target>
+      </trans-unit>
+
+      <trans-unit id="quince.listing.product_filters" resname="Product filters">
+        <source>Product filters</source>
+        <target>Filtros de produtos</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.change_sort" resname="Change sort order">
+        <source>Change sort order</source>
+        <target>Alterar a ordenação</target>
+      </trans-unit>
+
+      <trans-unit id="quince.a11y.breadcrumb" resname="Breadcrumb">
+        <source>Breadcrumb</source>
+        <target>Navegação estrutural</target>
+      </trans-unit>
+
+      <!-- Zakres w filtrach: dwa pola liczbowe zamiast suwaka. Podpowiedź
+           w polu jest z małej litery, bo czyta się ją jako ciąg dalszy nazwy
+           grupy stojącej nad nią. -->
+      <trans-unit id="quince.listing.range_from" resname="from">
+        <source>from</source>
+        <target>de</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.range_to" resname="to">
+        <source>to</source>
+        <target>até</target>
+      </trans-unit>
+      <trans-unit id="quince.a11y.range_from" resname="%label% from">
+        <source>%label% from</source>
+        <target>%label% de</target>
+      </trans-unit>
+      <trans-unit id="quince.a11y.range_to" resname="%label% to">
+        <source>%label% to</source>
+        <target>%label% até</target>
+      </trans-unit>
+      <trans-unit id="quince.2859504d8a2d" resname="Call us at: %phone%">
+        <source>Call us at: %phone%</source>
+        <target>Ligue-nos para: %phone%</target>
+      </trans-unit>
+      <trans-unit id="quince.268c1f3299f2" resname="Call us: %phone%">
+        <source>Call us: %phone%</source>
+        <target>Ligue-nos: %phone%</target>
+      </trans-unit>
+      <trans-unit id="quince.91d656fbb78e" resname="Change language">
+        <source>Change language</source>
+        <target>Mudar de idioma</target>
+      </trans-unit>
+      <trans-unit id="quince.b0eb68072473" resname="Close message">
+        <source>Close message</source>
+        <target>Fechar mensagem</target>
+      </trans-unit>
+      <trans-unit id="quince.a462ef1c0490" resname="Close search">
+        <source>Close search</source>
+        <target>Fechar pesquisa</target>
+      </trans-unit>
+      <trans-unit id="quince.d54d0d430d4b" resname="Delivery option: %carrier_name%">
+        <source>Delivery option: %carrier_name%</source>
+        <target>Método de envio: %carrier_name%</target>
+      </trans-unit>
+      <trans-unit id="quince.c6c5ff1c42ce" resname="Go to slide %slide_index%">
+        <source>Go to slide %slide_index%</source>
+        <target>Ir para o diapositivo %slide_index%</target>
+      </trans-unit>
+      <trans-unit id="quince.b61541208db7" resname="Menu">
+        <source>Menu</source>
+        <target>Menu</target>
+      </trans-unit>
+      <trans-unit id="quince.558ed0bec0be" resname="Next image">
+        <source>Next image</source>
+        <target>Imagem seguinte</target>
+      </trans-unit>
+      <trans-unit id="quince.0ec8d0a0ae46" resname="No delivery service">
+        <source>No delivery service</source>
+        <target>Sem serviço de entrega</target>
+      </trans-unit>
+      <trans-unit id="quince.c49a07c926bf" resname="Photo %number%">
+        <source>Photo %number%</source>
+        <target>Fotografia %number%</target>
+      </trans-unit>
+      <trans-unit id="quince.ee34f6ba47ba" resname="Previous image">
+        <source>Previous image</source>
+        <target>Imagem anterior</target>
+      </trans-unit>
+      <trans-unit id="quince.8518bbdb18f9" resname="Saved products">
+        <source>Saved products</source>
+        <target>Produtos guardados</target>
+      </trans-unit>
+      <trans-unit id="quince.46daba3c618d" resname="Send us a fax to: %fax%">
+        <source>Send us a fax to: %fax%</source>
+        <target>Envie-nos um fax para: %fax%</target>
+      </trans-unit>
+      <trans-unit id="quince.cc95d7b6b3d4" resname="Send us an email to: %email%">
+        <source>Send us an email to: %email%</source>
+        <target>Envie-nos um e-mail para: %email%</target>
+      </trans-unit>
+      <trans-unit id="quince.cc367b544fab" resname="Skip to main content">
+        <source>Skip to main content</source>
+        <target>Saltar para o conteúdo principal</target>
+      </trans-unit>
+      <trans-unit id="quince.3224ef79c527" resname="Toggle %s links">
+        <source>Toggle %s links</source>
+        <target>Mostrar ou ocultar ligações: %s</target>
+      </trans-unit>
+      <trans-unit id="quince.a6ca32215702" resname="Toggle store information">
+        <source>Toggle store information</source>
+        <target>Mostrar ou ocultar informações da loja</target>
+      </trans-unit>
+      <trans-unit id="quince.712451d94654" resname="View schedules for %store_name%">
+        <source>View schedules for %store_name%</source>
+        <target>Ver horários de %store_name%</target>
+      </trans-unit>
+      <trans-unit id="quince.c9b70fb5570b" resname="Virtual product(s)">
+        <source>Virtual product(s)</source>
+        <target>Produto(s) virtual(ais)</target>
+      </trans-unit>
+      <trans-unit id="quince.a55071978a20" resname="Virtual product(s): No delivery service">
+        <source>Virtual product(s): No delivery service</source>
+        <target>Produto(s) virtual(ais): sem serviço de entrega</target>
+      </trans-unit>
+      <trans-unit id="quince.83218ac34c18" resname="Welcome">
+        <source>Welcome</source>
+        <target>Bem-vindo</target>
+      </trans-unit>
+      <trans-unit id="quince.72027ab6282c" resname="x%quantity%">
+        <source>x%quantity%</source>
+        <target>x%quantity%</target>
+      </trans-unit>
+      <trans-unit id="quince.newsletter.confirm_sent" resname="Check your inbox: we have sent you a link to confirm your newsletter subscription.">
+        <source>Check your inbox: we have sent you a link to confirm your newsletter subscription.</source>
+        <target>Verifique a sua caixa de correio: enviámos-lhe uma ligação para confirmar a subscrição da newsletter.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

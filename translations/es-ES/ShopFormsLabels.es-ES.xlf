@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="es-ES" datatype="plaintext" original="not.available">
+    <body>
+      <trans-unit id="quince.e4d334912a86" resname="-- choose a product --">
+        <source>-- choose a product --</source>
+        <target>-- elija un producto --</target>
+      </trans-unit>
+      <trans-unit id="quince.1c536a0e7f52" resname="Return notes">
+        <source>Return notes</source>
+        <target>Notas sobre la devolución</target>
+      </trans-unit>
+
+      <!-- Rdzeń tłumaczy „Social title” jako „Nazwa kontaktu”. To pole
+           z wyborem Pan / Pani, więc nazwa z makiety rejestracji. -->
+      <trans-unit id="quince.forms.social_title" resname="Social title">
+        <source>Social title</source>
+        <target>Tratamiento</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

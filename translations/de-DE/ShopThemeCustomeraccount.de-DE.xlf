@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="de-DE" datatype="plaintext" original="not.available">
+    <body>
+
+      <!-- Panel klienta (my-account.tpl): napisy dopisane przez Quince przy
+           budowie pulpitu — powitanie, kafle statystyk, opisy kart, sekcja
+           ostatnich zamówień. Reszta domeny (Orders, Addresses, Details…)
+           jest już w rdzeniu. -->
+
+      <trans-unit id="quince.account.welcome" resname="Welcome, %firstname%!">
+        <source>Welcome, %firstname%!</source>
+        <target>Willkommen, %firstname%!</target>
+      </trans-unit>
+
+      <trans-unit id="quince.account.my_account" resname="My account">
+        <source>My account</source>
+        <target>Mein Konto</target>
+      </trans-unit>
+
+      <trans-unit id="quince.account.active_vouchers" resname="Active vouchers">
+        <source>Active vouchers</source>
+        <target>Aktive Gutscheine</target>
+      </trans-unit>
+
+      <trans-unit id="quince.account.order_history_desc" resname="Order history, package tracking">
+        <source>Order history, package tracking</source>
+        <target>Bestellhistorie, Sendungsverfolgung</target>
+      </trans-unit>
+
+      <trans-unit id="quince.account.identity_desc" resname="Name, e-mail, password">
+        <source>Name, e-mail, password</source>
+        <target>Name, E-Mail, Passwort</target>
+      </trans-unit>
+
+      <trans-unit id="quince.account.addresses_desc" resname="Shipping and billing addresses">
+        <source>Shipping and billing addresses</source>
+        <target>Liefer- und Rechnungsadressen</target>
+      </trans-unit>
+
+      <trans-unit id="quince.account.vouchers_desc" resname="Your discount codes">
+        <source>Your discount codes</source>
+        <target>Ihre Rabattcodes</target>
+      </trans-unit>
+
+      <trans-unit id="quince.account.returns_desc" resname="Report a product return">
+        <source>Report a product return</source>
+        <target>Rücksendung anmelden</target>
+      </trans-unit>
+
+      <trans-unit id="quince.account.order_slip_desc" resname="Downloadable credit slip documents">
+        <source>Downloadable credit slip documents</source>
+        <target>Gutschriften zum Herunterladen</target>
+      </trans-unit>
+
+      <trans-unit id="quince.account.recent_orders" resname="Recent orders">
+        <source>Recent orders</source>
+        <target>Letzte Bestellungen</target>
+      </trans-unit>
+
+      <trans-unit id="quince.account.view_all" resname="View all">
+        <source>View all</source>
+        <target>Alle ansehen</target>
+      </trans-unit>
+
+      <!-- Podpisy pod odnośnikami modułów (lista życzeń, RODO, powiadomienia)
+           w siatce kart panelu — ten sam styl co opisy pozostałych kart. -->
+
+      <trans-unit id="quince.account.wishlist_desc" resname="Products saved for later">
+        <source>Products saved for later</source>
+        <target>Für später gemerkte Produkte</target>
+      </trans-unit>
+
+      <trans-unit id="quince.account.gdpr_desc" resname="Request a copy of your personal data">
+        <source>Request a copy of your personal data</source>
+        <target>Kopie Ihrer persönlichen Daten anfordern</target>
+      </trans-unit>
+
+      <trans-unit id="quince.account.emailalerts_desc" resname="Product availability notifications">
+        <source>Product availability notifications</source>
+        <target>Benachrichtigungen zur Produktverfügbarkeit</target>
+      </trans-unit>
+
+      <!-- Podgląd zamówienia (order-detail.tpl): nagłówek, pasek informacji,
+           sekcje boczne. Reszta domeny (Date, Payment, Status, Total,
+           Quantity, Order reference, Order history, Reorder, Messages,
+           Order status…) jest już w rdzeniu pod tą samą domeną. -->
+
+      <trans-unit id="quince.order.title" resname="Order %reference%">
+        <source>Order %reference%</source>
+        <target>Bestellung %reference%</target>
+      </trans-unit>
+
+      <trans-unit id="quince.order.products_count" resname="Products (%count%)">
+        <source>Products (%count%)</source>
+        <target>Produkte (%count%)</target>
+      </trans-unit>
+
+      <trans-unit id="quince.order.download_invoice" resname="Download invoice">
+        <source>Download invoice</source>
+        <target>Rechnung herunterladen</target>
+      </trans-unit>
+
+      <trans-unit id="quince.order.delivery_address" resname="Delivery address">
+        <source>Delivery address</source>
+        <target>Lieferadresse</target>
+      </trans-unit>
+
+      <trans-unit id="quince.order.invoice_address" resname="Invoice address">
+        <source>Invoice address</source>
+        <target>Rechnungsadresse</target>
+      </trans-unit>
+
+      <trans-unit id="quince.order.shipment_tracking" resname="Shipment tracking details">
+        <source>Shipment tracking details</source>
+        <target>Sendungsverfolgung</target>
+      </trans-unit>
+
+      <trans-unit id="quince.order.track_with" resname="Track with %carrier_name%">
+        <source>Track with %carrier_name%</source>
+        <target>Verfolgen bei %carrier_name%</target>
+      </trans-unit>
+
+      <trans-unit id="quince.order.message_placeholder" resname="Write a message to the seller...">
+        <source>Write a message to the seller...</source>
+        <target>Nachricht an den Verkäufer schreiben...</target>
+      </trans-unit>
+
+      <!-- Historia zamówień (history.tpl): podpowiedź pod tabelą. -->
+
+      <trans-unit id="quince.history.reorder_hint" resname="To reorder the same products, open the order details and click &quot;Reorder&quot;.">
+        <source>To reorder the same products, open the order details and click "Reorder".</source>
+        <target>Um dieselben Produkte erneut zu bestellen, öffnen Sie die Bestelldetails und klicken Sie auf „Erneut bestellen“.</target>
+      </trans-unit>
+
+      <!-- Dane osobowe (customer-form.tpl, sekcje na stronie identity): -->
+
+      <trans-unit id="quince.identity.basic_info" resname="Basic information">
+        <source>Basic information</source>
+        <target>Grunddaten</target>
+      </trans-unit>
+
+      <trans-unit id="quince.identity.preferences" resname="Preferences">
+        <source>Preferences</source>
+        <target>Einstellungen</target>
+      </trans-unit>
+
+      <trans-unit id="quince.8cc3bd8a948f" resname="Customer service messages">
+        <source>Customer service messages</source>
+        <target>Nachrichten an den Kundenservice</target>
+      </trans-unit>
+      <trans-unit id="quince.2b995a6285a6" resname="Here is a list of pending merchandise returns.">
+        <source>Here is a list of pending merchandise returns.</source>
+        <target>Hier ist eine Liste der ausstehenden Rücksendungen.</target>
+      </trans-unit>
+      <trans-unit id="quince.816d1b901619" resname="Manage your addresses for billing and delivery to streamline your future orders.">
+        <source>Manage your addresses for billing and delivery to streamline your future orders.</source>
+        <target>Verwalten Sie Ihre Rechnungs- und Lieferadressen, um künftige Bestellungen zu beschleunigen.</target>
+      </trans-unit>
+      <trans-unit id="quince.a2b9439af1d4" resname="My account navigation sidebar">
+        <source>My account navigation sidebar</source>
+        <target>Kontonavigation</target>
+      </trans-unit>
+      <trans-unit id="quince.e91e64282a4f" resname="Products details">
+        <source>Products details</source>
+        <target>Produktdetails</target>
+      </trans-unit>
+      <trans-unit id="quince.8d25755e08bc" resname="Returns details">
+        <source>Returns details</source>
+        <target>Rücksendedetails</target>
+      </trans-unit>
+      <trans-unit id="quince.c87aacf5673f" resname="Sign out">
+        <source>Sign out</source>
+        <target>Abmelden</target>
+      </trans-unit>
+      <trans-unit id="quince.31d01d882840" resname="Toggle your account links">
+        <source>Toggle your account links</source>
+        <target>Kontolinks ein-/ausblenden</target>
+      </trans-unit>
+      <trans-unit id="quince.2c4217257ec4" resname="Update your personal information to keep your account details up to date.">
+        <source>Update your personal information to keep your account details up to date.</source>
+        <target>Aktualisieren Sie Ihre persönlichen Daten, damit Ihr Konto immer auf dem neuesten Stand ist.</target>
+      </trans-unit>
+      <trans-unit id="quince.db8fa8de3bed" resname="View and manage your available vouchers and discount codes for use on your next purchase.">
+        <source>View and manage your available vouchers and discount codes for use on your next purchase.</source>
+        <target>Sehen und verwalten Sie Ihre verfügbaren Gutscheine und Rabattcodes für Ihren nächsten Einkauf.</target>
+      </trans-unit>
+      <trans-unit id="quince.1a6787b6720d" resname="View my account (%customerName%)">
+        <source>View my account (%customerName%)</source>
+        <target>Mein Konto (%customerName%)</target>
+      </trans-unit>
+      <trans-unit id="quince.e35e6f21ecca" resname="View order reference">
+        <source>View order reference</source>
+        <target>Bestellung ansehen</target>
+      </trans-unit>
+      <trans-unit id="quince.dd80be811f20" resname="View return number">
+        <source>View return number</source>
+        <target>Rücksendenummer ansehen</target>
+      </trans-unit>
+      <trans-unit id="quince.f0b7e04bbe27" resname="View returns details">
+        <source>View returns details</source>
+        <target>Rücksendedetails ansehen</target>
+      </trans-unit>
+      <trans-unit id="quince.ebdf0f490b61" resname="Welcome back">
+        <source>Welcome back</source>
+        <target>Willkommen zurück</target>
+      </trans-unit>
+      <trans-unit id="quince.2ae49cd10410" resname="Your password is too weak">
+        <source>Your password is too weak</source>
+        <target>Ihr Passwort ist zu schwach</target>
+      </trans-unit>
+      <trans-unit id="quince.adabee37688f" resname="Your password is valid">
+        <source>Your password is valid</source>
+        <target>Ihr Passwort ist gültig</target>
+      </trans-unit>
+      <trans-unit id="quince.aea83cdff1f4" resname="Your password length is invalid">
+        <source>Your password length is invalid</source>
+        <target>Die Länge Ihres Passworts ist ungültig</target>
+      </trans-unit>
+
+      <!-- Logowanie i rejestracja: teksty z makiet logowanie.html i rejestracja.html.
+           „Open an account” zamiast rdzeniowego „Create an account” (rdzeń: „Stwórz
+           konto”), bo makieta mówi „Załóż konto”, a inne miejsca sklepu zostają. -->
+      <trans-unit id="quince.auth.login_lead" resname="Sign in to your account to manage your orders and use everything the shop offers.">
+        <source>Sign in to your account to manage your orders and use everything the shop offers.</source>
+        <target>Melden Sie sich in Ihrem Konto an, um Ihre Bestellungen zu verwalten und alle Vorteile des Shops zu nutzen.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.no_account" resname="No account yet?">
+        <source>No account yet?</source>
+        <target>Noch kein Konto?</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.sign_up" resname="Sign up">
+        <source>Sign up</source>
+        <target>Registrieren</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.forgot" resname="I forgot my password">
+        <source>I forgot my password</source>
+        <target>Passwort vergessen</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.benefits" resname="Account benefits">
+        <source>Account benefits</source>
+        <target>Vorteile eines Kontos</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.side_login" resname="Join a community of professionals and use everything the shop offers.">
+        <source>Join a community of professionals and use everything the shop offers.</source>
+        <target>Werden Sie Teil einer Gemeinschaft von Profis und nutzen Sie alle Vorteile des Shops.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.side_register" resname="Sign in to continue shopping and use your saved details.">
+        <source>Sign in to continue shopping and use your saved details.</source>
+        <target>Melden Sie sich an, um weiter einzukaufen und Ihre gespeicherten Daten zu nutzen.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.open_account" resname="Open an account">
+        <source>Open an account</source>
+        <target>Konto anlegen</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.header_lead" resname="Sign in to track your orders and buy faster.">
+        <source>Sign in to track your orders and buy faster.</source>
+        <target>Melden Sie sich an, um Ihre Bestellungen zu verfolgen und schneller einzukaufen.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.register_lead" resname="Create an account to track your orders, save products and buy faster.">
+        <source>Create an account to track your orders, save products and buy faster.</source>
+        <target>Erstellen Sie ein Konto, um Ihre Bestellungen zu verfolgen, Produkte zu merken und schneller einzukaufen.</target>
+      </trans-unit>
+      <trans-unit id="quince.account.newsletter_pending" resname="Waiting for your confirmation: click the link in the email we have sent you.">
+        <source>Waiting for your confirmation: click the link in the email we have sent you.</source>
+        <target>Wir warten auf Ihre Bestätigung: Klicken Sie auf den Link in der E-Mail, die wir Ihnen gesendet haben.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
