@@ -63,14 +63,23 @@
 
         if (wyzwalacz) wyzwalacze.set(okno, wyzwalacz);
         zdarzenie(okno, 'show.bs.modal', wyzwalacz);
-        if (!okno.open) okno.showModal();
+        /* `.q-modal--inline`: formularz w stronie (adres w kasie jednostronicowej),
+           otwierany zwyczajnie, bez warstwy i bez blokowania reszty strony. */
+        if (!okno.open) {
+            if (wStronie(okno)) okno.show(); else okno.showModal();
+        }
         /* Klasa `show`, jak u Bootstrapa: po niej moduły poznają, że okno jest
            otwarte (ps_onepagecheckout dopiero wtedy włącza przycisk „Zapisz”). */
         okno.classList.add('show');
         zdarzenie(okno, 'shown.bs.modal', wyzwalacz);
 
         var pole = okno.querySelector('input:not([type="hidden"]):not([disabled]), select, textarea');
-        if (pole) pole.focus();
+        if (pole) pole.focus({ preventScroll: wStronie(okno) });
+        if (wStronie(okno)) okno.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+
+    function wStronie(okno) {
+        return okno.classList.contains('q-modal--inline');
     }
 
     function zamknij(okno) {
@@ -88,7 +97,7 @@
            na samym oknie, więc rozpoznaje się je po celu kliknięcia
            (ten sam wzorzec, co w szufladzie logowania). */
         okno.addEventListener('click', function (zdarzenie) {
-            if (zdarzenie.target === okno) zamknij(okno);
+            if (zdarzenie.target === okno && !wStronie(okno)) zamknij(okno);
         });
 
         okno.addEventListener('close', function () {

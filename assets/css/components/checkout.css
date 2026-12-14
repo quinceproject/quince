@@ -2564,6 +2564,71 @@
         padding-block: 0;
         align-items: center;
     }
+
+    /* Formularz adresu w stronie (`.q-modal--inline`, address-modal.tpl):
+       makieta kasa.html, one page, zalogowany. „+ Dodaj nowy adres” i „Edytuj”
+       podmieniają listę adresów na formularz w tej samej karcie: nagłówek jak
+       pozostałe h3 kasy, pola, na końcu „Zapisz” i „Anuluj” przy prawej
+       krawędzi (`.q-kasa2__nav` z makiety). Zdejmujemy wszystko, co robi
+       z niego okno: położenie, tło, cień, ramki i odstępy części okna. */
+    /* Podwójna klasa: modal.css stoi w tej samej warstwie i wczytuje się
+       później, więc pojedyncza klasa przegrywała z `.q-modal`. */
+    .q-modal.q-modal--inline {
+        position: static;
+        inset: auto;
+        margin: 0;
+        inline-size: auto;
+        max-inline-size: none;
+        max-block-size: none;
+        background: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        border: 0;
+        color: inherit;
+        overflow: visible;
+        scroll-margin-block-start: var(--q-space-lg);
+    }
+
+    .q-modal.q-modal--inline .q-modal__head {
+        padding: 0;
+        border: 0;
+    }
+
+    .q-modal.q-modal--inline .q-modal__title {
+        margin-block: 0 var(--q-space-sm);
+        font-size: var(--q-fs-base);
+        font-weight: var(--q-weight-semibold);
+        color: inherit;
+    }
+
+    .q-modal.q-modal--inline .q-modal__body {
+        padding: 0;
+        overflow: visible;
+    }
+
+    .q-modal.q-modal--inline .q-modal__foot {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--q-space-md);
+        margin-block-start: var(--q-space-lg);
+        padding: 0;
+        background: none;
+        border: 0;
+    }
+
+    .q-modal.q-modal--inline .q-modal__foot .q-btn {
+        inline-size: auto;
+    }
+
+    /* Otwarty formularz zastępuje resztę sekcji: listę adresów, „+ Dodaj nowy
+       adres” i „Faktura na inne dane” (w makiecie ich wtedy nie ma). */
+    #opc-delivery-address:has(> .q-modal--inline[open]) > :not(dialog),
+    #opc-billing-section:has(> .q-modal--inline[open]) > :not(dialog) {
+        display: none !important;
+    }
 }
 
 

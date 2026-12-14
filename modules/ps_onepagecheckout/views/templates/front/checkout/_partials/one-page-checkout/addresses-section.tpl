@@ -13,26 +13,6 @@
  * nie po miejscu w drzewie ani klasie.
  *}
 
-{include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/address-modal.tpl'
-modal_id='modal-delivery'
-formFields=$deliveryFields
-fieldRows=$deliveryFieldRows
-title_new={l s='New delivery address' d='Modules.Onepagecheckout.Shop'}
-title_edit={l s='Edit delivery address' d='Modules.Onepagecheckout.Shop'}
-address_type='delivery'
-prefix=''
-}
-
-{include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/address-modal.tpl'
-modal_id='modal-invoice'
-formFields=$invoiceFields
-fieldRows=$invoiceFieldRows
-title_new={l s='New billing address' d='Modules.Onepagecheckout.Shop'}
-title_edit={l s='Edit billing address' d='Modules.Onepagecheckout.Shop'}
-address_type='invoice'
-prefix='invoice_'
-}
-
 {include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/delete-address-modal.tpl'}
 
 {assign var="_addresses_count" value=$customer.addresses|count}
@@ -75,6 +55,35 @@ prefix='invoice_'
   <h2 class="one-page-checkout__title">{l s='Address' d='Shop.Theme.Checkout'}</h2>
 
   <section id="opc-delivery-address" class="form-fields">
+    {* Formularz nowego/edytowanego adresu dostawy stoi w stronie, w miejscu
+       listy (makieta kasa.html). Otwarty chowa resztę sekcji (checkout.css,
+       `.q-modal--inline`). *}
+    {include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/address-modal.tpl'
+      modal_id='modal-delivery'
+      in_page=true
+      formFields=$deliveryFields
+      fieldRows=$deliveryFieldRows
+      title_new={l s='New delivery address' d='Modules.Onepagecheckout.Shop'}
+      title_edit={l s='Edit delivery address' d='Modules.Onepagecheckout.Shop'}
+      address_type='delivery'
+      prefix=''
+    }
+
+    {* Koszyk bez wysyłki nie ma sekcji faktury niżej, a skrypt modułu szuka
+       `#modal-invoice` po `id`, więc formularz faktury stoi wtedy tutaj. *}
+    {if $is_virtual_cart}
+      {include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/address-modal.tpl'
+        modal_id='modal-invoice'
+        in_page=true
+        formFields=$invoiceFields
+        fieldRows=$invoiceFieldRows
+        title_new={l s='New billing address' d='Modules.Onepagecheckout.Shop'}
+        title_edit={l s='Edit billing address' d='Modules.Onepagecheckout.Shop'}
+        address_type='invoice'
+        prefix='invoice_'
+      }
+    {/if}
+
     <div id="opc-delivery-address-content">
         <div id="opc-delivery-address-content-list" class="{if $_addresses_count <= 0}d-none{/if}">
           {if $_addresses_count > 0}
@@ -122,6 +131,18 @@ prefix='invoice_'
 
     {if !$is_virtual_cart}
       <section class="q-checkout2__sub-box" id="opc-billing-section" style="display: none;">
+        {* Formularz adresu do faktury, tak samo w stronie, w miejscu listy. *}
+        {include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/address-modal.tpl'
+          modal_id='modal-invoice'
+          in_page=true
+          formFields=$invoiceFields
+          fieldRows=$invoiceFieldRows
+          title_new={l s='New billing address' d='Modules.Onepagecheckout.Shop'}
+          title_edit={l s='Edit billing address' d='Modules.Onepagecheckout.Shop'}
+          address_type='invoice'
+          prefix='invoice_'
+        }
+
         {if $customer.is_logged && $_addresses_count > 0}
           <h3 class="q-checkout2__h3">{l s='Invoice details' d='Shop.Theme.Checkout'}</h3>
         {else}

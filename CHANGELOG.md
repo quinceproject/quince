@@ -4,6 +4,15 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.85] - 2026-12-14
+
+### Fixed
+
+- **One-page checkout: a new or edited address opens in the page, not in a window.** As in the
+  checkout design, "+ Add new address" and "Edit" replace the address list with the form, in the
+  same card, with "Save" and "Cancel" at the right. "Cancel" brings the list back. The same
+  applies to the invoice address. The module's own saving and filling of the form are unchanged.
+
 ## [0.1.84] - 2026-12-14
 
 ### Fixed
