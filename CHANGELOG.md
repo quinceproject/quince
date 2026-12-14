@@ -4,6 +4,15 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.84] - 2026-12-14
+
+### Fixed
+
+- **Newsletter form keeps working with ps_emailsubscription 3.0.2.** From that version the module
+  takes over forms inside `.ps-emailsubscription` and sends them in the background, which skipped
+  the theme's confirmation message (Quince CMP double opt-in) and could beat the form guard. The
+  newsletter section now has its own class (`q-newsletter`) and is submitted as a normal form.
+
 ## [0.1.83] - 2026-12-14
 
 ### Added

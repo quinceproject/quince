@@ -2,7 +2,11 @@
  * For the full copyright and license information, please view the
  * LICENSE.md file that was distributed with this source code.
  *}
-<section class="ps-emailsubscription bg-body-tertiary py-3 py-lg-4" id="emailsubscription_anchor_{$hookName}">
+{* Własna klasa zamiast `ps-emailsubscription`: od wersji 3.0.2 moduł przejmuje
+   wysyłkę formularzy w `.ps-emailsubscription` i `.block_newsletter` i wysyła je
+   w tle. Formularz motywu ma iść zwykłym POST-em: wtedy pokazuje komunikat
+   o potwierdzeniu zapisu (Quince CMP), a strażnik formularza zdąży dodać pola. *}
+<section class="q-newsletter bg-body-tertiary py-3 py-lg-4" id="emailsubscription_anchor_{$hookName}">
   <div class="container">
     <div class="row justify-content-center">
       <p class="h3 col-lg-4">
