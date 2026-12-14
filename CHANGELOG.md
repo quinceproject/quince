@@ -4,6 +4,17 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.87] - 2026-12-14
+
+### Fixed
+
+- **The address form closes after a successful save.** In the one-page checkout the address was
+  saved, but the form stayed open, because the theme's replacement for the Bootstrap window
+  returned no instance to the module's `getInstance(el).hide()`. It now returns one, so the form
+  closes and the list shows the new address.
+- **"Cancel" stands to the left of "Save"**, with "Save" last at the right edge, as everywhere
+  else in the checkout.
+
 ## [0.1.86] - 2026-12-14
 
 ### Fixed

@@ -49,6 +49,12 @@
   </div>
 
   <div class="q-modal__foot">
+    {if $_inline}
+      {* „Anuluj” tuż na lewo od zapisu, zapis ostatni przy prawej krawędzi:
+         reguła całej kasy (Marcin 2026-12-10 i 2026-12-14), ważniejsza
+         niż kolejność w makiecie. *}
+      <button type="button" class="q-linkbtn" data-bs-dismiss="modal">{l s='Cancel' d='Shop.Theme.Actions'}</button>
+    {/if}
     <button
       id="submit-address-modal"
       type="button"
@@ -57,9 +63,5 @@
       <span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true" data-opc-address-save-spinner></span>
       {l s='Save' d='Modules.Onepagecheckout.Shop'}
     </button>
-    {if $_inline}
-      {* Makieta: „Anuluj” tuż za przyciskiem zapisu, jako odnośnik. *}
-      <button type="button" class="q-linkbtn" data-bs-dismiss="modal">{l s='Cancel' d='Shop.Theme.Actions'}</button>
-    {/if}
   </div>
 </dialog>

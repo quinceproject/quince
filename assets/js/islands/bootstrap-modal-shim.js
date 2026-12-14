@@ -174,8 +174,15 @@
         if (this.okno.open) this.hide(); else this.show();
     };
 
+    /* Bootstrap zwraca tu instancję tylko dla okna otwartego przez swoje API.
+       U nas okno otwiera też zwykły przycisk (`data-bs-toggle`), bez instancji,
+       a ps_onepagecheckout po zapisie adresu zamyka okno właśnie przez
+       `getInstance(el).hide()`. Pusty wynik zostawiał formularz otwarty po
+       udanym zapisie, więc dla naszego okna instancję tworzymy w locie. */
     Modal.getInstance = function (okno) {
-        return instancje.get(okno) || null;
+        if (instancje.get(okno)) return instancje.get(okno);
+        if (okno && okno.matches && okno.matches('dialog.q-modal')) return Modal.getOrCreateInstance(okno);
+        return null;
     };
 
     Modal.getOrCreateInstance = function (okno) {
