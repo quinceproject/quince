@@ -4,6 +4,20 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.86] - 2026-12-14
+
+### Fixed
+
+- **One-page checkout: the new address form opens under the saved addresses.** The list stays in
+  place and the form opens below it in a grey box, like the invoice details, with "Save" and
+  "Cancel" inside the box. "+ Add new address" hides while the form is open.
+- **Company details belong to the invoice details, not to the delivery address.** The logged-in
+  customer's invoice details and new invoice address ask for the VAT number and company name
+  again. The new or edited delivery address no longer shows them; when an address that has a
+  company is edited, the saved company and VAT number are kept.
+- **A selected address, delivery method or payment method keeps the normal background** and is
+  marked only by the brand-coloured border.
+
 ## [0.1.85] - 2026-12-14
 
 ### Fixed

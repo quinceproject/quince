@@ -722,9 +722,11 @@
 
     .q-option__item:hover { border-color: var(--q-fill-primary); }
 
+    /* Zaznaczona karta (adres, dostawa, płatność): tylko ramka w kolorze
+       marki, tło zwykłe jak pozostałych kart, bez odcienia marki (Marcin
+       2026-12-14: za kolorowo). To samo niżej przy kartach rdzenia i modułu. */
     .q-option__item--selected {
         border-color: var(--q-fill-primary);
-        background: var(--q-surface-primary-soft, var(--q-primary-2));
     }
 
     .q-option__badge {
@@ -1363,7 +1365,6 @@
        trzeba zapiac na `:has()`. */
     .q-option__item:has(.q-choice__input:checked) {
         border-color: var(--q-fill-primary);
-        background: var(--q-surface-primary-soft, var(--q-primary-2));
     }
 
     /* Karta ma trzy czesci: krazek, tresc i kwote przy prawej krawedzi.
@@ -1612,7 +1613,6 @@
     .delivery-option__item:has(input:checked),
     .payment-option:has(input:checked) {
         border-color: var(--q-fill-primary);
-        background: var(--q-surface-primary-soft, var(--q-primary-2));
     }
 
     /* Kreska dzieląca treść w środku zaznaczonej karty idzie za jej
@@ -2501,7 +2501,6 @@
        poprzedniej karcie i świeciły się dwie naraz. */
     .opc-address-item:has(.js-opc-address-radio:checked) {
         border-color: var(--q-fill-primary);
-        background: var(--q-surface-primary-soft, var(--q-primary-2));
     }
 
     .opc-address-item + .opc-address-item { margin-block-start: -1px; }
@@ -2566,11 +2565,11 @@
     }
 
     /* Formularz adresu w stronie (`.q-modal--inline`, address-modal.tpl):
-       makieta kasa.html, one page, zalogowany. „+ Dodaj nowy adres” i „Edytuj”
-       podmieniają listę adresów na formularz w tej samej karcie: nagłówek jak
-       pozostałe h3 kasy, pola, na końcu „Zapisz” i „Anuluj” przy prawej
-       krawędzi (`.q-kasa2__nav` z makiety). Zdejmujemy wszystko, co robi
-       z niego okno: położenie, tło, cień, ramki i odstępy części okna. */
+       „+ Dodaj nowy adres” i „Edytuj” otwierają go POD listą zapisanych
+       adresów, w szarym polu jak „Dane do faktury” (`.q-checkout2__sub-box`),
+       z „Zapisz” i „Anuluj” w tym polu przy prawej krawędzi (decyzja Marcina
+       2026-12-14). Zdejmujemy wszystko, co robi z niego okno: położenie,
+       cień, ramki i odstępy części okna. */
     /* Podwójna klasa: modal.css stoi w tej samej warstwie i wczytuje się
        później, więc pojedyncza klasa przegrywała z `.q-modal`. */
     .q-modal.q-modal--inline {
@@ -2583,11 +2582,23 @@
         background: none;
         border-radius: 0;
         box-shadow: none;
-        padding: 0;
+        padding: var(--q-space-md);
+        margin-block-start: var(--q-space-md);
         border: 0;
+        background: var(--q-neutral-5);
+        border-radius: var(--q-radius-md);
         color: inherit;
         overflow: visible;
         scroll-margin-block-start: var(--q-space-lg);
+    }
+
+    /* Adres do faktury ma formularz wewnątrz swojego szarego pola, więc
+       drugie pole w polu byłoby zbędne. */
+    .q-checkout2__sub-box > .q-modal.q-modal--inline {
+        padding: 0;
+        margin: 0;
+        background: none;
+        border-radius: 0;
     }
 
     .q-modal.q-modal--inline .q-modal__head {
@@ -2623,12 +2634,13 @@
         inline-size: auto;
     }
 
-    /* Otwarty formularz zastępuje resztę sekcji: listę adresów, „+ Dodaj nowy
-       adres” i „Faktura na inne dane” (w makiecie ich wtedy nie ma). */
-    #opc-delivery-address:has(> .q-modal--inline[open]) > :not(dialog),
-    #opc-billing-section:has(> .q-modal--inline[open]) > :not(dialog) {
-        display: none !important;
+    /* Lista adresów zostaje widoczna; chowa się tylko „+ Dodaj nowy adres”,
+       bo jego formularz jest już otwarty pod spodem. */
+    #opc-delivery-address:has(> #modal-delivery[open]) [data-type="create"][data-bs-target="#modal-delivery"],
+    #opc-billing-section:has(> #modal-invoice[open]) [data-type="create"][data-bs-target="#modal-invoice"] {
+        display: none;
     }
+}
 }
 
 

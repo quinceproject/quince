@@ -61,11 +61,22 @@
    ręcznie budowanym formularzem bez tych pól. Bez tego osoba prywatna,
    która odznaczy „ten sam adres", widzi VAT number przy własnym adresie
    do faktury. *}
-{* Także w oknie „Nowy adres do faktury” zalogowanego klienta: ma wyglądać jak
-   panel przy pierwszym zamówieniu (decyzja Marcina 2026-12-10), więc bez NIP-u,
-   nazwy firmy i aliasu (alias moduł nadaje sam: „Invoice address”). *}
-{assign var="_hide_company_fields" value=($_prefix === 'invoice_')}
+{* Wyjątek: dane do faktury zalogowanego klienta („Dane do faktury” pod
+   „Faktura na inne dane” i formularz „Nowy adres do faktury”) MAJĄ NIP i nazwę
+   firmy, bo to dane, na które wystawia się fakturę (Marcin 2026-12-14:
+   bez nich to nie jest formularz danych do faktury). Panel dostaje znacznik
+   `invoice_company` z addresses-section.tpl; formularz okna niesie własny
+   `id_prefix`. Alias dalej ukryty (moduł nadaje sam „Invoice address”). *}
+{assign var="_hide_company_fields" value=($_prefix === 'invoice_' && $_id_prefix === '' && !($invoice_company|default:false))}
 {assign var="_hide_alias" value=($_id_prefix === '' || $_prefix === 'invoice_')}
+
+{* Formularz „Nowy adres dostawy” / „Edytuj” zalogowanego klienta (okno
+   modułu, prefiks pusty, własny `id_prefix`): bez NIP-u i nazwy firmy na
+   ekranie, bo dane firmy należą do danych do faktury (Marcin 2026-12-14).
+   Pola zostają w formularzu, tylko ukryte: przy edycji adresu, który ma
+   firmę, skrypt modułu wpisuje do nich zapisane wartości i odsyła je
+   z powrotem, więc zapis ich nie kasuje. *}
+{assign var="_stash_company_fields" value=($_prefix === '' && $_id_prefix !== '')}
 
 {* NIP z nazwą firmy w jednym wierszu, tak jak w krokowym
    (`customer/_partials/address-form.tpl`, para `vat_number => company`).
@@ -76,7 +87,7 @@
 {assign var="_vat_key" value="{$_prefix}vat_number"}
 {assign var="_company_key" value="{$_prefix}company"}
 {assign var="_company_field" value=null}
-{if !$_hide_company_fields}
+{if !$_hide_company_fields && !$_stash_company_fields}
   {foreach from=$fieldRows|default:[] item="_scanrow"}
     {if ($_scanrow|count) == 1 && $_scanrow[0].name === $_company_key}
       {assign var="_company_field" value=$_scanrow[0]}
@@ -110,6 +121,8 @@
     </div>
   {elseif ($_row|count) == 1 && $_hide_company_fields && ($_row[0].name === $_vat_key || $_row[0].name === $_company_key)}
     {* pomijamy, patrz $_hide_company_fields wyżej *}
+  {elseif ($_row|count) == 1 && $_stash_company_fields && ($_row[0].name === $_vat_key || $_row[0].name === $_company_key)}
+    <div hidden>{form_field field=$_row[0]}</div>
   {elseif ($_row|count) == 1 && $_company_field && $_row[0].name === $_company_key}
     {* pomijamy, dołączone wyżej do wiersza z NIP-em *}
   {elseif ($_row|count) == 1 && $_company_field && $_row[0].name === $_vat_key}

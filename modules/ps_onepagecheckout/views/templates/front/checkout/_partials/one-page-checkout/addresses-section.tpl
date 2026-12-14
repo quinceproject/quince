@@ -55,9 +55,29 @@
   <h2 class="one-page-checkout__title">{l s='Address' d='Shop.Theme.Checkout'}</h2>
 
   <section id="opc-delivery-address" class="form-fields">
-    {* Formularz nowego/edytowanego adresu dostawy stoi w stronie, w miejscu
-       listy (makieta kasa.html). Otwarty chowa resztę sekcji (checkout.css,
-       `.q-modal--inline`). *}
+    <div id="opc-delivery-address-content">
+        <div id="opc-delivery-address-content-list" class="{if $_addresses_count <= 0}d-none{/if}">
+          {if $_addresses_count > 0}
+          {include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/address-list.tpl'
+            prefix=''
+            selected_address=$_delivery_selected_address
+          }
+          {/if}
+        </div>
+
+      <div id="opc-delivery-address-fields" class="{if $_addresses_count > 0}d-none{/if}">
+        {include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/address-fields.tpl'
+          formFields=$deliveryFields
+          fieldRows=$deliveryFieldRows
+          prefix=''
+        }
+      </div>
+    </div>
+
+    {* Formularz nowego/edytowanego adresu dostawy: w stronie, pod listą
+       zapisanych adresów, w szarym polu jak „Dane do faktury”, z „Zapisz”
+       i „Anuluj” w tym polu (decyzja Marcina 2026-12-14). Lista zostaje
+       widoczna, chowa się tylko „+ Dodaj nowy adres” (checkout.css). *}
     {include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/address-modal.tpl'
       modal_id='modal-delivery'
       in_page=true
@@ -83,25 +103,6 @@
         prefix='invoice_'
       }
     {/if}
-
-    <div id="opc-delivery-address-content">
-        <div id="opc-delivery-address-content-list" class="{if $_addresses_count <= 0}d-none{/if}">
-          {if $_addresses_count > 0}
-          {include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/address-list.tpl'
-            prefix=''
-            selected_address=$_delivery_selected_address
-          }
-          {/if}
-        </div>
-
-      <div id="opc-delivery-address-fields" class="{if $_addresses_count > 0}d-none{/if}">
-        {include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/address-fields.tpl'
-          formFields=$deliveryFields
-          fieldRows=$deliveryFieldRows
-          prefix=''
-        }
-      </div>
-    </div>
 
     {* Makieta: „Faktura na inne dane” (dla firmy „Dostawa pod inny adres”),
        zaznaczone = drugi adres, tak samo jak w kasie krokowej. Pole modułu
@@ -131,18 +132,6 @@
 
     {if !$is_virtual_cart}
       <section class="q-checkout2__sub-box" id="opc-billing-section" style="display: none;">
-        {* Formularz adresu do faktury, tak samo w stronie, w miejscu listy. *}
-        {include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/address-modal.tpl'
-          modal_id='modal-invoice'
-          in_page=true
-          formFields=$invoiceFields
-          fieldRows=$invoiceFieldRows
-          title_new={l s='New billing address' d='Modules.Onepagecheckout.Shop'}
-          title_edit={l s='Edit billing address' d='Modules.Onepagecheckout.Shop'}
-          address_type='invoice'
-          prefix='invoice_'
-        }
-
         {if $customer.is_logged && $_addresses_count > 0}
           <h3 class="q-checkout2__h3">{l s='Invoice details' d='Shop.Theme.Checkout'}</h3>
         {else}
@@ -173,9 +162,22 @@
               formFields=$invoiceFields
               fieldRows=$invoiceFieldRows
               prefix='invoice_'
+              invoice_company=($customer.is_logged && $_addresses_count > 0)
             }
           </div>
         </div>
+
+        {* Formularz adresu do faktury: tak samo w stronie, pod listą adresów. *}
+        {include file='module:ps_onepagecheckout/views/templates/front/checkout/_partials/one-page-checkout/address-modal.tpl'
+          modal_id='modal-invoice'
+          in_page=true
+          formFields=$invoiceFields
+          fieldRows=$invoiceFieldRows
+          title_new={l s='New billing address' d='Modules.Onepagecheckout.Shop'}
+          title_edit={l s='Edit billing address' d='Modules.Onepagecheckout.Shop'}
+          address_type='invoice'
+          prefix='invoice_'
+        }
       </section>
     {/if}
   </section>
