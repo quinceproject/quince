@@ -466,6 +466,19 @@
         <source>Product information</source>
         <target>Produktinformationen</target>
       </trans-unit>
+      <!-- Karuzele nowości i promocji: tytuł i link „wszystkie” (modules/ps_newproducts, modules/ps_specials w motywie). -->
+      <trans-unit id="quince.19d441fd2923" resname="Latest arrivals">
+        <source>Latest arrivals</source>
+        <target>Neuheiten</target>
+      </trans-unit>
+      <trans-unit id="quince.5919aef8e646" resname="Special deals">
+        <source>Special deals</source>
+        <target>Angebote</target>
+      </trans-unit>
+      <trans-unit id="quince.1b84cd781f04" resname="All discounts">
+        <source>All discounts</source>
+        <target>Alle Angebote</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

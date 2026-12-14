@@ -33,8 +33,11 @@
         pointer-events: none;
     }
 
+    /* Kolory przychodzą z silnika (ustawienie „Powiadomienia”). Druga wartość
+       w var() działa tylko w sklepie ze starszym silnikiem, który ich jeszcze
+       nie wypisuje: wtedy toast zostaje ciemny, jak dawniej. */
     .q-toast {
-        --toast-accent: var(--q-toast-accent-info);
+        --toast-accent: var(--q-toast-accent-info, var(--q-fill-info));
 
         pointer-events: auto;
 
@@ -44,8 +47,8 @@
 
         padding: var(--q-toast-pad-block) var(--q-toast-pad-inline);
 
-        background: var(--q-toast-bg);
-        color: var(--q-toast-text);
+        background: var(--q-toast-bg, var(--q-neutral-12));
+        color: var(--q-toast-text, #ffffff);
 
         /* Znacznik przy krawędzi początkowej przetrwa druk i tryb wysokiego
            kontrastu, w których tło znika. */
@@ -57,9 +60,9 @@
         line-height: var(--q-lh-normal);
     }
 
-    .q-toast--success { --toast-accent: var(--q-toast-accent-success); }
-    .q-toast--warning { --toast-accent: var(--q-toast-accent-warning); }
-    .q-toast--danger { --toast-accent: var(--q-toast-accent-danger); }
+    .q-toast--success { --toast-accent: var(--q-toast-accent-success, var(--q-fill-success)); }
+    .q-toast--warning { --toast-accent: var(--q-toast-accent-warning, var(--q-fill-warning)); }
+    .q-toast--danger { --toast-accent: var(--q-toast-accent-danger, var(--q-fill-danger)); }
 
     /* Wyrównanie do pierwszej linii tekstu, nie do środka bloku: przy
        komunikacie na trzy linie ikona przy środku wygląda jak zgubiona. */

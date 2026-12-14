@@ -475,17 +475,15 @@
     --q-table-pad-block:     11px;
     --q-table-pad-inline:    14px;
 
-    /* --- Toast --- */
-    --q-toast-bg:            var(--q-neutral-12);
-    --q-toast-text:          #ffffff;
+    /* --- Toast ---
+       Tło, napis i akcenty (--q-toast-bg, -text, -accent-*) wylicza silnik
+       z ustawienia „Powiadomienia” (PaletteGenerator::toastTokens). Nie wolno
+       ich tu powtarzać: warstwa tokenów stoi po warstwie silnika i stała z tego
+       pliku nadpisałaby wybór sklepu. Zapasowe wartości są w toast.css.
 
-    /* Rodzaj komunikatu niesie znacznik przy krawędzi i ikona, nie tło:
+       Rodzaj komunikatu niesie znacznik przy krawędzi i ikona, nie tło:
        tło jest jedno, więc cztery komunikaty obok siebie czytają się jako
        jedna kolumna, a nie jako cztery różne pudełka. */
-    --q-toast-accent-success: var(--q-fill-success);
-    --q-toast-accent-warning: var(--q-fill-warning);
-    --q-toast-accent-danger:  var(--q-fill-danger);
-    --q-toast-accent-info:    var(--q-fill-info);
     --q-toast-bar:           3px;
     --q-toast-radius:        var(--q-radius-md);
     --q-toast-pad-block:     12px;

@@ -4,6 +4,20 @@ All notable changes to this theme are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.83] - 2026-12-14
+
+### Added
+
+- **Latvian and Estonian translations.** The theme now ships in Polish and eleven more languages.
+- **Texts that had no translation**: the save-to-favourites button, the titles of the promotions
+  and new products carousels, Accessories and related products, Recently viewed.
+
+### Fixed
+
+- **Notification colours follow the Appearance setting** (dark, light or brand colour). The theme
+  had the colours fixed in tokens.css, which overrode the shop's choice; with an older engine the
+  notifications stay dark as before.
+
 ## [0.1.82] - 2026-12-10
 
 ### Fixed

@@ -307,6 +307,20 @@
         <source>Zoom</source>
         <target>Zvětšit</target>
       </trans-unit>
+      <!-- Serduszko ulubionych na karcie produktu (napisy z quince_engine.php, zmienna JS quinceWishlist). -->
+      <trans-unit id="quince.7d600b42637a" resname="Add to your saved products">
+        <source>Add to your saved products</source>
+        <target>Přidat do oblíbených</target>
+      </trans-unit>
+      <trans-unit id="quince.1175140dcf39" resname="Remove from your saved products">
+        <source>Remove from your saved products</source>
+        <target>Odebrat z oblíbených</target>
+      </trans-unit>
+      <!-- Formularz kontaktowy: przycisk wysyłki (modules/contactform/views/templates/widget/contactform.tpl w motywie). -->
+      <trans-unit id="quince.4bc44bc0d650" resname="Send your message">
+        <source>Send your message</source>
+        <target>Odeslat zprávu</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
